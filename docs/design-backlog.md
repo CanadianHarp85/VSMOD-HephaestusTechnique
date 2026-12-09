@@ -24,4 +24,4 @@
 
 ## Huskblades and Factors
 
-Cast the handle and fit it to a massive blade with a hollow woven pocket for a Factor. Rungin increases maximum damage. Darkness disrupts enemy aggro. Machine scales damage upward as durability falls. RetroTale and Stand Resolute provide the crossover Factors when installed. Terror gives a ten-block Soulsuck with no cooldown. Each subsequent upgrade made by combining two of the previous tier adds two blocks of radius.
+Cast the handle and fit it to a massive blade with a hollow woven pocket that amplifies a Factor. All weapons support one Factor socket with the basic effect. Rungin increases maximum damage. Darkness disrupts enemy aggro. Machine scales damage upward as durability falls. RetroTale and Stand Resolute provide the crossover Factors when installed. Terror gives a ten-block Soulsuck with no cooldown. Each subsequent upgrade made by combining two of the previous tier adds two blocks of radius.

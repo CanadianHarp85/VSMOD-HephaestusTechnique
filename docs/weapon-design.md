@@ -12,6 +12,10 @@ The weapon head should determine how the weapon fights. The fittings should dete
 | Emblem, adornments and encrusting | Add a maker's mark, a decorative overlay, or a gem inlay. Keep these cosmetic by default so decoration does not become mandatory. |
 | Blade coat | Changes the finish now. A future coat could carry a temporary effect with a defined wear or expiry rule. |
 
-Build a few distinctive families before expanding the parts list. A steel scimitar can be a quick slashing blade, a spear a reach weapon, and a Huskblade the heavy option whose hollow hilt accepts a Factor. Axes, knives and ranged weapons can use the same table where their own parts make sense. Let a complete, plain weapon work well. Give optional parts meaningful choices where the weapon benefits from them and room for decoration everywhere else.
+Build a few distinctive families before expanding the parts list. A steel scimitar can be a quick slashing blade, a spear a reach weapon, and a Huskblade the heavy option whose hollow hilt amplifies a Factor. Axes, knives and ranged weapons can use the same table where their own parts make sense. Let a complete, plain weapon work well. Give optional parts meaningful choices where the weapon benefits from them and room for decoration everywhere else.
 
 The first unified table fits parts to existing weapons. It does not construct an entirely new weapon from loose blades, spearheads, handles, and shafts.
+
+## Factor sockets
+
+Any weapon that uses the unified Finishing Table can take one Factor. A standard weapon gets the basic effect, while a Huskblade amplifies that same effect through its hollow woven socket. Keep the effect and its Huskblade scaling in the Factor definition so active effects, chance bonuses, radius, and damage can each scale appropriately. The Huskblade bonus has no universal multiplier yet.
