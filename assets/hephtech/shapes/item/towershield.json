@@ -416,5 +416,9 @@
         }
       }
     }
-  ]
+  ],
+  "textures": {
+    "bands": "game:block/metal/ingot/iron",
+    "face": "game:block/wood/planks/oak1"
+  }
 }

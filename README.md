@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.1.0 targets Vintage Story 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.2.0 targets Vintage Story 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -15,6 +15,18 @@ Manuals can drop from ruined lore bookshelves. Read the manual, then right-click
 
 ## Finishing Table
 
-The top is designed to be worked from the front. The labeled trays accept one item each. Use an empty hand to take an item back. Pommel fitting is functional. The handle, guard, and coat trays store parts for future finishing recipes.
+Place a sword, spear, or another weapon in the center bed. The same table also accepts weapons from other mods that use the game’s weapon tag. Right-click a tray with a part to stage it. Use the tray with an empty hand to retrieve a part. Use a hammer on one tray to fit its queued parts, or sneak-use a hammer to fit all queued parts.
+
+| Work area | Parts |
+| --- | --- |
+| Center bed | Blade or complete weapon |
+| Guard tray | Quillon block, quillons, rings and loops, emblem, adornment and encrusting |
+| Grip tray | Connector, end cap, grip piece, wrap, riser, ferrule, hilt adornment and encrusting |
+| Far-left tray | Pommel or beacon pommel, and peen |
+| Back rack | Beeswax, resin or charcoal coat |
+
+Use leather, flax twine, rope, or copper wire for wraps. Clear quartz and loose gems fit as inlays. Replacing a fitting returns the old part. Coats are consumed. Beacon pommels still require the manual and a nearby Master Smith Reference. Fittings appear in item tooltips. HephTech blades also render fitted parts and coats.
 
 ![Finishing Table overhead concept](docs/finishing-table-concept.png)
+
+[Weapon parts and design](docs/weapon-design.md)

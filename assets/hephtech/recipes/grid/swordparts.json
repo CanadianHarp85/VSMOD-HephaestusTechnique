@@ -1,0 +1,278 @@
+[
+  {
+    "ingredientPattern": "IWW",
+    "width": 3,
+    "height": 1,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-quillon-block"
+    }
+  },
+  {
+    "ingredientPattern": "WIW",
+    "width": 3,
+    "height": 1,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-quillon"
+    }
+  },
+  {
+    "ingredientPattern": "WWI",
+    "width": 3,
+    "height": 1,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-rings-loops"
+    }
+  },
+  {
+    "ingredientPattern": "I_,_W",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-connector"
+    }
+  },
+  {
+    "ingredientPattern": "WI,I_",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-end-cap"
+    }
+  },
+  {
+    "ingredientPattern": "WSW",
+    "width": 3,
+    "height": 1,
+    "ingredients": {
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:rope"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-grip-piece"
+    }
+  },
+  {
+    "ingredientPattern": "WS,S_",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:rope"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-riser"
+    }
+  },
+  {
+    "ingredientPattern": "II,_W",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-ferrule"
+    }
+  },
+  {
+    "ingredientPattern": "W,W,I",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-pommel"
+    }
+  },
+  {
+    "ingredientPattern": "I,W,W",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-peen"
+    }
+  },
+  {
+    "ingredientPattern": "WI,IW",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-emblem"
+    }
+  },
+  {
+    "ingredientPattern": "IG,WI",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      },
+      "G": {
+        "type": "item",
+        "code": "game:metalplate-gold"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-guard-adornment"
+    }
+  },
+  {
+    "ingredientPattern": "GI,IW",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "hephtech:metalstrip-iron"
+      },
+      "W": {
+        "type": "item",
+        "code": "game:stick"
+      },
+      "G": {
+        "type": "item",
+        "code": "game:metalplate-gold"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:swordpart-hilt-adornment"
+    }
+  },
+  {
+    "ingredientPattern": "CP",
+    "output": {
+      "code": "hephtech:swordpart-wrap",
+      "type": "item"
+    },
+    "height": 1,
+    "width": 2,
+    "ingredients": {
+      "P": {
+        "code": "game:metalplate-copper",
+        "type": "item"
+      },
+      "C": {
+        "code": "game:shears-*",
+        "toolDurabilityCost": 1,
+        "isTool": true,
+        "type": "item"
+      }
+    }
+  }
+]

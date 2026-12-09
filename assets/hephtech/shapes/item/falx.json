@@ -416,5 +416,10 @@
         }
       }
     }
-  ]
+  ],
+  "textures": {
+    "grip": "game:block/wood/planks/oak1",
+    "guard": "game:block/metal/ingot/iron",
+    "blade": "game:block/metal/ingot/steel"
+  }
 }

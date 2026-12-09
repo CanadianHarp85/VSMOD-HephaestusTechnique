@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Datastructures;
@@ -13,6 +14,7 @@ public sealed class HephTechMod : ModSystem
 {
     internal const string Pommel = "hephtech-pommel";
     private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking"];
+    private FittingRenderer? renderer;
     private readonly Harmony harmony = new("hephtech.smithing");
 
     public override void Start(ICoreAPI api)
@@ -32,6 +34,18 @@ public sealed class HephTechMod : ModSystem
             HookBeacon(beacons, "IsBeacon", nameof(StablePommel));
             HookBeacon(beacons, "IsUnstableBeacon", nameof(UnstablePommel));
         }
+    }
+
+    public override void AssetsFinalize(ICoreAPI api)
+    {
+        if (api.Side == EnumAppSide.Server)
+            SwordFittings.WeaponTag = api.CollectibleTagRegistry.CreateTagSet((IEnumerable<string>)["weapon"]);
+    }
+
+    public override void StartClientSide(ICoreClientAPI api)
+    {
+        renderer = new FittingRenderer(api);
+        renderer.Start(harmony);
     }
 
     public override void StartServerSide(ICoreServerAPI api)
@@ -65,9 +79,11 @@ public sealed class HephTechMod : ModSystem
     private static void UnstablePommel(ItemSlot __0, ref bool __result) =>
         __result |= __0?.Itemstack?.Attributes.GetString(Pommel) == "unstablebeacon";
 
-    private static void AddPommelInfo(ItemSlot __0, System.Text.StringBuilder __1)
+    private static void AddPommelInfo(ItemSlot __0, System.Text.StringBuilder __1, IWorldAccessor __2)
     {
-        string? pommel = __0?.Itemstack?.Attributes.GetString(Pommel);
+        if (__0?.Itemstack is not { } sword) return;
+        SwordFittings.AppendTooltip(sword, __1, __2);
+        string? pommel = sword.Attributes.GetString(Pommel);
         if (!string.IsNullOrEmpty(pommel))
             __1.AppendLine(Lang.Get($"hephtech:pommel-{pommel}"));
     }
@@ -145,7 +161,8 @@ public sealed class HephTechMod : ModSystem
 
         if (pommel)
         {
-            if (held.Attributes.HasAttribute(Pommel)) return Deny("has-pommel");
+            if (held.Attributes.HasAttribute(Pommel) || SwordFittings.Installed(held, "pommel", world) != null)
+                return Deny("has-pommel");
             held.Attributes.SetString(Pommel, ingredient.Itemstack.Collectible.Code.Path);
         }
         else
@@ -178,5 +195,9 @@ public sealed class HephTechMod : ModSystem
             return false;
         }
     }
-    public override void Dispose() => harmony.UnpatchAll(harmony.Id);
+    public override void Dispose()
+    {
+        renderer?.Dispose();
+        harmony.UnpatchAll(harmony.Id);
+    }
 }

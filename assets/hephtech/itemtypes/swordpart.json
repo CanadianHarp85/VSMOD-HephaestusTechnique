@@ -1,0 +1,67 @@
+{
+  "code": "swordpart",
+  "variantgroups": [
+    {
+      "code": "part",
+      "states": [
+        "quillon-block",
+        "quillon",
+        "rings-loops",
+        "connector",
+        "end-cap",
+        "grip-piece",
+        "riser",
+        "ferrule",
+        "pommel",
+        "peen",
+        "emblem",
+        "guard-adornment",
+        "hilt-adornment",
+        "wrap"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "hephtech:item/metalstrip"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    }
+  },
+  "texturesByType": {
+    "*-grip-piece": {
+      "metal": {
+        "base": "game:block/wood/planks/oak1"
+      }
+    },
+    "*-guard-adornment": {
+      "metal": {
+        "base": "game:block/metal/ingot/gold"
+      }
+    },
+    "*-hilt-adornment": {
+      "metal": {
+        "base": "game:block/metal/ingot/gold"
+      }
+    },
+    "*": {
+      "metal": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-wrap": {
+      "metal": {
+        "base": "game:block/metal/ingot/copper"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ]
+  }
+}
