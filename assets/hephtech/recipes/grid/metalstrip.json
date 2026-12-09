@@ -1,0 +1,46 @@
+[
+  {
+    "ingredientPattern": "CP",
+    "width": 2,
+    "height": 1,
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true,
+        "toolDurabilityCost": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-iron"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:metalstrip-iron",
+      "quantity": 4
+    }
+  },
+  {
+    "ingredientPattern": "CP",
+    "width": 2,
+    "height": 1,
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "game:chisel-*",
+        "isTool": true,
+        "toolDurabilityCost": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "game:metalplate-steel"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "hephtech:metalstrip-steel",
+      "quantity": 4
+    }
+  }
+]

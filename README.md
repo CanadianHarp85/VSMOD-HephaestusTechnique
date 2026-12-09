@@ -1,0 +1,20 @@
+# Hephaestus Technique
+
+Hephaestus Technique 0.1.0 targets Vintage Story 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+
+## Learn and file a manual
+
+Manuals can drop from ruined lore bookshelves. Read the manual, then right-click a Master Smith Reference while holding it to file it. Sneak and use the shelf with an empty hand to retrieve the latest manual. Craft the reference from eight cobblestone slabs around charcoal. For anvil techniques, the reference must be within eight blocks of the empty anvil.
+
+| Manual | Technique |
+| --- | --- |
+| Curved Blades Manual | Hold a steel falx and keep a steel ingot at 800 °C or hotter in your hotbar. Sneak and use the anvil to make a steel scimitar. |
+| Otherworldly Smithing | Hold a steel falx or scimitar and keep a hot iridium or titanium ingot in your hotbar. Sneak and use the anvil to reforge the blade. Scimitars also require Curved Blades. The ingots come from the game or a compatible metal mod. |
+| Book of Blocking | Chisel an iron or steel plate into four strips. Hold a crude shield and keep four matching strips in your hotbar. Sneak and use the anvil to make a tower shield. |
+| Pommel Technique Book | File it within eight blocks of the Finishing Table. Put a sword in the blade bed and a Stable or Unstable Beacon in the pommel tray, then use a hammer on the table. The sword carries the held beacon effect. |
+
+## Finishing Table
+
+The top is designed to be worked from the front. The labeled trays accept one item each. Use an empty hand to take an item back. Pommel fitting is functional. The handle, guard, and coat trays store parts for future finishing recipes.
+
+![Finishing Table overhead concept](docs/finishing-table-concept.png)

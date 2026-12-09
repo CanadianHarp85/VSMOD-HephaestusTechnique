@@ -1,0 +1,33 @@
+{
+  "code": "mastersmithreference",
+  "class": "HephTechReference",
+  "entityClass": "HephTechReference",
+  "drawtype": "json",
+  "shape": {
+    "base": "hephtech:block/reference"
+  },
+  "blockmaterial": "Stone",
+  "resistance": 2.5,
+  "textures": {
+    "stone": {
+      "base": "game:block/stone/rock/granite1"
+    },
+    "inset": {
+      "base": "game:block/stone/rock/basalt1"
+    }
+  },
+  "sounds": {
+    "place": "game:block/stone",
+    "break": "game:block/stone",
+    "hit": "game:block/stone",
+    "walk": "game:walk/stone"
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "decorative": [
+      "*"
+    ]
+  }
+}

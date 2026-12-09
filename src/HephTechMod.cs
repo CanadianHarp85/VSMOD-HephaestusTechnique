@@ -1,0 +1,182 @@
+using HarmonyLib;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.Config;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.GameContent;
+
+namespace HephaestusTechnique;
+
+public sealed class HephTechMod : ModSystem
+{
+    internal const string Pommel = "hephtech-pommel";
+    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking"];
+    private readonly Harmony harmony = new("hephtech.smithing");
+
+    public override void Start(ICoreAPI api)
+    {
+        api.RegisterItemClass("HephTechManual", typeof(SmithManual));
+        api.RegisterBlockClass("HephTechReference", typeof(ReferenceBlock));
+        api.RegisterBlockEntityClass("HephTechReference", typeof(ReferenceEntity));
+        api.RegisterBlockClass("HephTechFinishingTable", typeof(FinishingTableBlock));
+        api.RegisterBlockEntityClass("HephTechFinishingTable", typeof(FinishingTableEntity));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(BlockAnvil), nameof(BlockAnvil.OnBlockInteractStart)),
+            prefix: Patch(nameof(BeforeAnvil)));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(CollectibleObject), nameof(CollectibleObject.GetHeldItemInfo)),
+            postfix: Patch(nameof(AddPommelInfo)));
+
+        if (AccessTools.TypeByName("StabilitySpikes.HeldBeaconsAndRifts") is { } beacons)
+        {
+            HookBeacon(beacons, "IsBeacon", nameof(StablePommel));
+            HookBeacon(beacons, "IsUnstableBeacon", nameof(UnstablePommel));
+        }
+    }
+
+    public override void StartServerSide(ICoreServerAPI api)
+    {
+        api.Event.DidBreakBlock += (_, blockId, selection) =>
+        {
+            if (selection?.Position is not { } pos ||
+                api.World.Blocks[blockId].Code is not { Domain: "game", Path: "clutteredbookshelfwithlore" } ||
+                api.World.Rand.Next(4) != 0) return;
+            string code = Techniques[api.World.Rand.Next(Techniques.Length)];
+            if (api.World.GetItem(new AssetLocation("hephtech", $"smithmanual-{code}")) is { } manual)
+                api.World.SpawnItemEntity(new ItemStack(manual), pos.ToVec3d().Add(.5, .5, .5));
+        };
+    }
+
+    private static HarmonyMethod Patch(string name) => new(typeof(HephTechMod), name);
+
+    private void HookBeacon(Type beacons, string method, string postfix)
+    {
+        if (AccessTools.DeclaredMethod(beacons, method, [typeof(ItemSlot)]) is { ReturnType: { } result } target &&
+            result == typeof(bool))
+            harmony.Patch(target, postfix: Patch(postfix));
+    }
+
+    internal static string? BeaconPommel(ItemStack? stack) => stack?.Collectible.Code is
+        { Domain: "stabilityspikes", Path: "stablebeacon" or "unstablebeacon" } code ? code.Path : null;
+
+    private static void StablePommel(ItemSlot __0, ref bool __result) =>
+        __result |= __0?.Itemstack?.Attributes.GetString(Pommel) == "stablebeacon";
+
+    private static void UnstablePommel(ItemSlot __0, ref bool __result) =>
+        __result |= __0?.Itemstack?.Attributes.GetString(Pommel) == "unstablebeacon";
+
+    private static void AddPommelInfo(ItemSlot __0, System.Text.StringBuilder __1)
+    {
+        string? pommel = __0?.Itemstack?.Attributes.GetString(Pommel);
+        if (!string.IsNullOrEmpty(pommel))
+            __1.AppendLine(Lang.Get($"hephtech:pommel-{pommel}"));
+    }
+
+    private static bool BeforeAnvil(IWorldAccessor __0, IPlayer __1, BlockSelection __2, ref bool __result)
+    {
+        var world = __0;
+        var player = __1;
+        var pos = __2?.Position;
+        var slot = player.InventoryManager.ActiveHotbarSlot;
+        if (pos == null || !player.Entity.Controls.Sneak || slot.Itemstack is not { } held)
+            return true;
+
+        string? technique = null;
+        string? product = null;
+        ItemSlot? ingredient = null;
+        int quantity = 1;
+        bool pommel = false;
+        var offhand = player.Entity.LeftHandItemSlot;
+        var hotbar = player.InventoryManager.GetHotbarInventory();
+        if (held.Collectible.Tool == EnumTool.Sword &&
+            offhand?.Itemstack?.Collectible.Code is { Domain: "stabilityspikes", Path: "stablebeacon" or "unstablebeacon" })
+        {
+            technique = "pommel";
+            ingredient = offhand;
+            pommel = true;
+        }
+        else if (held.Collectible.Code is { Domain: "game", Path: "shield-crude" })
+        {
+            ingredient = hotbar.FirstOrDefault(s =>
+                s.Itemstack?.Collectible.Code is { Domain: "hephtech", Path: "metalstrip-iron" or "metalstrip-steel" });
+            if (ingredient != null)
+            {
+                technique = "blocking";
+                quantity = 4;
+                product = $"towershield-{ingredient.Itemstack!.Collectible.Variant["metal"]}";
+            }
+        }
+        else if (held.Collectible.Code is { Domain: "game", Path: "blade-falx-steel" } or
+                 { Domain: "hephtech", Path: "blade-scimitar-steel" })
+        {
+            ingredient = hotbar.FirstOrDefault(s => s.Itemstack?.Collectible.Code is
+                { Domain: "game" or "standresolute", Path: "ingot-iridium" or "ingot-titanium" });
+            if (ingredient != null)
+            {
+                technique = "otherworldly";
+                string blade = held.Collectible.Code.Path.Contains("scimitar", StringComparison.Ordinal) ? "scimitar" : "falx";
+                string metal = ingredient.Itemstack!.Collectible.Code.Path["ingot-".Length..];
+                product = $"blade-{blade}-{metal}";
+            }
+            else if (held.Collectible.Code.Domain == "game")
+            {
+                ingredient = hotbar.FirstOrDefault(s => s.Itemstack?.Collectible.Code is { Domain: "game", Path: "ingot-steel" });
+                if (ingredient != null)
+                {
+                    technique = "curvedblades";
+                    product = "blade-scimitar-steel";
+                }
+            }
+        }
+
+        if (technique == null || ingredient?.Itemstack == null) return true;
+        __result = true;
+        if (world.Side != EnumAppSide.Server || !world.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use))
+            return false;
+        if (world.BlockAccessor.GetBlockEntity(pos) is not BlockEntityAnvil anvil || anvil.WorkItemStack != null)
+            return Deny("empty-anvil");
+        if (!HasReference(technique)) return false;
+        if (product?.StartsWith("blade-scimitar-", StringComparison.Ordinal) == true &&
+            technique != "curvedblades" && !HasReference("curvedblades")) return false;
+        if (ingredient.StackSize < quantity) return Deny("missing-strips");
+        if (technique is "curvedblades" or "otherworldly" &&
+            ingredient.Itemstack.Collectible.GetTemperature(world, ingredient.Itemstack) < 800)
+            return Deny("cold-metal");
+
+        if (pommel)
+        {
+            if (held.Attributes.HasAttribute(Pommel)) return Deny("has-pommel");
+            held.Attributes.SetString(Pommel, ingredient.Itemstack.Collectible.Code.Path);
+        }
+        else
+        {
+            var result = world.GetItem(new AssetLocation("hephtech", product!));
+            if (result == null) return false;
+            var reforged = new ItemStack(result);
+            if (technique != "blocking") reforged.Attributes = (ITreeAttribute)held.Attributes.Clone();
+            slot.Itemstack = reforged;
+        }
+
+        ingredient.TakeOut(quantity);
+        ingredient.MarkDirty();
+        slot.MarkDirty();
+        world.PlaySoundAt(new AssetLocation("game:sounds/block/anvil"), player.Entity, null, false, 12, .65f);
+        if (player is IServerPlayer server)
+            server.SendMessage(GlobalConstants.GeneralChatGroup,
+                Lang.Get("hephtech:finished", slot.Itemstack.GetName()), EnumChatType.Notification);
+        return false;
+
+        bool HasReference(string required)
+        {
+            if (!SmithManual.HasLearned(player.Entity, required)) return Deny($"learn-{required}");
+            return ReferenceEntity.HasManualNear(world, player, pos, required) || Deny($"missing-reference-{required}");
+        }
+
+        bool Deny(string code)
+        {
+            if (player is IServerPlayer server) server.SendIngameError("hephtech-technique", Lang.Get($"hephtech:{code}"));
+            return false;
+        }
+    }
+    public override void Dispose() => harmony.UnpatchAll(harmony.Id);
+}

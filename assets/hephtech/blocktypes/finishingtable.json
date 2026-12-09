@@ -1,0 +1,33 @@
+{
+  "code": "finishingtable",
+  "class": "HephTechFinishingTable",
+  "entityClass": "HephTechFinishingTable",
+  "drawtype": "json",
+  "shape": {
+    "base": "hephtech:block/finishingtable"
+  },
+  "textures": {
+    "wood": {
+      "base": "game:block/wood/planks/oak1"
+    },
+    "inset": {
+      "base": "game:block/wood/planks/aged1"
+    },
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    }
+  },
+  "blockmaterial": "Wood",
+  "resistance": 2,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ]
+  }
+}

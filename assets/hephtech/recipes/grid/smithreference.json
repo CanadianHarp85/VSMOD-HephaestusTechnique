@@ -1,0 +1,19 @@
+{
+  "ingredientPattern": "SSS,SCS,SSS",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "S": {
+      "type": "block",
+      "code": "game:cobblestoneslab-*-down-free"
+    },
+    "C": {
+      "type": "item",
+      "code": "game:charcoal"
+    }
+  },
+  "output": {
+    "type": "block",
+    "code": "hephtech:mastersmithreference"
+  }
+}

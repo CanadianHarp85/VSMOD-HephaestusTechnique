@@ -1,0 +1,12 @@
+{
+  "type": "code",
+  "modid": "hephtech",
+  "name": "Hephaestus Technique",
+  "authors": ["SniperGecko"],
+  "description": "Learn metalworking techniques and use them at an anvil within reach of a Master Smith Reference.",
+  "version": "0.1.0",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "dependencies": { "game": "1.22.7", "survival": "" }
+}

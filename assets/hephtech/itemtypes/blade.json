@@ -1,0 +1,132 @@
+{
+  "code": "blade",
+  "variantgroups": [
+    {
+      "code": "profile",
+      "states": [
+        "falx",
+        "scimitar"
+      ]
+    },
+    {
+      "code": "metal",
+      "states": [
+        "steel",
+        "iridium",
+        "titanium"
+      ]
+    }
+  ],
+  "skipVariants": [
+    "blade-falx-steel"
+  ],
+  "tool": "sword",
+  "durability": 2125,
+  "attackRange": 2.5,
+  "attackpower": 5.25,
+  "damagedby": [
+    "attacking",
+    "blockbreaking"
+  ],
+  "tags": [
+    "weapon",
+    "weapon-melee",
+    "weapon-sword",
+    "tool-sword"
+  ],
+  "behaviors": [
+    {
+      "name": "Buffable"
+    },
+    {
+      "name": "AnimationAuthoritative"
+    }
+  ],
+  "shapeByType": {
+    "*-falx-*": {
+      "base": "hephtech:item/falx"
+    },
+    "*": {
+      "base": "hephtech:item/scimitar"
+    }
+  },
+  "texturesByType": {
+    "*-steel": {
+      "blade": {
+        "base": "game:block/metal/ingot/steel"
+      },
+      "grip": {
+        "base": "game:block/wood/planks/oak1"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-iridium": {
+      "blade": {
+        "base": "game:block/metal/ingot/tin"
+      },
+      "grip": {
+        "base": "game:block/wood/planks/oak1"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-titanium": {
+      "blade": {
+        "base": "game:block/metal/ingot/silver"
+      },
+      "grip": {
+        "base": "game:block/wood/planks/oak1"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    }
+  },
+  "heldTpIdleAnimation": "falxidle",
+  "heldTpHitAnimation": "falx",
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 33,
+      "y": 0,
+      "z": -127
+    },
+    "origin": {
+      "x": 0.9,
+      "y": 0.05,
+      "z": 0.5
+    },
+    "scale": 1.8
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -1,
+      "y": 0.03,
+      "z": -0.57
+    },
+    "rotation": {
+      "x": -90,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.55,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 0.8
+  }
+}

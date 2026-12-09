@@ -1,0 +1,54 @@
+{
+  "code": "smithmanual",
+  "class": "HephTechManual",
+  "variantgroups": [
+    {
+      "code": "technique",
+      "states": [
+        "pommel",
+        "curvedblades",
+        "otherworldly",
+        "blocking"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "shape": {
+    "base": "game:block/clutter/bookshelves/small-normal"
+  },
+  "textures": {
+    "cover": {
+      "base": "game:item/lore/normal-darkgray"
+    }
+  },
+  "attributes": {
+    "readable": true,
+    "editable": false,
+    "bookshelveable": true
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": -180,
+      "y": 123,
+      "z": 33
+    },
+    "origin": {
+      "x": 0.48,
+      "y": 0.21,
+      "z": 0.5
+    },
+    "scaleXyz": {
+      "x": -3.23,
+      "y": 3.23,
+      "z": 3.23
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "code": "towershield",
+  "class": "ItemShield",
+  "storageFlags": 257,
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "steel"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "hephtech:item/towershield"
+  },
+  "texturesByType": {
+    "*-iron": {
+      "face": {
+        "base": "game:block/wood/planks/oak1"
+      },
+      "bands": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-steel": {
+      "face": {
+        "base": "game:block/wood/planks/oak1"
+      },
+      "bands": {
+        "base": "game:block/metal/ingot/steel"
+      }
+    }
+  },
+  "durabilityByType": {
+    "*-iron": 400,
+    "*-steel": 550
+  },
+  "attributes": {
+    "shield": {
+      "blockSoundLight": "held/shieldblock-metal-light",
+      "blockSoundHeavy": "held/shieldblock-metal-heavy",
+      "protectionChance": {
+        "passive-projectile": 0.25,
+        "active-projectile": 1,
+        "passive": 0.22,
+        "active": 0.92
+      },
+      "projectileDamageAbsorption": 14,
+      "damageAbsorption": 6
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 31,
+      "y": 28,
+      "z": -167
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "scale": 1.1
+  },
+  "tpOffHandTransform": {
+    "translation": {
+      "x": -0.13,
+      "y": 0.01,
+      "z": -0.01
+    },
+    "rotation": {
+      "x": -4,
+      "y": 173,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "scale": 1
+  }
+}

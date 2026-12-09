@@ -1,0 +1,23 @@
+{
+  "ingredientPattern": "PPP,PIP,S_S",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "P": {
+      "type": "block",
+      "code": "game:planks-*-ns"
+    },
+    "I": {
+      "type": "item",
+      "code": "game:metalplate-iron"
+    },
+    "S": {
+      "type": "item",
+      "code": "game:stick"
+    }
+  },
+  "output": {
+    "type": "block",
+    "code": "hephtech:finishingtable"
+  }
+}
