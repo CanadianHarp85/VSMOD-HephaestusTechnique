@@ -15,6 +15,7 @@ public sealed class HephTechMod : ModSystem
     internal const string Pommel = "hephtech-pommel";
     private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking"];
     private FittingRenderer? renderer;
+    private WeaponFactors? factors;
     private readonly Harmony harmony = new("hephtech.smithing");
 
     public override void Start(ICoreAPI api)
@@ -29,7 +30,8 @@ public sealed class HephTechMod : ModSystem
         harmony.Patch(AccessTools.DeclaredMethod(typeof(CollectibleObject), nameof(CollectibleObject.GetHeldItemInfo)),
             postfix: Patch(nameof(AddPommelInfo)));
 
-        if (AccessTools.TypeByName("StabilitySpikes.HeldBeaconsAndRifts") is { } beacons)
+        var spikes = api.ModLoader.GetModSystem("StabilitySpikes.StabilitySpikesMod");
+        if (spikes?.GetType().Assembly.GetType("StabilitySpikes.HeldBeaconsAndRifts") is { } beacons)
         {
             HookBeacon(beacons, "IsBeacon", nameof(StablePommel));
             HookBeacon(beacons, "IsUnstableBeacon", nameof(UnstablePommel));
@@ -38,8 +40,9 @@ public sealed class HephTechMod : ModSystem
 
     public override void AssetsFinalize(ICoreAPI api)
     {
-        if (api.Side == EnumAppSide.Server)
-            SwordFittings.WeaponTag = api.CollectibleTagRegistry.CreateTagSet((IEnumerable<string>)["weapon"]);
+        if (api.Side != EnumAppSide.Server) return;
+        SwordFittings.WeaponTag = api.CollectibleTagRegistry.CreateTagSet((IEnumerable<string>)["weapon"]);
+        SwordFittings.RangedWeaponTag = api.CollectibleTagRegistry.CreateTagSet((IEnumerable<string>)["weapon-ranged"]);
     }
 
     public override void StartClientSide(ICoreClientAPI api)
@@ -50,6 +53,7 @@ public sealed class HephTechMod : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
+        factors = new WeaponFactors(api, harmony);
         api.Event.DidBreakBlock += (_, blockId, selection) =>
         {
             if (selection?.Position is not { } pos ||
@@ -198,6 +202,7 @@ public sealed class HephTechMod : ModSystem
     public override void Dispose()
     {
         renderer?.Dispose();
+        factors?.Dispose();
         harmony.UnpatchAll(harmony.Id);
     }
 }

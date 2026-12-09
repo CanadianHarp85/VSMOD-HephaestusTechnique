@@ -1,0 +1,102 @@
+{
+  "code": "factor",
+  "variantgroups": [
+    {
+      "code": "effect",
+      "states": [
+        "rungin",
+        "darkness",
+        "machine",
+        "fungus",
+        "vigilant",
+        "divine",
+        "heatsink"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "shape": {
+    "base": "hephtech:item/factor"
+  },
+  "texturesByType": {
+    "*-rungin": {
+      "core": {
+        "base": "game:block/metal/ingot/gold"
+      }
+    },
+    "*-darkness": {
+      "core": {
+        "base": "game:block/metal/ingot/blackbronze"
+      }
+    },
+    "*-machine": {
+      "core": {
+        "base": "game:block/metal/ingot/steel"
+      }
+    },
+    "*-fungus": {
+      "core": {
+        "base": "game:block/metal/ingot/copper"
+      }
+    },
+    "*-vigilant": {
+      "core": {
+        "base": "game:block/metal/ingot/silver"
+      }
+    },
+    "*-divine": {
+      "core": {
+        "base": "game:block/metal/ingot/tin"
+      }
+    },
+    "*-heatsink": {
+      "core": {
+        "base": "game:block/metal/ingot/tinbronze"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 22,
+      "y": 32,
+      "z": -18
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "scale": 1.6
+  },
+  "attributesByType": {
+    "factor-rungin": {
+      "hephtechFactor": "rungin"
+    },
+    "factor-darkness": {
+      "hephtechFactor": "darkness"
+    },
+    "factor-machine": {
+      "hephtechFactor": "machine"
+    },
+    "factor-fungus": {
+      "hephtechFactor": "fungus"
+    },
+    "factor-vigilant": {
+      "hephtechFactor": "vigilant"
+    },
+    "factor-divine": {
+      "hephtechFactor": "divine"
+    },
+    "factor-heatsink": {
+      "hephtechFactor": "heatsink"
+    }
+  }
+}

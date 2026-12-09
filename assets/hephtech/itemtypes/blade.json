@@ -5,7 +5,8 @@
       "code": "profile",
       "states": [
         "falx",
-        "scimitar"
+        "scimitar",
+        "huskblade"
       ]
     },
     {
@@ -18,12 +19,12 @@
     }
   ],
   "skipVariants": [
-    "blade-falx-steel"
+    "blade-falx-steel",
+    "blade-huskblade-iridium",
+    "blade-huskblade-titanium"
   ],
   "tool": "sword",
   "durability": 2125,
-  "attackRange": 2.5,
-  "attackpower": 5.25,
   "damagedby": [
     "attacking",
     "blockbreaking"
@@ -43,6 +44,9 @@
     }
   ],
   "shapeByType": {
+    "blade-huskblade-steel": {
+      "base": "hephtech:item/huskblade"
+    },
     "*-falx-*": {
       "base": "hephtech:item/falx"
     },
@@ -98,19 +102,6 @@
       "*"
     ]
   },
-  "guiTransform": {
-    "rotation": {
-      "x": 33,
-      "y": 0,
-      "z": -127
-    },
-    "origin": {
-      "x": 0.9,
-      "y": 0.05,
-      "z": 0.5
-    },
-    "scale": 1.8
-  },
   "tpHandTransform": {
     "translation": {
       "x": -1,
@@ -128,5 +119,41 @@
       "z": 0.5
     },
     "scale": 0.8
+  },
+  "attackpowerByType": {
+    "blade-huskblade-steel": 8,
+    "*": 5.25
+  },
+  "attackRangeByType": {
+    "blade-huskblade-steel": 3,
+    "*": 2.5
+  },
+  "guiTransformByType": {
+    "blade-huskblade-steel": {
+      "origin": {
+        "x": 1.05,
+        "y": 0.05,
+        "z": 0.5
+      },
+      "rotation": {
+        "x": 33,
+        "y": 0,
+        "z": -127
+      },
+      "scale": 1.25
+    },
+    "*": {
+      "rotation": {
+        "x": 33,
+        "y": 0,
+        "z": -127
+      },
+      "origin": {
+        "x": 0.9,
+        "y": 0.05,
+        "z": 0.5
+      },
+      "scale": 1.8
+    }
   }
 }

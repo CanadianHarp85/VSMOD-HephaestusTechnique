@@ -1,0 +1,17 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {"blade":"game:block/metal/ingot/steel","grip":"game:block/wood/planks/oak1","guard":"game:block/metal/ingot/iron"},
+  "elements": [
+    {"name":"Pommel","from":[-2,-0.4,6.7],"to":[0.2,2.1,9.3],"faces":{"north":{"texture":"#guard","uv":[0,0,8,8]},"south":{"texture":"#guard","uv":[0,0,8,8]},"east":{"texture":"#guard","uv":[0,0,8,8]},"west":{"texture":"#guard","uv":[0,0,8,8]},"up":{"texture":"#guard","uv":[0,0,8,8]},"down":{"texture":"#guard","uv":[0,0,8,8]}}},
+    {"name":"Woven grip","from":[0,-0.1,7],"to":[6.8,1.9,9],"faces":{"north":{"texture":"#grip","uv":[0,0,8,8]},"south":{"texture":"#grip","uv":[0,0,8,8]},"east":{"texture":"#grip","uv":[0,0,8,8]},"west":{"texture":"#grip","uv":[0,0,8,8]},"up":{"texture":"#grip","uv":[0,0,8,8]},"down":{"texture":"#grip","uv":[0,0,8,8]}}},
+    {"name":"Guard","from":[6.8,-0.25,4.4],"to":[8.6,2.1,11.6],"faces":{"north":{"texture":"#guard","uv":[0,0,8,8]},"south":{"texture":"#guard","uv":[0,0,8,8]},"east":{"texture":"#guard","uv":[0,0,8,8]},"west":{"texture":"#guard","uv":[0,0,8,8]},"up":{"texture":"#guard","uv":[0,0,8,8]},"down":{"texture":"#guard","uv":[0,0,8,8]}}},
+    {"name":"Lower frame","from":[8.1,0.17,3.5],"to":[16,1.48,5.7],"faces":{"north":{"texture":"#blade","uv":[0,0,8,8]},"south":{"texture":"#blade","uv":[0,0,8,8]},"east":{"texture":"#blade","uv":[0,0,8,8]},"west":{"texture":"#blade","uv":[0,0,8,8]},"up":{"texture":"#blade","uv":[0,0,8,8]},"down":{"texture":"#blade","uv":[0,0,8,8]}}},
+    {"name":"Upper frame","from":[8.1,0.17,10.3],"to":[16,1.48,12.5],"faces":{"north":{"texture":"#blade","uv":[0,0,8,8]},"south":{"texture":"#blade","uv":[0,0,8,8]},"east":{"texture":"#blade","uv":[0,0,8,8]},"west":{"texture":"#blade","uv":[0,0,8,8]},"up":{"texture":"#blade","uv":[0,0,8,8]},"down":{"texture":"#blade","uv":[0,0,8,8]}}},
+    {"name":"Woven cross brace","from":[12,-0.02,5.3],"to":[13.5,1.66,10.7],"faces":{"north":{"texture":"#guard","uv":[0,0,8,8]},"south":{"texture":"#guard","uv":[0,0,8,8]},"east":{"texture":"#guard","uv":[0,0,8,8]},"west":{"texture":"#guard","uv":[0,0,8,8]},"up":{"texture":"#guard","uv":[0,0,8,8]},"down":{"texture":"#guard","uv":[0,0,8,8]}}},
+    {"name":"Second brace","from":[15.5,-0.02,5.3],"to":[16.5,1.66,10.7],"faces":{"north":{"texture":"#guard","uv":[0,0,8,8]},"south":{"texture":"#guard","uv":[0,0,8,8]},"east":{"texture":"#guard","uv":[0,0,8,8]},"west":{"texture":"#guard","uv":[0,0,8,8]},"up":{"texture":"#guard","uv":[0,0,8,8]},"down":{"texture":"#guard","uv":[0,0,8,8]}}},
+    {"name":"Broad blade","from":[16,0.15,3.85],"to":[30,1.5,12.1],"faces":{"north":{"texture":"#blade","uv":[0,0,8,8]},"south":{"texture":"#blade","uv":[0,0,8,8]},"east":{"texture":"#blade","uv":[0,0,8,8]},"west":{"texture":"#blade","uv":[0,0,8,8]},"up":{"texture":"#blade","uv":[0,0,8,8]},"down":{"texture":"#blade","uv":[0,0,8,8]}}},
+    {"name":"Sloping tip","from":[29,0.3,4.9],"to":[33,1.35,11],"faces":{"north":{"texture":"#blade","uv":[0,0,8,8]},"south":{"texture":"#blade","uv":[0,0,8,8]},"east":{"texture":"#blade","uv":[0,0,8,8]},"west":{"texture":"#blade","uv":[0,0,8,8]},"up":{"texture":"#blade","uv":[0,0,8,8]},"down":{"texture":"#blade","uv":[0,0,8,8]}}},
+    {"name":"Point","from":[32,0.4,6.2],"to":[36,1.25,9.8],"faces":{"north":{"texture":"#blade","uv":[0,0,8,8]},"south":{"texture":"#blade","uv":[0,0,8,8]},"east":{"texture":"#blade","uv":[0,0,8,8]},"west":{"texture":"#blade","uv":[0,0,8,8]},"up":{"texture":"#blade","uv":[0,0,8,8]},"down":{"texture":"#blade","uv":[0,0,8,8]}}}
+  ]
+}

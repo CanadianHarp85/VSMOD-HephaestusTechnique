@@ -3,6 +3,7 @@
   "textureHeight": 16,
   "textures": { "white": "hephtech:item/fitting-white" },
   "elements": [
+    {"name":"factor","from":[9.15,0.22,7.05],"to":[10.35,1.63,8.95],"faces":{"north":{"texture":"#white","uv":[0,0,16,16]},"south":{"texture":"#white","uv":[0,0,16,16]},"east":{"texture":"#white","uv":[0,0,16,16]},"west":{"texture":"#white","uv":[0,0,16,16]},"up":{"texture":"#white","uv":[0,0,16,16]},"down":{"texture":"#white","uv":[0,0,16,16]}}},
     {"name":"quillon-block","from":[6.9,-0.22,7],"to":[8.1,2.05,9],"faces":{"north":{"texture":"#white","uv":[0,0,16,16]},"south":{"texture":"#white","uv":[0,0,16,16]},"east":{"texture":"#white","uv":[0,0,16,16]},"west":{"texture":"#white","uv":[0,0,16,16]},"up":{"texture":"#white","uv":[0,0,16,16]},"down":{"texture":"#white","uv":[0,0,16,16]}}},
     {"name":"quillon","from":[7.25,0.25,5.15],"to":[8.05,1.6,10.85],"faces":{"north":{"texture":"#white","uv":[0,0,16,16]},"south":{"texture":"#white","uv":[0,0,16,16]},"east":{"texture":"#white","uv":[0,0,16,16]},"west":{"texture":"#white","uv":[0,0,16,16]},"up":{"texture":"#white","uv":[0,0,16,16]},"down":{"texture":"#white","uv":[0,0,16,16]}}},
     {"name":"rings-loops","from":[6.2,0.25,6.1],"to":[6.7,1.75,9.9],"faces":{"north":{"texture":"#white","uv":[0,0,16,16]},"south":{"texture":"#white","uv":[0,0,16,16]},"east":{"texture":"#white","uv":[0,0,16,16]},"west":{"texture":"#white","uv":[0,0,16,16]},"up":{"texture":"#white","uv":[0,0,16,16]},"down":{"texture":"#white","uv":[0,0,16,16]}}},

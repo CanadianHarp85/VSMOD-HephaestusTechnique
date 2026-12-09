@@ -5,11 +5,12 @@ using Vintagestory.API.Datastructures;
 
 namespace HephaestusTechnique;
 
-internal enum Tray { Pommel, Grip, Guard, Blade, Coats }
+internal enum Tray { Pommel, Grip, Guard, Blade, Coats, Factor }
 
 internal static class SwordFittings
 {
     internal static TagSet WeaponTag;
+    internal static TagSet RangedWeaponTag;
     internal const string Key = "hephtech-fittings";
     internal static readonly (string Slot, Tray Tray)[] Slots =
     [
@@ -20,7 +21,7 @@ internal static class SwordFittings
         ("pommel", Tray.Pommel), ("peen", Tray.Pommel), ("emblem", Tray.Guard),
         ("guard-adornment", Tray.Guard), ("guard-encrusting", Tray.Guard),
         ("hilt-adornment", Tray.Grip), ("hilt-encrusting", Tray.Grip),
-        ("coat", Tray.Coats)
+        ("coat", Tray.Coats), ("factor", Tray.Factor)
     ];
 
     internal static string? PartFor(Tray tray, ItemStack stack)
@@ -29,6 +30,8 @@ internal static class SwordFittings
             return stack.Collectible.Tool is EnumTool.Sword or EnumTool.Spear ||
                 stack.Collectible.GetTags(stack).Overlaps(WeaponTag) ? "blade" : null;
         if (tray == Tray.Pommel && HephTechMod.BeaconPommel(stack) != null) return "pommel";
+
+        if (tray == Tray.Factor) return WeaponFactors.Kind(stack) != null ? "factor" : null;
 
         var code = stack.Collectible.Code;
         if (code is { Domain: "hephtech" } && code.Path.StartsWith("swordpart-", StringComparison.Ordinal))
@@ -77,6 +80,8 @@ internal static class SwordFittings
         foreach (var (part, _) in Slots)
             if (Installed(sword, part, world) is { } item)
                 info.AppendLine(Lang.Get("hephtech:table-slot", Name(part), item.GetName()));
+        if (Installed(sword, "factor", world) is { } factor)
+            info.AppendLine(WeaponFactors.Tooltip(sword, factor));
     }
 
     internal static string Name(string part) => Lang.Get($"hephtech:part-{part}");

@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.2.0 targets Vintage Story 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.3.0 targets Vintage Story 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -24,9 +24,28 @@ Place a sword, spear, or another weapon in the center bed. The same table also a
 | Grip tray | Connector, end cap, grip piece, wrap, riser, ferrule, hilt adornment and encrusting |
 | Far-left tray | Pommel or beacon pommel, and peen |
 | Back rack | Beeswax, resin or charcoal coat |
+| Far-right recess | One Factor per weapon |
 
 Use leather, flax twine, rope, or copper wire for wraps. Clear quartz and loose gems fit as inlays. Replacing a fitting returns the old part. Coats are consumed. Beacon pommels still require the manual and a nearby Master Smith Reference. Fittings appear in item tooltips. HephTech blades also render fitted parts and coats.
 
 ![Finishing Table overhead concept](docs/finishing-table-concept.png)
 
 [Weapon parts and design](docs/weapon-design.md)
+
+## Factors
+
+Set a weapon in the center, place a Factor in the far-right recess and use a hammer on the recess. Fitting a replacement returns the previous Factor. The Factor follows the weapon, and supported projectiles remember the Factor present when fired.
+
+The Steel Huskblade recipe uses three steel plates above two sticks and a coil of rope. Its stronger Factor effect is listed on the finished weapon. This first recipe makes the Huskblade usable while the casting workflow is still pending.
+
+| Factor | Standard weapon | Huskblade |
+| --- | --- | --- |
+| Rungin | Up to +2 damage | Up to +4 damage |
+| Darkness | 15% aggro disruption chance | 30% |
+| Machine | Up to +50% damage as durability falls | Up to +100% |
+| Fungus | 2× damage to animals and fungal creatures | 3× |
+| Vigilant | 10% chance of 3× damage | 15% chance of 3.5× |
+| Divine | 2× damage to rust and fungal creatures | 3× |
+| Heatsink | Heal 0.5 health per hit with an offhand light | Heal 1 |
+
+Rungin, Darkness, and Machine have vanilla creature drops. The other Factors hook their named companion creatures when present. Terror, Crystalline, and Mutant are future additions.

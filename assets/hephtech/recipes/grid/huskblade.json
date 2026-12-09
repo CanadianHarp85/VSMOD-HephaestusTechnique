@@ -1,0 +1,23 @@
+{
+  "ingredientPattern": "III,SRS",
+  "width": 3,
+  "height": 2,
+  "ingredients": {
+    "I": {
+      "type": "item",
+      "code": "game:metalplate-steel"
+    },
+    "R": {
+      "type": "item",
+      "code": "game:rope"
+    },
+    "S": {
+      "code": "game:stick",
+      "type": "item"
+    }
+  },
+  "output": {
+    "type": "item",
+    "code": "hephtech:blade-huskblade-steel"
+  }
+}

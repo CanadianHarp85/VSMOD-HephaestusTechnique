@@ -1,0 +1,11 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {"core":"game:block/metal/ingot/steel","rim":"game:block/metal/ingot/iron"},
+  "elements": [
+    {"name":"Core","from":[5.5,5.5,5.5],"to":[10.5,10.5,10.5],"faces":{"north":{"texture":"#core","uv":[0,0,8,8]},"south":{"texture":"#core","uv":[0,0,8,8]},"east":{"texture":"#core","uv":[0,0,8,8]},"west":{"texture":"#core","uv":[0,0,8,8]},"up":{"texture":"#core","uv":[0,0,8,8]},"down":{"texture":"#core","uv":[0,0,8,8]}}},
+    {"name":"Lower edge","from":[6,4,6],"to":[10,6,10],"faces":{"north":{"texture":"#core","uv":[0,0,8,8]},"south":{"texture":"#core","uv":[0,0,8,8]},"east":{"texture":"#core","uv":[0,0,8,8]},"west":{"texture":"#core","uv":[0,0,8,8]},"up":{"texture":"#core","uv":[0,0,8,8]},"down":{"texture":"#core","uv":[0,0,8,8]}}},
+    {"name":"Upper edge","from":[6,10,6],"to":[10,12,10],"faces":{"north":{"texture":"#core","uv":[0,0,8,8]},"south":{"texture":"#core","uv":[0,0,8,8]},"east":{"texture":"#core","uv":[0,0,8,8]},"west":{"texture":"#core","uv":[0,0,8,8]},"up":{"texture":"#core","uv":[0,0,8,8]},"down":{"texture":"#core","uv":[0,0,8,8]}}},
+    {"name":"Housing","from":[4.9,7.5,4.9],"to":[11.1,8.5,11.1],"faces":{"north":{"texture":"#rim","uv":[0,0,8,8]},"south":{"texture":"#rim","uv":[0,0,8,8]},"east":{"texture":"#rim","uv":[0,0,8,8]},"west":{"texture":"#rim","uv":[0,0,8,8]},"up":{"texture":"#rim","uv":[0,0,8,8]},"down":{"texture":"#rim","uv":[0,0,8,8]}}}
+  ]
+}

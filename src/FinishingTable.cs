@@ -35,36 +35,32 @@ public sealed class FinishingTableEntity : BlockEntity
     internal void Interact(IPlayer player, Vec3d hit)
     {
         var hand = player.InventoryManager.ActiveHotbarSlot;
-        Tray? tray = hit.Z < .29 ? Tray.Coats : hit.X switch
+        Tray tray = hit.Z < .29 ? Tray.Coats : hit.X switch
         {
             < .14 => Tray.Pommel,
             < .26 => Tray.Grip,
             < .36 => Tray.Guard,
             <= .76 => Tray.Blade,
-            _ => null
+            _ => Tray.Factor
         };
 
         if (hand.Itemstack?.Collectible.Tool == EnumTool.Hammer)
         {
-            if (tray != null || player.Entity.Controls.Sneak)
-                Fit(player, player.Entity.Controls.Sneak ? null : tray);
+            Fit(player, player.Entity.Controls.Sneak ? null : tray);
             return;
         }
 
-        if (tray == null)
+        if (tray == Tray.Factor && hand.Empty && !staged.ContainsKey("factor") && unassigned.Count > 0)
         {
-            if (hand.Empty && unassigned.Count != 0)
-            {
-                hand.Itemstack = unassigned[^1];
-                unassigned.RemoveAt(unassigned.Count - 1);
-                Changed(hand);
-            }
+            hand.Itemstack = unassigned[^1];
+            unassigned.RemoveAt(unassigned.Count - 1);
+            Changed(hand);
             return;
         }
 
         if (hand.Itemstack is { } held)
         {
-            string? part = SwordFittings.PartFor(tray.Value, held);
+            string? part = SwordFittings.PartFor(tray, held);
             if (part == null || staged.ContainsKey(part)) return;
             staged.Add(part, hand.TakeOut(1));
         }
@@ -139,6 +135,7 @@ public sealed class FinishingTableEntity : BlockEntity
             if (staged.TryGetValue(part, out var stack))
                 info.AppendLine(Lang.Get("hephtech:table-slot", SwordFittings.Name(part), stack.GetName()));
         if (unassigned.Count != 0) info.AppendLine(Lang.Get("hephtech:table-old-parts"));
+        info.AppendLine(Lang.Get("hephtech:factor-tray-help"));
         info.AppendLine(Lang.Get("hephtech:table-help"));
     }
 

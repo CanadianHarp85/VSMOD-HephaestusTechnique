@@ -85,6 +85,15 @@ internal sealed class FittingRenderer(ICoreClientAPI api) : IDisposable
 
     private static (int R, int G, int B) Colour(string part, AssetLocation code)
     {
+        if (part == "factor") return code.Path switch
+        {
+            "factor-rungin" => (215, 171, 72),
+            "factor-darkness" => (72, 55, 89),
+            "factor-machine" => (116, 149, 172),
+            "factor-fungus" => (124, 171, 108),
+            "factor-heatsink" => (221, 113, 60),
+            _ => (225, 223, 201)
+        };
         if (part == "wrap")
         {
             return code switch
