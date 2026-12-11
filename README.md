@@ -49,3 +49,19 @@ The Steel Huskblade recipe uses three steel plates above two sticks and a coil o
 | Heatsink | Heal 0.5 health per hit with an offhand light | Heal 1 |
 
 Rungin, Darkness, and Machine have vanilla creature drops. The other Factors hook their named companion creatures when present. Terror, Crystalline, and Mutant are future additions.
+
+## Cauldron casting
+
+Clay-form the inverse of a lidless Storage Vessel from fire clay, fire the mold in a pit kiln, and place it on the ground. Pour 600 units of copper, tin bronze, bismuth bronze, or black bronze. Let it cool and break the mold to extract the matching metal Cauldron. The Cauldron itself has no grid or clay-forming recipe. It cooks and holds up to 144 servings using the firepit cooking interface.
+
+## Heat Rack
+
+Craft with seven Metal Scraps and two Cobblestone blocks. Each of the six shelves holds one flat rackable tool mold or three ingot molds. Right-click the selected shelf to store or retrieve an empty mold. To transfer a single placed mold (including its metal), sneak-right-click the rack side touching it with an empty hand. Repeat with a clear supported space beside the rack to place the mold back. Unpair double ingot molds before transferring. The rack increases the normal mold cooling rate by 15% while the mold is stored.
+
+## Metallurgy Furnace
+
+The center takes fuel. Sneak-right-click it with an empty hand to light one fire supplying both bays. At either side, the top takes a fired crucible, then up to four stacks of compatible smelting ingredients. Empty-hand use removes the last charge, then the crucible. The bottom takes a fired mold. Empty-hand use of the middle pour control pours only that bay's molten metal into its mold, leaving excess in the crucible. Removing a crucible does not require pouring.
+
+Use a Crucible Shank on a side to lift a filled mold, then use it on a free Heat Rack shelf. Flat and ingot molds fit the rack. For deep molds, sneak-use the loaded Shank on a supported clear block face to place the mold back on the ground. The Shank preserves fill level and temperature. The furnace uses existing smelting and alloy recipes. The separate mixing control uses the recipes in assets/hephtech/config/metallurgymixes.json.
+
+For the starter mix, load an empty fired crucible with exactly one powdered charcoal in one bay. In the other bay, hold at least 100 units of molten copper. At 1,100 °C or hotter, sneak-right-click the source bay's middle control with an empty hand. It transfers 100 units to make 100 units of Carbon Copper. Excess copper stays in the source, and the result can be cast into an ingot. Normal right-click still pours into the source bay's mold. Carbon Copper is a fictional starter material and has no tool progression recipes.

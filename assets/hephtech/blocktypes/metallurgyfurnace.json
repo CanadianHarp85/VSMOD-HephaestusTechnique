@@ -1,0 +1,27 @@
+{
+  "code": "metallurgyfurnace",
+  "class": "HephTechMetallurgyFurnace",
+  "entityClass": "HephTechMetallurgyFurnace",
+  "shape": {
+    "base": "hephtech:block/metallurgyfurnace"
+  },
+  "textures": {
+    "brick": {
+      "base": "game:block/clay/hardened/fire"
+    },
+    "iron": {
+      "base": "game:block/metal/ingot/iron"
+    },
+    "copper": {
+      "base": "game:block/metal/ingot/copper"
+    }
+  },
+  "blockmaterial": "Ceramic",
+  "resistance": 4,
+  "maxStackSize": 1,
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "ingredientPattern": "CHC,PDP,BBB",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "C": {
+      "type": "item",
+      "code": "game:chutesection-copper"
+    },
+    "H": {
+      "type": "block",
+      "code": "game:bloomerychimney"
+    },
+    "P": {
+      "type": "item",
+      "code": "game:metalplate-*",
+      "allowedVariants": [
+        "iron",
+        "steel",
+        "meteoriciron"
+      ]
+    },
+    "D": {
+      "type": "block",
+      "code": "game:doorkiln-tier1"
+    },
+    "B": {
+      "type": "block",
+      "code": "game:bloomerybase-*"
+    }
+  },
+  "output": {
+    "type": "block",
+    "code": "hephtech:metallurgyfurnace"
+  }
+}

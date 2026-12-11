@@ -1,0 +1,21 @@
+{
+  "code": "crucibleshank",
+  "class": "HephTechCrucibleShank",
+  "shape": {
+    "base": "hephtech:item/crucibleshank"
+  },
+  "textures": {
+    "iron": {
+      "base": "game:block/metal/ingot/iron"
+    },
+    "wood": {
+      "base": "game:block/wood/planks/oak1"
+    }
+  },
+  "maxStackSize": 1,
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

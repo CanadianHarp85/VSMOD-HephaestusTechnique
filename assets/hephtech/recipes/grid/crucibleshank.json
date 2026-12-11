@@ -1,0 +1,19 @@
+{
+  "ingredientPattern": "_S_,P_P,P_P",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "S": {
+      "type": "item",
+      "code": "game:stick"
+    },
+    "P": {
+      "type": "item",
+      "code": "hephtech:metalstrip-iron"
+    }
+  },
+  "output": {
+    "type": "item",
+    "code": "hephtech:crucibleshank"
+  }
+}

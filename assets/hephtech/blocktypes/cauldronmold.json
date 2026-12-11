@@ -1,0 +1,105 @@
+{
+  "code": "cauldronmold",
+  "classByType": {
+    "*-raw": "Block",
+    "*-fired": "BlockToolMold"
+  },
+  "entityClassByType": {
+    "*-fired": "ToolMold"
+  },
+  "variantgroups": [
+    {
+      "code": "state",
+      "states": [
+        "raw",
+        "fired"
+      ]
+    }
+  ],
+  "behaviorsByType": {
+    "*-raw": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "SingleCenter"
+        }
+      },
+      {
+        "name": "Unplaceable"
+      }
+    ]
+  },
+  "entityBehaviorsByType": {
+    "*-fired": [
+      {
+        "name": "TemperatureSensitive"
+      }
+    ]
+  },
+  "shape": {
+    "base": "hephtech:block/cauldronmold"
+  },
+  "texturesByType": {
+    "*-raw": {
+      "clay": {
+        "base": "game:block/clay/fireclay"
+      }
+    },
+    "*-fired": {
+      "clay": {
+        "base": "game:block/clay/hardened/fire"
+      }
+    }
+  },
+  "combustiblePropsByType": {
+    "*-raw": {
+      "meltingPoint": 650,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "fire",
+      "smeltedStack": {
+        "type": "block",
+        "code": "hephtech:cauldronmold-fired"
+      },
+      "requiresContainer": false
+    }
+  },
+  "attributesByType": {
+    "*-fired": {
+      "requiredUnits": 600,
+      "fillHeight": 13,
+      "breaksWhenFilled": true,
+      "moldrackable": false,
+      "drop": {
+        "type": "block",
+        "code": "hephtech:cauldron-{metal}-fired"
+      },
+      "shatteredShape": {
+        "base": "game:block/clay/mold/shattered-ingot"
+      }
+    }
+  },
+  "selectionbox": {
+    "x1": 0.0625,
+    "y1": 0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 0.875,
+    "z2": 0.9375
+  },
+  "collisionbox": {
+    "x1": 0.0625,
+    "y1": 0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 0.875,
+    "z2": 0.9375
+  },
+  "blockmaterial": "Ceramic",
+  "resistance": 1.5,
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

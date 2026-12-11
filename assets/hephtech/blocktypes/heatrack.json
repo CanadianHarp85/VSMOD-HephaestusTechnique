@@ -1,0 +1,30 @@
+{
+  "code": "heatrack",
+  "class": "HephTechHeatRack",
+  "entityClass": "HephTechHeatRack",
+  "shape": {
+    "base": "hephtech:block/heatrack"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/iron"
+    },
+    "stone": {
+      "base": "game:block/stone/cobblestone/granite"
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 3,
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "maxStackSize": 1,
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

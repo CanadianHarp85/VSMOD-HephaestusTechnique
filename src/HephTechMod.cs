@@ -25,6 +25,12 @@ public sealed class HephTechMod : ModSystem
         api.RegisterBlockEntityClass("HephTechReference", typeof(ReferenceEntity));
         api.RegisterBlockClass("HephTechFinishingTable", typeof(FinishingTableBlock));
         api.RegisterBlockEntityClass("HephTechFinishingTable", typeof(FinishingTableEntity));
+        api.RegisterBlockClass("HephTechHeatRack", typeof(HeatRackBlock));
+        api.RegisterBlockEntityClass("HephTechHeatRack", typeof(HeatRackEntity));
+        CauldronCooking.Patch(harmony);
+        api.RegisterBlockClass("HephTechMetallurgyFurnace", typeof(MetallurgyFurnaceBlock));
+        api.RegisterBlockEntityClass("HephTechMetallurgyFurnace", typeof(MetallurgyFurnaceEntity));
+        api.RegisterItemClass("HephTechCrucibleShank", typeof(CrucibleShank));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(BlockAnvil), nameof(BlockAnvil.OnBlockInteractStart)),
             prefix: Patch(nameof(BeforeAnvil)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(CollectibleObject), nameof(CollectibleObject.GetHeldItemInfo)),

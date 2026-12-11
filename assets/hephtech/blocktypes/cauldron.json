@@ -1,0 +1,102 @@
+{
+  "code": "cauldron",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "copper",
+        "tinbronze",
+        "bismuthbronze",
+        "blackbronze"
+      ]
+    },
+    {
+      "code": "type",
+      "states": [
+        "fired",
+        "cooked"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "hephtech:block/cauldron"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    },
+    "ceramic": {
+      "base": "game:block/metal/ingot/{metal}"
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 3,
+  "selectionbox": {
+    "x1": 0.125,
+    "y1": 0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 0.8125,
+    "z2": 0.875
+  },
+  "collisionbox": {
+    "x1": 0.125,
+    "y1": 0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 0.8125,
+    "z2": 0.875
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "classByType": {
+    "*-fired": "BlockCookingContainer",
+    "*-cooked": "BlockCookedContainer"
+  },
+  "entityClassByType": {
+    "*-cooked": "CookedContainer"
+  },
+  "maxStackSize": 1,
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter"
+      }
+    },
+    {
+      "name": "Unplaceable"
+    }
+  ],
+  "attributes": {
+    "mealContainer": true,
+    "servingCapacity": 144,
+    "maxTemperature": 200,
+    "storageType": 1,
+    "inFirePitProps": {
+      "useFirepitModel": "Wide"
+    }
+  },
+  "attributesByType": {
+    "*-fired": {
+      "maxServingSize": 144,
+      "cookingContainerSlots": 4,
+      "maxContainerSlotStackSize": 144,
+      "dirtiedBlockCode": "hephtech:cauldron-{metal}-cooked"
+    },
+    "*-cooked": {
+      "emptiedBlockCode": "hephtech:cauldron-{metal}-fired",
+      "allowHeating": true,
+      "handleCookingContainerInteract": true
+    }
+  }
+}

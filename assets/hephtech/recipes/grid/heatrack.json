@@ -1,0 +1,19 @@
+{
+  "ingredientPattern": "SSS,SSS,CSC",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "S": {
+      "type": "block",
+      "code": "game:metal-scraps"
+    },
+    "C": {
+      "type": "block",
+      "code": "game:cobblestone-*"
+    }
+  },
+  "output": {
+    "type": "block",
+    "code": "hephtech:heatrack"
+  }
+}

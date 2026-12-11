@@ -1,0 +1,42 @@
+{
+  "code": "cauldron-bismuthbronze",
+  "shape": {
+    "base": "hephtech:block/cauldron"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/bismuthbronze"
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 3,
+  "selectionbox": {
+    "x1": 0.125,
+    "y1": 0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 0.8125,
+    "z2": 0.875
+  },
+  "collisionbox": {
+    "x1": 0.125,
+    "y1": 0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 0.8125,
+    "z2": 0.875
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "creativeinventory": {},
+  "drops": [
+    {
+      "type": "block",
+      "code": "hephtech:cauldron-bismuthbronze-fired"
+    }
+  ]
+}

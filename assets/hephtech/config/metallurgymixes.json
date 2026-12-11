@@ -1,0 +1,11 @@
+[
+  {
+    "metal": "game:ingot-copper",
+    "additive": "game:powder-charcoal",
+    "output": "hephtech:ingot-carboncopper",
+    "metalUnits": 100,
+    "additiveQuantity": 1,
+    "outputUnits": 100,
+    "minimumTemperature": 1100
+  }
+]

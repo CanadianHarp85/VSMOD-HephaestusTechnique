@@ -1,0 +1,18 @@
+{
+  "code": "ingot",
+  "variantgroups": [{ "code": "metal", "states": ["carboncopper"] }],
+  "shape": { "base": "game:item/ingot" },
+  "textures": {
+    "all": { "base": "game:block/metal/ingot/carboncopper" },
+    "metal": { "base": "game:block/metal/ingot/carboncopper" }
+  },
+  "combustibleProps": {
+    "meltingPoint": 1084,
+    "meltingDuration": 45,
+    "smeltedRatio": 1,
+    "smeltingType": "smelt",
+    "requiresContainer": true,
+    "smeltedStack": { "type": "item", "code": "hephtech:ingot-carboncopper" }
+  },
+  "creativeinventory": { "almostmods": ["*"] }
+}
