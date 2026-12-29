@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.3.0 targets Vintage Story 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.4.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 

@@ -18,6 +18,9 @@
     }
   },
   "creativeinventory": {
+    "almostmods": [
+      "*"
+    ],
     "general": [
       "*"
     ],

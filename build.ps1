@@ -8,7 +8,7 @@ try {
     if ($LASTEXITCODE) { throw 'Hephaestus Technique build failed.' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $releases = [IO.Directory]::CreateDirectory((Join-Path $PWD 'releases')).FullName
-    $name = "HephaestusTechnique_m${version}_VS1.22.7.zip"
+    $name = "HephaestusTechnique_m${version}_VS1.22.8.zip"
     $package = Join-Path $releases $name
     $tempPackage = Join-Path $releases "$name.$([Guid]::NewGuid().ToString('N')).tmp"
     try {

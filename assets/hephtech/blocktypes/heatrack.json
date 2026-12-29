@@ -10,7 +10,7 @@
       "base": "game:block/metal/ingot/iron"
     },
     "stone": {
-      "base": "game:block/stone/cobblestone/granite"
+      "base": "game:block/stone/cobblestone/granite1"
     }
   },
   "blockmaterial": "Metal",

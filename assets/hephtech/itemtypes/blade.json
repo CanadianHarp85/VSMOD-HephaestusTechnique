@@ -92,6 +92,9 @@
   "heldTpIdleAnimation": "falxidle",
   "heldTpHitAnimation": "falx",
   "creativeinventory": {
+    "almostmods": [
+      "*"
+    ],
     "general": [
       "*"
     ],

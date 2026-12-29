@@ -20,6 +20,9 @@
   "blockmaterial": "Wood",
   "resistance": 2,
   "creativeinventory": {
+    "almostmods": [
+      "*"
+    ],
     "general": [
       "*"
     ],

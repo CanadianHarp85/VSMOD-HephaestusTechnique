@@ -23,6 +23,9 @@
     "walk": "game:walk/stone"
   },
   "creativeinventory": {
+    "almostmods": [
+      "*"
+    ],
     "general": [
       "*"
     ],

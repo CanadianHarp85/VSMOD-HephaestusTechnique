@@ -98,6 +98,19 @@ public sealed class HephTechMod : ModSystem
             __1.AppendLine(Lang.Get($"hephtech:pommel-{pommel}"));
     }
 
+    internal static ItemSlot? FindIngredient(IEnumerable<ItemSlot> slots,
+        System.Func<ItemStack, bool> matches, System.Func<ItemStack, bool> ready)
+    {
+        ItemSlot? firstMatch = null;
+        foreach (var slot in slots)
+        {
+            if (slot.Itemstack is not { } stack || !matches(stack)) continue;
+            if (ready(stack)) return slot;
+            firstMatch ??= slot;
+        }
+        return firstMatch;
+    }
+
     private static bool BeforeAnvil(IWorldAccessor __0, IPlayer __1, BlockSelection __2, ref bool __result)
     {
         var world = __0;
@@ -123,8 +136,9 @@ public sealed class HephTechMod : ModSystem
         }
         else if (held.Collectible.Code is { Domain: "game", Path: "shield-crude" })
         {
-            ingredient = hotbar.FirstOrDefault(s =>
-                s.Itemstack?.Collectible.Code is { Domain: "hephtech", Path: "metalstrip-iron" or "metalstrip-steel" });
+            ingredient = FindIngredient(hotbar, stack =>
+                stack.Collectible.Code is { Domain: "hephtech", Path: "metalstrip-iron" or "metalstrip-steel" },
+                stack => stack.StackSize >= 4);
             if (ingredient != null)
             {
                 technique = "blocking";
@@ -135,8 +149,8 @@ public sealed class HephTechMod : ModSystem
         else if (held.Collectible.Code is { Domain: "game", Path: "blade-falx-steel" } or
                  { Domain: "hephtech", Path: "blade-scimitar-steel" })
         {
-            ingredient = hotbar.FirstOrDefault(s => s.Itemstack?.Collectible.Code is
-                { Domain: "game" or "standresolute", Path: "ingot-iridium" or "ingot-titanium" });
+            ingredient = FindIngredient(hotbar, stack => stack.Collectible.Code is
+                { Domain: "game" or "standresolute", Path: "ingot-iridium" or "ingot-titanium" }, IsHot);
             if (ingredient != null)
             {
                 technique = "otherworldly";
@@ -146,7 +160,7 @@ public sealed class HephTechMod : ModSystem
             }
             else if (held.Collectible.Code.Domain == "game")
             {
-                ingredient = hotbar.FirstOrDefault(s => s.Itemstack?.Collectible.Code is { Domain: "game", Path: "ingot-steel" });
+                ingredient = FindIngredient(hotbar, stack => stack.Collectible.Code is { Domain: "game", Path: "ingot-steel" }, IsHot);
                 if (ingredient != null)
                 {
                     technique = "curvedblades";
@@ -165,8 +179,7 @@ public sealed class HephTechMod : ModSystem
         if (product?.StartsWith("blade-scimitar-", StringComparison.Ordinal) == true &&
             technique != "curvedblades" && !HasReference("curvedblades")) return false;
         if (ingredient.StackSize < quantity) return Deny("missing-strips");
-        if (technique is "curvedblades" or "otherworldly" &&
-            ingredient.Itemstack.Collectible.GetTemperature(world, ingredient.Itemstack) < 800)
+        if (technique is "curvedblades" or "otherworldly" && !IsHot(ingredient.Itemstack))
             return Deny("cold-metal");
 
         if (pommel)
@@ -192,6 +205,8 @@ public sealed class HephTechMod : ModSystem
             server.SendMessage(GlobalConstants.GeneralChatGroup,
                 Lang.Get("hephtech:finished", slot.Itemstack.GetName()), EnumChatType.Notification);
         return false;
+
+        bool IsHot(ItemStack stack) => stack.Collectible.GetTemperature(world, stack) >= 800;
 
         bool HasReference(string required)
         {

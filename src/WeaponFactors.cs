@@ -167,28 +167,31 @@ internal sealed class WeaponFactors : IDisposable
 
     private static bool IsFungus(AssetLocation? code) => code is { Domain: "retrotale" } &&
         (code.Path.StartsWith("reishin", StringComparison.Ordinal) || code.Path.StartsWith("jellyreishin", StringComparison.Ordinal) ||
-        code.Path.StartsWith("tiollic", StringComparison.Ordinal) || code.Path.StartsWith("glirt", StringComparison.Ordinal));
+        code.Path.StartsWith("tiollic", StringComparison.Ordinal) || code.Path.StartsWith("glirt", StringComparison.Ordinal) ||
+        code.Path is "sod" or "royal-razorback-male" or "shroomlord");
 
     private void DropFactor(Entity entity, DamageSource damage)
     {
         if (damage?.GetCauseEntity() is not EntityPlayer || entity.Code is not { } code) return;
-        (string? id, int odds) = code switch
-        {
-            { Domain: "game", Path: "eidolon-immobilized" or "eidolon-locomotion" } => ("rungin", 8),
-            { Domain: "game", Path: "bear-brown-male" or "bear-brown-female" } => ("rungin", 50),
-            { Domain: "game", Path: "bowtorn-nightmare" or "shiver-bellhead" or "shiver-bellhead-nightmare" } => ("darkness", 12),
-            { Domain: "game", Path: "bell-normal" or "locust-corrupt" or "locust-bronze" } => ("machine", 12),
-            { Domain: "retrotale", Path: "jellyreishin" or "jelly-reishin" or "reishin-jelly" } => ("fungus", 1),
-            { Domain: "standresolute", Path: "valkoyev" } or { Domain: "retrotale", Path: "resolute-valkoyev" } => ("vigilant", 1),
-            { Domain: "retrotale" or "standresolute", Path: "archvalkoyev" } => ("divine", 1),
-            { Domain: "retrotale", Path: "embergloss" } => ("heatsink", 1),
-            _ => (null, 1)
-        };
-
+        var (id, odds) = DropRule(code);
         if (id != null && api.World.Rand.Next(odds) == 0 &&
             api.World.GetItem(new AssetLocation("hephtech", $"factor-{id}")) is { } factor)
             api.World.SpawnItemEntity(new ItemStack(factor), entity.Pos.XYZ);
     }
+
+    internal static (string? Id, int Odds) DropRule(AssetLocation code) => code switch
+        {
+            { Domain: "game", Path: "eidolon-immobilized" or "eidolon-locomotion" } => ("rungin", 8),
+            { Domain: "game", Path: "bear-brown-adult-male" or "bear-brown-adult-female" or "bear-brown-male" or "bear-brown-female" } => ("rungin", 50),
+            { Domain: "game", Path: "bowtorn-nightmare" or "shiver-bellhead" or "shiver-bellhead-nightmare" } => ("darkness", 12),
+            { Domain: "game", Path: "bell-normal" or "locust-corrupt" or "locust-bronze" } => ("machine", 12),
+            { Domain: "retrotale", Path: "jellyreishin" or "jelly-reishin" or "reishin-jelly" } => ("fungus", 1),
+            { Domain: "standresolute", Path: "valkoyev" } or { Domain: "retrotale", Path: "resolute-valkoyev" } => ("vigilant", 1),
+            { Domain: "retrotale" or "standresolute", Path: "archvalkoyev" } or
+            { Domain: "rustremover", Path: "archvalkoyev-creation" } => ("divine", 1),
+            { Domain: "retrotale", Path: "embergloss" } => ("heatsink", 1),
+            _ => (null, 1)
+        };
 
     public void Dispose()
     {
