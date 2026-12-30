@@ -36,6 +36,8 @@ public sealed class HephTechMod : ModSystem
         harmony.Patch(AccessTools.DeclaredMethod(typeof(CollectibleObject), nameof(CollectibleObject.GetHeldItemInfo)),
             postfix: Patch(nameof(AddPommelInfo)));
 
+        Refinement.Patch(harmony);
+
         var spikes = api.ModLoader.GetModSystem("StabilitySpikes.StabilitySpikesMod");
         if (spikes?.GetType().Assembly.GetType("StabilitySpikes.HeldBeaconsAndRifts") is { } beacons)
         {
@@ -55,17 +57,21 @@ public sealed class HephTechMod : ModSystem
     {
         renderer = new FittingRenderer(api);
         renderer.Start(harmony);
+        _ = new OreGlimpse(api);
     }
 
     public override void StartServerSide(ICoreServerAPI api)
     {
         factors = new WeaponFactors(api, harmony);
-        api.Event.DidBreakBlock += (_, blockId, selection) =>
+        api.Event.DidBreakBlock += (player, blockId, selection) =>
         {
+            Refinement.AfterBreak(player, api.World.Blocks[blockId]);
             if (selection?.Position is not { } pos ||
                 api.World.Blocks[blockId].Code is not { Domain: "game", Path: "clutteredbookshelfwithlore" } ||
                 api.World.Rand.Next(4) != 0) return;
-            string code = Techniques[api.World.Rand.Next(Techniques.Length)];
+            // Without Dirty Slime nobody could use the refinement book, so it stays out of the ruins.
+            string[] found = api.World.GetItem(Refinement.Slime) is { IsMissing: false } ? [.. Techniques, Refinement.Technique] : Techniques;
+            string code = found[api.World.Rand.Next(found.Length)];
             if (api.World.GetItem(new AssetLocation("hephtech", $"smithmanual-{code}")) is { } manual)
                 api.World.SpawnItemEntity(new ItemStack(manual), pos.ToVec3d().Add(.5, .5, .5));
         };

@@ -8,7 +8,8 @@
         "pommel",
         "curvedblades",
         "otherworldly",
-        "blocking"
+        "blocking",
+        "minerologist"
       ]
     }
   ],
@@ -16,9 +17,16 @@
   "shape": {
     "base": "game:block/clutter/bookshelves/small-normal"
   },
-  "textures": {
-    "cover": {
-      "base": "game:item/lore/normal-darkgray"
+  "texturesByType": {
+    "*-minerologist": {
+      "cover": {
+        "base": "game:item/lore/normal-brown"
+      }
+    },
+    "*": {
+      "cover": {
+        "base": "game:item/lore/normal-darkgray"
+      }
     }
   },
   "attributes": {

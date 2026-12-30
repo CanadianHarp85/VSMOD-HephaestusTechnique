@@ -20,7 +20,6 @@
 - Compositions, by a different author than Core of Rust, explains the lava process and automated harvesting. Lava must travel over twelve matching mineral blocks, descend at least once, then flow down beside water before solidifying into that mineral.
 - Rise of Shatter teaches a Helve Pick for automated block breaking.
 - Maintain a standalone Mantlestone route for the Vulcan Forge. Mantlestone needs an iron pickaxe and takes forty-five seconds to break. A Meteoritic Helve Hammer on an anvil breaks it into stone for cobble. The shorter, roofed Mantlestone Forge triples fuel performance and reaches 3,700 °C with bellows.
-- The Minerologist Refinment Book grants twelve-block ore sight for two seconds after breaking stone or ore with an infused pickaxe. The process infuses Dirty Slime into molten metal and uses iron or steel processed at 900 °C or hotter.
 
 ## Huskblades and Factors
 
