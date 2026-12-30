@@ -13,7 +13,7 @@ namespace HephaestusTechnique;
 public sealed class HephTechMod : ModSystem
 {
     internal const string Pommel = "hephtech-pommel";
-    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking"];
+    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking", ProngedSpears.Technique, TitanSmithing.Technique];
     private FittingRenderer? renderer;
     private WeaponFactors? factors;
     private readonly Harmony harmony = new("hephtech.smithing");
@@ -37,6 +37,7 @@ public sealed class HephTechMod : ModSystem
             postfix: Patch(nameof(AddPommelInfo)));
 
         Refinement.Patch(harmony);
+        TitanSmithing.Patch(harmony);
 
         var spikes = api.ModLoader.GetModSystem("StabilitySpikes.StabilitySpikesMod");
         if (spikes?.GetType().Assembly.GetType("StabilitySpikes.HeldBeaconsAndRifts") is { } beacons)
@@ -175,6 +176,16 @@ public sealed class HephTechMod : ModSystem
             }
         }
 
+        else if (ProngedSpears.Next(held) is { } next && world.GetItem(new AssetLocation("hephtech", next.Product)) != null)
+        {
+            ingredient = FindIngredient(hotbar, stack => stack.Collectible.Code.Equals(next.Head), stack => ProngedSpears.IsHot(world, stack));
+            if (ingredient != null)
+            {
+                technique = ProngedSpears.Technique;
+                product = next.Product;
+            }
+        }
+
         if (technique == null || ingredient?.Itemstack == null) return true;
         __result = true;
         if (world.Side != EnumAppSide.Server || !world.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use))
@@ -187,6 +198,8 @@ public sealed class HephTechMod : ModSystem
         if (ingredient.StackSize < quantity) return Deny("missing-strips");
         if (technique is "curvedblades" or "otherworldly" && !IsHot(ingredient.Itemstack))
             return Deny("cold-metal");
+        if (technique == ProngedSpears.Technique && ProngedSpears.Problem(world, anvil, player, ingredient.Itemstack) is { } flaw)
+            return Deny(flaw);
 
         if (pommel)
         {

@@ -1,0 +1,66 @@
+{
+  "code": "biprong",
+  "class": "EntityProjectile",
+  "tags": [
+    "inanimate",
+    "projectile"
+  ],
+  "hitboxSize": {
+    "x": 0.125,
+    "y": 0.125
+  },
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "copper",
+        "bismuthbronze",
+        "tinbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel",
+        "titanium"
+      ]
+    }
+  ],
+  "attributes": {
+    "isProjectile": true
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "hephtech:item/biprong/{metal}",
+      "offsetX": -0.8125
+    },
+    "behaviors": [
+      {
+        "code": "passivephysics",
+        "groundDragFactor": 1,
+        "airDragFactor": 0.25,
+        "gravityFactor": 0.75
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "passivephysics",
+        "groundDragFactor": 1,
+        "airDragFactor": 0.25,
+        "gravityFactor": 0.75
+      },
+      {
+        "code": "despawn",
+        "minSeconds": 600
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  },
+  "sounds": {}
+}

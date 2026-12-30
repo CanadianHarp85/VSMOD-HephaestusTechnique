@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.5.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.6.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -12,7 +12,22 @@ Manuals can drop from ruined lore bookshelves. Read the manual, then right-click
 | Otherworldly Smithing | Hold a steel falx or scimitar and keep a hot iridium or titanium ingot in your hotbar. Sneak and use the anvil to reforge the blade. Scimitars also require Curved Blades. The ingots come from the game or a compatible metal mod. |
 | Book of Blocking | Chisel an iron or steel plate into four strips. Hold a crude shield and keep four matching strips in your hotbar. Sneak and use the anvil to make a tower shield. |
 | Minerologist Refinement Book | Needs RetroTale for its Dirty Slime. Use Dirty Slime, without sneaking, on iron or steel at 900 °C or hotter, either on the anvil or in an ingot mold. Forge that metal into a pickaxe head and craft the pickaxe. Whenever it breaks stone or ore, every ore within 12 blocks shows through the rock for 2 seconds. Other tools forged from the metal gain nothing. |
+| Book of Spears | Hold a metal spear and keep a spearhead of the same metal in your hotbar, hot enough to work. Sneak and use the anvil to weld it on. The spear becomes a Biprong with 1.5× its damage. Repeat with the Biprong for a Trident with 2× the damage of the original spear. The bonus counts in the hand and thrown. |
+| Titan Smithing | Lets you work titanium on a steel anvil, once it is 834 °C or hotter. See [Titanium](#titanium). Titanium Biprongs and Tridents need this book too. |
 | Pommel Technique Book | File it within eight blocks of the Finishing Table. Put a sword in the blade bed and a Stable or Unstable Beacon in the pommel tray, then use a hammer on the table. The sword carries the held beacon effect. |
+
+## Titanium
+
+Titan Smithing opens every steel tool head, weapon head, chain, scale, plate and shield recipe to titanium. The finished tools, weapons, arrows, shields and armor use the game's own recipes.
+
+| Compared with steel | Titanium |
+| --- | --- |
+| Durability | 1.25× |
+| Mining speed and damage | 1.1× |
+| Armor protection | The same |
+| Armor penalties | Half |
+
+The game itself has no titanium tools, so the mod adds them when the world loads. Titanium cannot be cast in tool molds or quenched. Otherworldly Smithing keeps its own way to reforge steel blades with titanium.
 
 ## Finishing Table
 

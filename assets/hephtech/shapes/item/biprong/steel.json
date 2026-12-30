@@ -1,0 +1,2785 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "metal": "game:block/metal/ingot/steel",
+  "string": "game:item/resource/string",
+  "handle": "game:item/tool/handle"
+ },
+ "elements": [
+  {
+   "name": "origin5",
+   "from": [
+    14.0,
+    0.5,
+    7.75
+   ],
+   "to": [
+    14.0,
+    0.5,
+    7.75
+   ],
+   "rotationOrigin": [
+    8.0,
+    0.0,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#string",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#string",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#string",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#string",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#string",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#string",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "children": [
+    {
+     "name": "handle5",
+     "from": [
+      -8.0,
+      -0.5,
+      -0.5
+     ],
+     "to": [
+      5.0,
+      1.0,
+      1.0
+     ],
+     "rotationOrigin": [
+      -8.0,
+      -0.5,
+      -0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        5.5,
+        13.0,
+        7.0
+       ]
+      },
+      "east": {
+       "texture": "#handle",
+       "uv": [
+        7.0,
+        0.5,
+        8.5,
+        2.0
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "enabled": false
+      },
+      "south": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        10.5,
+        13.0,
+        12.0
+       ]
+      },
+      "west": {
+       "texture": "#handle",
+       "uv": [
+        14.0,
+        10.0,
+        15.5,
+        11.5
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "enabled": false
+      },
+      "up": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        4.5,
+        13.0,
+        6.0
+       ]
+      },
+      "down": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        5.0,
+        13.0,
+        6.5
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "SocketD4",
+       "from": [
+        10.5,
+        -0.25,
+        -0.25
+       ],
+       "to": [
+        13.5,
+        0.25,
+        1.75
+       ],
+       "rotationOrigin": [
+        10.5,
+        -0.25,
+        -0.25
+       ],
+       "faces": {
+        "north": {
+         "texture": "#metal",
+         "uv": [
+          0.0,
+          0.0,
+          3.0,
+          0.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "east": {
+         "texture": "#metal",
+         "uv": [
+          0.0,
+          0.0,
+          2.0,
+          0.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#metal",
+         "uv": [
+          0.0,
+          0.0,
+          3.0,
+          0.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "west": {
+         "texture": "#metal",
+         "uv": [
+          0.0,
+          0.0,
+          2.0,
+          0.5
+         ]
+        },
+        "up": {
+         "texture": "#metal",
+         "uv": [
+          0.0,
+          0.0,
+          3.0,
+          2.0
+         ]
+        },
+        "down": {
+         "texture": "#metal",
+         "uv": [
+          0.0,
+          0.0,
+          3.0,
+          2.0
+         ]
+        }
+       },
+       "children": [
+        {
+         "name": "SocketU4",
+         "from": [
+          0.0,
+          1.5,
+          0.0
+         ],
+         "to": [
+          3.0,
+          2.0,
+          2.0
+         ],
+         "rotationOrigin": [
+          0.0,
+          1.5,
+          0.0
+         ],
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.5
+           ],
+           "enabled": false
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            2.0,
+            0.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            2.0,
+            0.5
+           ]
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+           ],
+           "rotation": 180
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+           ]
+          }
+         }
+        },
+        {
+         "name": "SocketN7",
+         "from": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "to": [
+          3.0,
+          2.0,
+          0.5
+         ],
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+           ]
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ]
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          }
+         },
+         "children": [
+          {
+           "name": "SocketNface7",
+           "from": [
+            0.0,
+            0.5,
+            0.0
+           ],
+           "to": [
+            0.0,
+            1.5,
+            0.5
+           ],
+           "rotationOrigin": [
+            0.0,
+            0.5,
+            0.0
+           ],
+           "faces": {
+            "north": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "enabled": false
+            },
+            "east": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "enabled": false
+            },
+            "south": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "enabled": false
+            },
+            "west": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ]
+            },
+            "up": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              0.5
+             ],
+             "enabled": false
+            },
+            "down": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              0.5
+             ],
+             "enabled": false
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "SocketN8",
+         "from": [
+          0.0,
+          0.0,
+          1.5
+         ],
+         "to": [
+          3.0,
+          2.0,
+          2.0
+         ],
+         "rotationOrigin": [
+          0.0,
+          0.0,
+          1.5
+         ],
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+           ]
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+           ],
+           "rotation": 180,
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ]
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          }
+         },
+         "children": [
+          {
+           "name": "SocketNface8",
+           "from": [
+            0.0,
+            0.5,
+            0.0
+           ],
+           "to": [
+            0.0,
+            1.5,
+            0.5
+           ],
+           "rotationOrigin": [
+            0.0,
+            0.5,
+            0.0
+           ],
+           "faces": {
+            "north": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "enabled": false
+            },
+            "east": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "enabled": false
+            },
+            "south": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "enabled": false
+            },
+            "west": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              1.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ]
+            },
+            "up": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              0.5
+             ],
+             "enabled": false
+            },
+            "down": {
+             "texture": "#metal",
+             "uv": [
+              0.0,
+              0.0,
+              0.5,
+              0.5
+             ],
+             "enabled": false
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "end4",
+         "from": [
+          2.5,
+          0.0,
+          0.0
+         ],
+         "to": [
+          3.0,
+          2.0,
+          2.0
+         ],
+         "rotationOrigin": [
+          2.5,
+          0.0,
+          0.0
+         ],
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "enabled": false
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+           ]
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "enabled": false
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ]
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "enabled": false
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+           ],
+           "enabled": false
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "handle 6",
+     "from": [
+      -24.0,
+      -0.5,
+      -0.5
+     ],
+     "to": [
+      -8.0,
+      1.0,
+      1.0
+     ],
+     "rotationOrigin": [
+      -24.0,
+      -0.5,
+      -0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        5.5,
+        16.0,
+        7.0
+       ]
+      },
+      "east": {
+       "texture": "#handle",
+       "uv": [
+        0.5,
+        0.5,
+        2.0,
+        2.0
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "enabled": false
+      },
+      "south": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        10.5,
+        16.0,
+        12.0
+       ]
+      },
+      "west": {
+       "texture": "#handle",
+       "uv": [
+        14.0,
+        10.0,
+        15.5,
+        11.5
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "enabled": false
+      },
+      "up": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        4.5,
+        16.0,
+        6.0
+       ]
+      },
+      "down": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        5.0,
+        16.0,
+        6.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "handle 28",
+     "from": [
+      -31.0,
+      -0.5,
+      -0.5
+     ],
+     "to": [
+      -24.0,
+      1.0,
+      1.0
+     ],
+     "rotationOrigin": [
+      -31.0,
+      -0.5,
+      -0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        5.5,
+        7.0,
+        7.0
+       ]
+      },
+      "east": {
+       "texture": "#handle",
+       "uv": [
+        0.5,
+        0.5,
+        2.0,
+        2.0
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "enabled": false
+      },
+      "south": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        10.5,
+        7.0,
+        12.0
+       ]
+      },
+      "west": {
+       "texture": "#handle",
+       "uv": [
+        14.0,
+        10.0,
+        15.5,
+        11.5
+       ]
+      },
+      "up": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        4.5,
+        7.0,
+        6.0
+       ]
+      },
+      "down": {
+       "texture": "#handle",
+       "uv": [
+        0.0,
+        5.0,
+        7.0,
+        6.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "Tang5-p0",
+     "from": [
+      5.6,
+      -2.2,
+      -0.25
+     ],
+     "to": [
+      10.51,
+      -1.7,
+      0.75
+     ],
+     "rotationOrigin": [
+      5.0,
+      -1.95,
+      0.25
+     ],
+     "rotationX": 90.0,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        0.5,
+        8.5,
+        6.0,
+        9.0
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        8.0,
+        3.0,
+        8.5
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        4.0,
+        7.5,
+        9.5,
+        8.0
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        6.0,
+        3.0,
+        6.5
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        5.5,
+        7.5,
+        11.0
+       ],
+       "rotation": 270
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        2.5,
+        9.0,
+        8.0,
+        10.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Center5-p0",
+       "from": [
+        4.91,
+        0.0,
+        0.25
+       ],
+       "to": [
+        9.91,
+        0.5,
+        0.75
+       ],
+       "rotationOrigin": [
+        4.91,
+        0.0,
+        0.25
+       ],
+       "faces": {
+        "north": {
+         "texture": "#metal",
+         "uv": [
+          1.5,
+          5.0,
+          6.5,
+          5.5
+         ]
+        },
+        "east": {
+         "texture": "#metal",
+         "uv": [
+          9.0,
+          15.0,
+          9.5,
+          15.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#metal",
+         "uv": [
+          2.5,
+          5.5,
+          7.5,
+          6.0
+         ]
+        },
+        "west": {
+         "texture": "#metal",
+         "uv": [
+          1.5,
+          1.0,
+          2.0,
+          1.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "up": {
+         "texture": "#metal",
+         "uv": [
+          5.0,
+          3.5,
+          5.5,
+          8.5
+         ],
+         "rotation": 270
+        },
+        "down": {
+         "texture": "#metal",
+         "uv": [
+          2.0,
+          5.0,
+          2.5,
+          10.0
+         ],
+         "rotation": 270
+        }
+       },
+       "children": [
+        {
+         "name": "Point5-p0",
+         "from": [
+          5.0,
+          0.01,
+          0.0
+         ],
+         "to": [
+          5.35,
+          0.49,
+          0.35
+         ],
+         "rotationOrigin": [
+          5.0,
+          0.0,
+          0.0
+         ],
+         "rotationY": -45.0,
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            11.5,
+            7.5,
+            12.0,
+            8.0
+           ]
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            11.0,
+            9.5,
+            11.5,
+            10.0
+           ]
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            5.0,
+            11.5,
+            5.5,
+            12.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            5.5,
+            7.0,
+            6.0,
+            7.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            1.5,
+            4.0,
+            2.0,
+            4.5
+           ]
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            11.0,
+            8.5,
+            11.5,
+            9.0
+           ]
+          }
+         }
+        },
+        {
+         "name": "BladeN15-p0",
+         "from": [
+          -1.0,
+          0.01,
+          0.0
+         ],
+         "to": [
+          5.0,
+          0.49,
+          0.5
+         ],
+         "rotationOrigin": [
+          5.0,
+          0.0,
+          -0.01
+         ],
+         "rotationY": -11.0,
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            7.5,
+            9.0,
+            13.5,
+            9.5
+           ],
+           "rotation": 180
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            1.0,
+            6.5,
+            1.5,
+            7.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            5.5,
+            3.5,
+            11.5,
+            4.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            6.0,
+            1.0,
+            6.5,
+            1.5
+           ]
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            12.0,
+            6.0,
+            12.5,
+            12.0
+           ],
+           "rotation": 270
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            0.5,
+            2.5,
+            1.0,
+            8.5
+           ],
+           "rotation": 270
+          }
+         },
+         "children": [
+          {
+           "name": "BladeN16-p0",
+           "from": [
+            0.0,
+            0.0,
+            0.5
+           ],
+           "to": [
+            3.5,
+            0.48,
+            1.0
+           ],
+           "rotationOrigin": [
+            0.0,
+            -0.01,
+            0.49
+           ],
+           "faces": {
+            "north": {
+             "texture": "#metal",
+             "uv": [
+              9.5,
+              1.5,
+              13.0,
+              2.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "east": {
+             "texture": "#metal",
+             "uv": [
+              13.5,
+              12.0,
+              14.0,
+              12.5
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "south": {
+             "texture": "#metal",
+             "uv": [
+              7.5,
+              6.5,
+              11.0,
+              7.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "west": {
+             "texture": "#metal",
+             "uv": [
+              1.5,
+              10.0,
+              2.0,
+              10.5
+             ]
+            },
+            "up": {
+             "texture": "#metal",
+             "uv": [
+              15.0,
+              7.5,
+              15.5,
+              11.0
+             ],
+             "rotation": 270
+            },
+            "down": {
+             "texture": "#metal",
+             "uv": [
+              2.5,
+              12.0,
+              6.0,
+              12.5
+             ]
+            }
+           },
+           "children": [
+            {
+             "name": "BladeN17-p0",
+             "from": [
+              0.0,
+              0.01,
+              -0.5
+             ],
+             "to": [
+              0.6,
+              0.47,
+              1.5
+             ],
+             "rotationOrigin": [
+              0.0,
+              -0.01,
+              -0.51
+             ],
+             "rotationY": -39.0,
+             "faces": {
+              "north": {
+               "texture": "#metal",
+               "uv": [
+                0.5,
+                6.5,
+                1.0,
+                7.0
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "east": {
+               "texture": "#metal",
+               "uv": [
+                2.5,
+                7.0,
+                4.5,
+                7.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "south": {
+               "texture": "#metal",
+               "uv": [
+                5.5,
+                10.5,
+                6.0,
+                11.0
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "west": {
+               "texture": "#metal",
+               "uv": [
+                8.5,
+                3.0,
+                10.5,
+                3.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ]
+              },
+              "up": {
+               "texture": "#metal",
+               "uv": [
+                11.5,
+                7.5,
+                13.5,
+                8.0
+               ],
+               "rotation": 90
+              },
+              "down": {
+               "texture": "#metal",
+               "uv": [
+                8.0,
+                7.5,
+                8.5,
+                9.5
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "BladeS15-p0",
+         "from": [
+          -1.0,
+          0.01,
+          0.0
+         ],
+         "to": [
+          5.0,
+          0.49,
+          0.5
+         ],
+         "rotationOrigin": [
+          5.0,
+          0.0,
+          0.49
+         ],
+         "rotationY": 11.0,
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            8.0,
+            9.0,
+            14.0,
+            9.5
+           ]
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            8.5,
+            1.5,
+            9.0,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            12.0,
+            4.0,
+            12.5,
+            10.0
+           ],
+           "rotation": 270,
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ]
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            2.5,
+            3.5,
+            3.0,
+            4.0
+           ]
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            0.5,
+            0.0,
+            1.0,
+            6.0
+           ],
+           "rotation": 90
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            7.0,
+            9.5,
+            13.0,
+            10.0
+           ],
+           "rotation": 180
+          }
+         },
+         "children": [
+          {
+           "name": "BladeS16-p0",
+           "from": [
+            0.0,
+            0.0,
+            -0.5
+           ],
+           "to": [
+            3.5,
+            0.48,
+            0.0
+           ],
+           "rotationOrigin": [
+            0.0,
+            -0.01,
+            -0.51
+           ],
+           "faces": {
+            "north": {
+             "texture": "#metal",
+             "uv": [
+              1.0,
+              5.5,
+              4.5,
+              6.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "east": {
+             "texture": "#metal",
+             "uv": [
+              1.5,
+              4.5,
+              2.0,
+              5.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "south": {
+             "texture": "#metal",
+             "uv": [
+              11.0,
+              1.0,
+              14.5,
+              1.5
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "west": {
+             "texture": "#metal",
+             "uv": [
+              2.0,
+              10.5,
+              2.5,
+              11.0
+             ]
+            },
+            "up": {
+             "texture": "#metal",
+             "uv": [
+              6.5,
+              4.0,
+              7.0,
+              7.5
+             ],
+             "rotation": 270
+            },
+            "down": {
+             "texture": "#metal",
+             "uv": [
+              0.5,
+              7.0,
+              4.0,
+              7.5
+             ]
+            }
+           },
+           "children": [
+            {
+             "name": "BladeS17-p0",
+             "from": [
+              0.0,
+              0.01,
+              -1.0
+             ],
+             "to": [
+              0.6,
+              0.47,
+              1.0
+             ],
+             "rotationOrigin": [
+              0.0,
+              -0.01,
+              1.0
+             ],
+             "rotationY": 39.0,
+             "faces": {
+              "north": {
+               "texture": "#metal",
+               "uv": [
+                14.5,
+                1.0,
+                15.0,
+                1.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "east": {
+               "texture": "#metal",
+               "uv": [
+                0.0,
+                10.5,
+                2.0,
+                11.0
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "south": {
+               "texture": "#metal",
+               "uv": [
+                12.5,
+                5.0,
+                13.0,
+                5.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "west": {
+               "texture": "#metal",
+               "uv": [
+                13.5,
+                8.0,
+                15.5,
+                8.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ]
+              },
+              "up": {
+               "texture": "#metal",
+               "uv": [
+                11.0,
+                9.0,
+                13.0,
+                9.5
+               ],
+               "rotation": 90
+              },
+              "down": {
+               "texture": "#metal",
+               "uv": [
+                7.0,
+                10.0,
+                7.5,
+                12.0
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tang5-p1",
+     "from": [
+      5.6,
+      2.2,
+      -0.25
+     ],
+     "to": [
+      10.51,
+      2.7,
+      0.75
+     ],
+     "rotationOrigin": [
+      5.0,
+      2.45,
+      0.25
+     ],
+     "rotationX": 90.0,
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        0.5,
+        8.5,
+        6.0,
+        9.0
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        8.0,
+        3.0,
+        8.5
+       ],
+       "windMode": [
+        -1,
+        -1,
+        -1,
+        -1
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        4.0,
+        7.5,
+        9.5,
+        8.0
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        2.0,
+        6.0,
+        3.0,
+        6.5
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        6.5,
+        5.5,
+        7.5,
+        11.0
+       ],
+       "rotation": 270
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        2.5,
+        9.0,
+        8.0,
+        10.0
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Center5-p1",
+       "from": [
+        4.91,
+        0.0,
+        0.25
+       ],
+       "to": [
+        9.91,
+        0.5,
+        0.75
+       ],
+       "rotationOrigin": [
+        4.91,
+        0.0,
+        0.25
+       ],
+       "faces": {
+        "north": {
+         "texture": "#metal",
+         "uv": [
+          1.5,
+          5.0,
+          6.5,
+          5.5
+         ]
+        },
+        "east": {
+         "texture": "#metal",
+         "uv": [
+          9.0,
+          15.0,
+          9.5,
+          15.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "south": {
+         "texture": "#metal",
+         "uv": [
+          2.5,
+          5.5,
+          7.5,
+          6.0
+         ]
+        },
+        "west": {
+         "texture": "#metal",
+         "uv": [
+          1.5,
+          1.0,
+          2.0,
+          1.5
+         ],
+         "windMode": [
+          -1,
+          -1,
+          -1,
+          -1
+         ],
+         "enabled": false
+        },
+        "up": {
+         "texture": "#metal",
+         "uv": [
+          5.0,
+          3.5,
+          5.5,
+          8.5
+         ],
+         "rotation": 270
+        },
+        "down": {
+         "texture": "#metal",
+         "uv": [
+          2.0,
+          5.0,
+          2.5,
+          10.0
+         ],
+         "rotation": 270
+        }
+       },
+       "children": [
+        {
+         "name": "Point5-p1",
+         "from": [
+          5.0,
+          0.01,
+          0.0
+         ],
+         "to": [
+          5.35,
+          0.49,
+          0.35
+         ],
+         "rotationOrigin": [
+          5.0,
+          0.0,
+          0.0
+         ],
+         "rotationY": -45.0,
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            11.5,
+            7.5,
+            12.0,
+            8.0
+           ]
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            11.0,
+            9.5,
+            11.5,
+            10.0
+           ]
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            5.0,
+            11.5,
+            5.5,
+            12.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            5.5,
+            7.0,
+            6.0,
+            7.5
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            1.5,
+            4.0,
+            2.0,
+            4.5
+           ]
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            11.0,
+            8.5,
+            11.5,
+            9.0
+           ]
+          }
+         }
+        },
+        {
+         "name": "BladeN15-p1",
+         "from": [
+          -1.0,
+          0.01,
+          0.0
+         ],
+         "to": [
+          5.0,
+          0.49,
+          0.5
+         ],
+         "rotationOrigin": [
+          5.0,
+          0.0,
+          -0.01
+         ],
+         "rotationY": -11.0,
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            7.5,
+            9.0,
+            13.5,
+            9.5
+           ],
+           "rotation": 180
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            1.0,
+            6.5,
+            1.5,
+            7.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            5.5,
+            3.5,
+            11.5,
+            4.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            6.0,
+            1.0,
+            6.5,
+            1.5
+           ]
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            12.0,
+            6.0,
+            12.5,
+            12.0
+           ],
+           "rotation": 270
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            0.5,
+            2.5,
+            1.0,
+            8.5
+           ],
+           "rotation": 270
+          }
+         },
+         "children": [
+          {
+           "name": "BladeN16-p1",
+           "from": [
+            0.0,
+            0.0,
+            0.5
+           ],
+           "to": [
+            3.5,
+            0.48,
+            1.0
+           ],
+           "rotationOrigin": [
+            0.0,
+            -0.01,
+            0.49
+           ],
+           "faces": {
+            "north": {
+             "texture": "#metal",
+             "uv": [
+              9.5,
+              1.5,
+              13.0,
+              2.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "east": {
+             "texture": "#metal",
+             "uv": [
+              13.5,
+              12.0,
+              14.0,
+              12.5
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "south": {
+             "texture": "#metal",
+             "uv": [
+              7.5,
+              6.5,
+              11.0,
+              7.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "west": {
+             "texture": "#metal",
+             "uv": [
+              1.5,
+              10.0,
+              2.0,
+              10.5
+             ]
+            },
+            "up": {
+             "texture": "#metal",
+             "uv": [
+              15.0,
+              7.5,
+              15.5,
+              11.0
+             ],
+             "rotation": 270
+            },
+            "down": {
+             "texture": "#metal",
+             "uv": [
+              2.5,
+              12.0,
+              6.0,
+              12.5
+             ]
+            }
+           },
+           "children": [
+            {
+             "name": "BladeN17-p1",
+             "from": [
+              0.0,
+              0.01,
+              -0.5
+             ],
+             "to": [
+              0.6,
+              0.47,
+              1.5
+             ],
+             "rotationOrigin": [
+              0.0,
+              -0.01,
+              -0.51
+             ],
+             "rotationY": -39.0,
+             "faces": {
+              "north": {
+               "texture": "#metal",
+               "uv": [
+                0.5,
+                6.5,
+                1.0,
+                7.0
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "east": {
+               "texture": "#metal",
+               "uv": [
+                2.5,
+                7.0,
+                4.5,
+                7.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "south": {
+               "texture": "#metal",
+               "uv": [
+                5.5,
+                10.5,
+                6.0,
+                11.0
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "west": {
+               "texture": "#metal",
+               "uv": [
+                8.5,
+                3.0,
+                10.5,
+                3.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ]
+              },
+              "up": {
+               "texture": "#metal",
+               "uv": [
+                11.5,
+                7.5,
+                13.5,
+                8.0
+               ],
+               "rotation": 90
+              },
+              "down": {
+               "texture": "#metal",
+               "uv": [
+                8.0,
+                7.5,
+                8.5,
+                9.5
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "BladeS15-p1",
+         "from": [
+          -1.0,
+          0.01,
+          0.0
+         ],
+         "to": [
+          5.0,
+          0.49,
+          0.5
+         ],
+         "rotationOrigin": [
+          5.0,
+          0.0,
+          0.49
+         ],
+         "rotationY": 11.0,
+         "faces": {
+          "north": {
+           "texture": "#metal",
+           "uv": [
+            8.0,
+            9.0,
+            14.0,
+            9.5
+           ]
+          },
+          "east": {
+           "texture": "#metal",
+           "uv": [
+            8.5,
+            1.5,
+            9.0,
+            2.0
+           ],
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ],
+           "enabled": false
+          },
+          "south": {
+           "texture": "#metal",
+           "uv": [
+            12.0,
+            4.0,
+            12.5,
+            10.0
+           ],
+           "rotation": 270,
+           "windMode": [
+            -1,
+            -1,
+            -1,
+            -1
+           ]
+          },
+          "west": {
+           "texture": "#metal",
+           "uv": [
+            2.5,
+            3.5,
+            3.0,
+            4.0
+           ]
+          },
+          "up": {
+           "texture": "#metal",
+           "uv": [
+            0.5,
+            0.0,
+            1.0,
+            6.0
+           ],
+           "rotation": 90
+          },
+          "down": {
+           "texture": "#metal",
+           "uv": [
+            7.0,
+            9.5,
+            13.0,
+            10.0
+           ],
+           "rotation": 180
+          }
+         },
+         "children": [
+          {
+           "name": "BladeS16-p1",
+           "from": [
+            0.0,
+            0.0,
+            -0.5
+           ],
+           "to": [
+            3.5,
+            0.48,
+            0.0
+           ],
+           "rotationOrigin": [
+            0.0,
+            -0.01,
+            -0.51
+           ],
+           "faces": {
+            "north": {
+             "texture": "#metal",
+             "uv": [
+              1.0,
+              5.5,
+              4.5,
+              6.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "east": {
+             "texture": "#metal",
+             "uv": [
+              1.5,
+              4.5,
+              2.0,
+              5.0
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "south": {
+             "texture": "#metal",
+             "uv": [
+              11.0,
+              1.0,
+              14.5,
+              1.5
+             ],
+             "windMode": [
+              -1,
+              -1,
+              -1,
+              -1
+             ],
+             "enabled": false
+            },
+            "west": {
+             "texture": "#metal",
+             "uv": [
+              2.0,
+              10.5,
+              2.5,
+              11.0
+             ]
+            },
+            "up": {
+             "texture": "#metal",
+             "uv": [
+              6.5,
+              4.0,
+              7.0,
+              7.5
+             ],
+             "rotation": 270
+            },
+            "down": {
+             "texture": "#metal",
+             "uv": [
+              0.5,
+              7.0,
+              4.0,
+              7.5
+             ]
+            }
+           },
+           "children": [
+            {
+             "name": "BladeS17-p1",
+             "from": [
+              0.0,
+              0.01,
+              -1.0
+             ],
+             "to": [
+              0.6,
+              0.47,
+              1.0
+             ],
+             "rotationOrigin": [
+              0.0,
+              -0.01,
+              1.0
+             ],
+             "rotationY": 39.0,
+             "faces": {
+              "north": {
+               "texture": "#metal",
+               "uv": [
+                14.5,
+                1.0,
+                15.0,
+                1.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "east": {
+               "texture": "#metal",
+               "uv": [
+                0.0,
+                10.5,
+                2.0,
+                11.0
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "south": {
+               "texture": "#metal",
+               "uv": [
+                12.5,
+                5.0,
+                13.0,
+                5.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ],
+               "enabled": false
+              },
+              "west": {
+               "texture": "#metal",
+               "uv": [
+                13.5,
+                8.0,
+                15.5,
+                8.5
+               ],
+               "windMode": [
+                -1,
+                -1,
+                -1,
+                -1
+               ]
+              },
+              "up": {
+               "texture": "#metal",
+               "uv": [
+                11.0,
+                9.0,
+                13.0,
+                9.5
+               ],
+               "rotation": 90
+              },
+              "down": {
+               "texture": "#metal",
+               "uv": [
+                7.0,
+                10.0,
+                7.5,
+                12.0
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Crossbar",
+     "from": [
+      5.3999999999999995,
+      -2.5,
+      -0.15
+     ],
+     "to": [
+      6.6,
+      3.0,
+      0.65
+     ],
+     "rotationOrigin": [
+      5.6,
+      0,
+      0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#metal",
+       "uv": [
+        0,
+        0,
+        1.2,
+        8
+       ]
+      },
+      "east": {
+       "texture": "#metal",
+       "uv": [
+        0,
+        0,
+        8,
+        1
+       ]
+      },
+      "south": {
+       "texture": "#metal",
+       "uv": [
+        0,
+        0,
+        1.2,
+        8
+       ]
+      },
+      "west": {
+       "texture": "#metal",
+       "uv": [
+        0,
+        0,
+        8,
+        1
+       ]
+      },
+      "up": {
+       "texture": "#metal",
+       "uv": [
+        0,
+        0,
+        1.2,
+        8
+       ]
+      },
+      "down": {
+       "texture": "#metal",
+       "uv": [
+        0,
+        0,
+        1.2,
+        8
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

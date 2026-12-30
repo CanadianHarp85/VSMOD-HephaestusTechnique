@@ -9,7 +9,9 @@
         "curvedblades",
         "otherworldly",
         "blocking",
-        "minerologist"
+        "minerologist",
+        "spears",
+        "titansmithing"
       ]
     }
   ],
@@ -21,6 +23,16 @@
     "*-minerologist": {
       "cover": {
         "base": "game:item/lore/normal-brown"
+      }
+    },
+    "*-spears": {
+      "cover": {
+        "base": "game:item/lore/normal-darkgreen"
+      }
+    },
+    "*-titansmithing": {
+      "cover": {
+        "base": "game:item/lore/normal-gray"
       }
     },
     "*": {

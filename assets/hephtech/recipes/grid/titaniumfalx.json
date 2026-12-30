@@ -1,0 +1,19 @@
+{
+  "ingredientPattern": "T,S",
+  "width": 1,
+  "height": 2,
+  "ingredients": {
+    "T": {
+      "type": "item",
+      "code": "game:bladehead-falx-titanium"
+    },
+    "S": {
+      "type": "item",
+      "code": "game:stick"
+    }
+  },
+  "output": {
+    "type": "item",
+    "code": "hephtech:blade-falx-titanium"
+  }
+}
