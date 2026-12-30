@@ -48,7 +48,8 @@ internal sealed class WeaponFactors : IDisposable
     internal static string? Kind(ItemStack? stack)
     {
         string? id = stack?.Collectible?.Attributes?["hephtechFactor"].AsString();
-        return id != null && Effects.ContainsKey(id) ? id : null;
+        // Other mods may add Factors and handle the effect themselves, so any named Factor fits the socket.
+        return string.IsNullOrEmpty(id) ? null : id;
     }
 
     internal static bool IsHuskblade(ItemStack stack) =>
@@ -59,7 +60,8 @@ internal sealed class WeaponFactors : IDisposable
     {
         var id = Kind(factor);
         if (id == null) return "";
-        return Lang.Get($"hephtech:factor-{id}-{(IsHuskblade(weapon) ? "husk" : "normal")}");
+        string text = factor.Collectible.Attributes?["hephtechFactorText"].AsString() ?? $"hephtech:factor-{id}";
+        return Lang.Get($"{text}-{(IsHuskblade(weapon) ? "husk" : "normal")}");
     }
 
     private static ItemStack? HeldWeapon(EntityPlayer player) => player.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack;
