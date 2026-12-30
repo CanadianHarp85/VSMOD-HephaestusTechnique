@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.6.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.7.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -13,8 +13,22 @@ Manuals can drop from ruined lore bookshelves. Read the manual, then right-click
 | Book of Blocking | Chisel an iron or steel plate into four strips. Hold a crude shield and keep four matching strips in your hotbar. Sneak and use the anvil to make a tower shield. |
 | Minerologist Refinement Book | Needs RetroTale for its Dirty Slime. Use Dirty Slime, without sneaking, on iron or steel at 900 °C or hotter, either on the anvil or in an ingot mold. Forge that metal into a pickaxe head and craft the pickaxe. Whenever it breaks stone or ore, every ore within 12 blocks shows through the rock for 2 seconds. Other tools forged from the metal gain nothing. |
 | Book of Spears | Hold a metal spear and keep a spearhead of the same metal in your hotbar, hot enough to work. Sneak and use the anvil to weld it on. The spear becomes a Biprong with 1.5× its damage. Repeat with the Biprong for a Trident with 2× the damage of the original spear. The bonus counts in the hand and thrown. |
+| Great Sword Manual | Hold a metal falx and keep a hot plate of the same metal in your hotbar. Sneak and use the anvil to forge a Great Sword. See [Great Sword](#great-sword). |
 | Titan Smithing | Lets you work titanium on a steel anvil, once it is 834 °C or hotter. See [Titanium](#titanium). Titanium Biprongs and Tridents need this book too. |
 | Pommel Technique Book | File it within eight blocks of the Finishing Table. Put a sword in the blade bed and a Stable or Unstable Beacon in the pommel tray, then use a hammer on the table. The sword carries the held beacon effect. |
+
+## Great Sword
+
+It needs both hands: with anything in the off hand it cannot strike. It reaches 3 blocks and lasts as long as the falx it was made from (2656 in titanium).
+
+| Metal | Damage |
+| --- | --- |
+| Copper | 4.25 |
+| Bismuth, tin, black bronze | 4.75, 5, 5.25 |
+| Iron, meteoric iron, steel | 5.5, 5.75, 5.75 |
+| Titanium | 11.5 |
+
+A Stable or Unstable Beacon on the pommel makes it a Stable or Unstable Great Sword. It carries the beacon's held effect. A Stable one deals triple damage to rust creatures, an Unstable one to Valkoyev, Archvalkoyev and Tungster. Titanium ones deal double instead.
 
 ## Titanium
 

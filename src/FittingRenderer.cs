@@ -57,6 +57,8 @@ internal sealed class FittingRenderer(ICoreClientAPI api) : IDisposable
                 api.Tesselator.TesselateShape("hephtech fitting", shape, out MeshData overlay, atlas,
                     null, 0, 0, 0, null, [part]);
                 if (overlay.VerticesCount == 0) continue;
+                // The Great Sword has a grip for two hands, so its pommel sits four units further back.
+                if (item is GreatSword && part is ("pommel" or "peen" or "end-cap")) overlay.Translate(-.25f, 0, 0);
                 var (r, g, b) = Colour(part, component!.Collectible.Code);
                 for (int i = 0; i < overlay.VerticesCount * 4; i += 4)
                 {

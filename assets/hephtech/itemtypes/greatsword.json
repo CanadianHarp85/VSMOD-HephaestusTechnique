@@ -1,0 +1,216 @@
+{
+  "code": "blade-greatsword",
+  "class": "HephTechGreatSword",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "copper",
+        "bismuthbronze",
+        "tinbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel",
+        "titanium"
+      ]
+    }
+  ],
+  "tool": "sword",
+  "damagedby": [
+    "attacking",
+    "blockbreaking"
+  ],
+  "tags": [
+    "weapon",
+    "weapon-melee",
+    "weapon-sword",
+    "tool-sword"
+  ],
+  "behaviors": [
+    {
+      "name": "Buffable"
+    },
+    {
+      "name": "AnimationAuthoritative"
+    }
+  ],
+  "shape": {
+    "base": "hephtech:item/greatsword"
+  },
+  "texturesByType": {
+    "*-copper": {
+      "blade": {
+        "base": "game:block/metal/ingot/copper"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-bismuthbronze": {
+      "blade": {
+        "base": "game:block/metal/ingot/bismuthbronze"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-tinbronze": {
+      "blade": {
+        "base": "game:block/metal/ingot/tinbronze"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-blackbronze": {
+      "blade": {
+        "base": "game:block/metal/ingot/blackbronze"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/iron"
+      }
+    },
+    "*-iron": {
+      "blade": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/brass"
+      }
+    },
+    "*-meteoriciron": {
+      "blade": {
+        "base": "game:block/metal/ingot/meteoriciron"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/brass"
+      }
+    },
+    "*-steel": {
+      "blade": {
+        "base": "game:block/metal/ingot/steel"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/brass"
+      }
+    },
+    "*-titanium": {
+      "blade": {
+        "base": "game:block/metal/ingot/titanium"
+      },
+      "grip": {
+        "base": "game:block/wood/debarked/veryaged"
+      },
+      "guard": {
+        "base": "game:block/metal/ingot/brass"
+      }
+    }
+  },
+  "heldTpIdleAnimation": "falxidle",
+  "heldTpHitAnimation": "falx",
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ],
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "blade-greatsword-*"
+      ]
+    }
+  },
+  "attackRange": 3,
+  "attackpowerByType": {
+    "*-copper": 4.25,
+    "*-bismuthbronze": 4.75,
+    "*-tinbronze": 5,
+    "*-blackbronze": 5.25,
+    "*-iron": 5.5,
+    "*-meteoriciron": 5.75,
+    "*-steel": 5.75,
+    "*-titanium": 11.5
+  },
+  "durabilityByType": {
+    "*-copper": 250,
+    "*-bismuthbronze": 530,
+    "*-tinbronze": 450,
+    "*-blackbronze": 600,
+    "*-iron": 850,
+    "*-meteoriciron": 1100,
+    "*-steel": 2125,
+    "*-titanium": 2656
+  },
+  "toolTierByType": {
+    "*-copper": 2,
+    "*-bismuthbronze": 3,
+    "*-tinbronze": 3,
+    "*-blackbronze": 3,
+    "*-iron": 4,
+    "*-meteoriciron": 4,
+    "*-steel": 5,
+    "*-titanium": 5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -1,
+      "y": 0.03,
+      "z": -0.57
+    },
+    "rotation": {
+      "x": -90,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.55,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 0.8
+  },
+  "guiTransform": {
+    "origin": {
+      "x": 1.0,
+      "y": 0.05,
+      "z": 0.5
+    },
+    "rotation": {
+      "x": 33,
+      "y": 0,
+      "z": -127
+    },
+    "scale": 1.2
+  }
+}

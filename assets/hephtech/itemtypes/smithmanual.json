@@ -11,7 +11,8 @@
         "blocking",
         "minerologist",
         "spears",
-        "titansmithing"
+        "titansmithing",
+        "greatsword"
       ]
     }
   ],
@@ -33,6 +34,11 @@
     "*-titansmithing": {
       "cover": {
         "base": "game:item/lore/normal-gray"
+      }
+    },
+    "*-greatsword": {
+      "cover": {
+        "base": "game:item/lore/normal-purpleorange"
       }
     },
     "*": {

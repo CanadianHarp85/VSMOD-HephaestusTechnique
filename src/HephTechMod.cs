@@ -13,7 +13,7 @@ namespace HephaestusTechnique;
 public sealed class HephTechMod : ModSystem
 {
     internal const string Pommel = "hephtech-pommel";
-    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking", ProngedSpears.Technique, TitanSmithing.Technique];
+    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking", GreatSword.Technique, ProngedSpears.Technique, TitanSmithing.Technique];
     private FittingRenderer? renderer;
     private WeaponFactors? factors;
     private readonly Harmony harmony = new("hephtech.smithing");
@@ -21,6 +21,7 @@ public sealed class HephTechMod : ModSystem
     public override void Start(ICoreAPI api)
     {
         api.RegisterItemClass("HephTechManual", typeof(SmithManual));
+        api.RegisterItemClass("HephTechGreatSword", typeof(GreatSword));
         api.RegisterBlockClass("HephTechReference", typeof(ReferenceBlock));
         api.RegisterBlockEntityClass("HephTechReference", typeof(ReferenceEntity));
         api.RegisterBlockClass("HephTechFinishingTable", typeof(FinishingTableBlock));
@@ -64,6 +65,7 @@ public sealed class HephTechMod : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         factors = new WeaponFactors(api, harmony);
+        GreatSword.Start(api, harmony);
         api.Event.DidBreakBlock += (player, blockId, selection) =>
         {
             Refinement.AfterBreak(player, api.World.Blocks[blockId]);
@@ -153,6 +155,7 @@ public sealed class HephTechMod : ModSystem
                 product = $"towershield-{ingredient.Itemstack!.Collectible.Variant["metal"]}";
             }
         }
+        else if (FindPlate(ProngedSpears.IsHot)) { }
         else if (held.Collectible.Code is { Domain: "game", Path: "blade-falx-steel" } or
                  { Domain: "hephtech", Path: "blade-scimitar-steel" })
         {
@@ -186,6 +189,9 @@ public sealed class HephTechMod : ModSystem
             }
         }
 
+        // A cold plate only counts when nothing else can be made, so spare plates never get in the way.
+        if (technique == null) FindPlate((_, _) => true);
+
         if (technique == null || ingredient?.Itemstack == null) return true;
         __result = true;
         if (world.Side != EnumAppSide.Server || !world.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use))
@@ -198,7 +204,8 @@ public sealed class HephTechMod : ModSystem
         if (ingredient.StackSize < quantity) return Deny("missing-strips");
         if (technique is "curvedblades" or "otherworldly" && !IsHot(ingredient.Itemstack))
             return Deny("cold-metal");
-        if (technique == ProngedSpears.Technique && ProngedSpears.Problem(world, anvil, player, ingredient.Itemstack) is { } flaw)
+        if (technique is ProngedSpears.Technique or GreatSword.Technique &&
+            ProngedSpears.Problem(world, anvil, player, ingredient.Itemstack) is { } flaw)
             return Deny(flaw);
 
         if (pommel)
@@ -224,6 +231,17 @@ public sealed class HephTechMod : ModSystem
             server.SendMessage(GlobalConstants.GeneralChatGroup,
                 Lang.Get("hephtech:finished", slot.Itemstack.GetName()), EnumChatType.Notification);
         return false;
+
+        bool FindPlate(System.Func<IWorldAccessor, ItemStack, bool> usable)
+        {
+            if (GreatSword.Next(held) is not { } next || world.GetItem(new AssetLocation("hephtech", next.Product)) == null) return false;
+            var plate = hotbar.FirstOrDefault(entry => entry.Itemstack is { } stack && stack.Collectible.Code.Equals(next.Plate) && usable(world, stack));
+            if (plate == null) return false;
+            technique = GreatSword.Technique;
+            product = next.Product;
+            ingredient = plate;
+            return true;
+        }
 
         bool IsHot(ItemStack stack) => stack.Collectible.GetTemperature(world, stack) >= 800;
 

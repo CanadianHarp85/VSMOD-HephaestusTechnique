@@ -253,18 +253,20 @@ internal static class ProngedSpears
         return metal == null ? null : ($"{product}-{metal}", new AssetLocation("game", $"spearhead-{metal}"));
     }
 
+    private static string MetalOf(ItemStack head) => head.Collectible.Variant["material"] ?? head.Collectible.Variant["metal"];
+
     internal static bool IsHot(IWorldAccessor world, ItemStack head)
     {
-        var metal = world.GetItem(new AssetLocation("game", $"ingot-{head.Collectible.Variant["material"]}"));
+        var metal = world.GetItem(new AssetLocation("game", $"ingot-{MetalOf(head)}"));
         float melting = metal?.GetMeltingPoint(world, null, new DummySlot(new ItemStack(metal))) ?? 0;
         return head.Collectible.GetTemperature(world, head) >= melting / 2;
     }
 
     internal static string? Problem(IWorldAccessor world, BlockEntityAnvil anvil, IPlayer player, ItemStack head)
     {
-        string metal = head.Collectible.Variant["material"];
+        string metal = MetalOf(head);
         if (metal == "titanium" && TitanSmithing.Problem(anvil, player) is { } titan) return titan;
         if (world.GetItem(new AssetLocation("game", $"ingot-{metal}")) is ItemIngot ingot && ingot.GetRequiredAnvilTier(new ItemStack(ingot)) > anvil.OwnMetalTier) return "weak-anvil";
-        return IsHot(world, head) ? null : "cold-spearhead";
+        return IsHot(world, head) ? null : head.Collectible.Variant["material"] == null ? "cold-plate" : "cold-spearhead";
     }
 }
