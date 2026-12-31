@@ -130,6 +130,7 @@
   },
   "heldTpIdleAnimation": "falxidle",
   "heldTpHitAnimation": "falx",
+  "damageTypeByType": { "*-copper": "SlashingAttack", "*bronze": "SlashingAttack", "*": "Tearing" },
   "creativeinventory": {
     "almostmods": [
       "*"

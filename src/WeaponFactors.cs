@@ -97,7 +97,7 @@ internal sealed class WeaponFactors : IDisposable
     {
         __state = null;
         if (active is not { } mod || __instance.World.Side != EnumAppSide.Server || __1 <= 0 ||
-            __0?.Type is not (EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack) ||
+            __0?.Type is not (EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack or EnumDamageType.Tearing) ||
             __0.GetCauseEntity() is not EntityPlayer player || player == __instance) return;
 
         string? kind;

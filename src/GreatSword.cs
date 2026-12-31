@@ -18,11 +18,15 @@ public sealed class GreatSword : Item
     private bool Titanium => Variant["metal"] == "titanium";
     private float OppositeBonus => Titanium ? 2 : 3;
 
-    /// <summary>The Great Sword a held falx turns into, and the hot plate it takes.</summary>
+    /// <summary>
+    /// The Great Sword a held falx turns into, and the hot plate it takes. The game has no copper or bronze falx since 1.23, it turned
+    /// them into kopides, so in those metals the kopis takes its place.
+    /// </summary>
     internal static (string Product, AssetLocation Plate)? Next(ItemStack held)
     {
         string? metal = held.Collectible.Code is { Domain: "game" or "hephtech" } code &&
-            code.Path.StartsWith("blade-falx-", StringComparison.Ordinal) ? held.Collectible.Variant["metal"] : null;
+            (code.Path.StartsWith("blade-falx-", StringComparison.Ordinal) || code.Path.StartsWith("blade-kopis-", StringComparison.Ordinal) &&
+            held.Collectible.Variant["metal"] is "copper" or "tinbronze" or "bismuthbronze" or "blackbronze") ? held.Collectible.Variant["metal"] : null;
         return metal == null ? null : ($"blade-greatsword-{metal}", new AssetLocation("game", $"metalplate-{metal}"));
     }
 
@@ -82,7 +86,7 @@ public sealed class GreatSword : Item
     {
         if (__instance.World.Side != EnumAppSide.Server || __1 <= 0 || __0?.SourceEntity is not EntityPlayer player ||
             player == __instance || __0.Source != EnumDamageSource.Player ||
-            __0.Type is not (EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack) ||
+            __0.Type is not (EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack or EnumDamageType.Tearing) ||
             player.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack is not { Collectible: GreatSword sword } stack)
             return true;
 

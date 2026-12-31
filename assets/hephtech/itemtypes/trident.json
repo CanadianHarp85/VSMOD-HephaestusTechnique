@@ -64,6 +64,7 @@
   "heldTpIdleAnimation": "spearidle",
   "heldRightReadyAnimation": "spearidle",
   "heldTpHitAnimation": "spearhit",
+  "damageType": "PiercingAttack",
   "attackRange": 3.5,
   "attackpowerByType": {
     "*-copper": 5.5,

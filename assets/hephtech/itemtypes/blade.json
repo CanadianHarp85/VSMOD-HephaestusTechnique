@@ -91,6 +91,7 @@
   },
   "heldTpIdleAnimation": "falxidle",
   "heldTpHitAnimation": "falx",
+  "damageTypeByType": { "blade-falx-*": "Tearing" },
   "creativeinventory": {
     "almostmods": [
       "*"

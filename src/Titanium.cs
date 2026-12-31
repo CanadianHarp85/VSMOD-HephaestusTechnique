@@ -18,8 +18,9 @@ namespace HephaestusTechnique;
 public sealed class TitaniumMetal : ModSystem
 {
     private const string Steel = "steel", Titanium = "titanium";
-    private static readonly string[] Skipped = ["itemtypes/tool/blade.json"]; // This mod has its own titanium falx.
-    private static readonly string[] Extra = ["itemtypes/part/boss.json", "itemtypes/part/hoop.json", "itemtypes/resource/metalchain.json", "itemtypes/resource/metalscale.json", "itemtypes/wearable/seraph/armor.json",
+    private static readonly string[] Own = ["blade-falx-steel"]; // This mod has its own titanium falx.
+    private static readonly string[] Extra = ["itemtypes/part/boss.json", "itemtypes/part/hoop.json", "itemtypes/part/metalchain.json", "itemtypes/part/metalscale.json", "itemtypes/part/metallamellae.json",
+        "itemtypes/part/metalnailsandstrips.json", "itemtypes/part/armorparts-plate.json", "itemtypes/part/armorparts-plate-visor.json", "itemtypes/wearable/seraph/armor.json",
         "entities/nonliving/projectile/spear.json", "entities/nonliving/projectile/arrow.json"];
     private static readonly Regex SteelWord = new(@"\bsteel\b");
     // How titanium compares with steel. Armor slows its wearer half as much.
@@ -38,9 +39,9 @@ public sealed class TitaniumMetal : ModSystem
         foreach (string metal in (string[])["ingot", "metalbit", "metalplate"]) made.Add($"{metal}-{Titanium}");
         var types = api.Assets.GetMany("itemtypes/tool", "game").Concat(Extra.Select(path => api.Assets.TryGet(new AssetLocation("game", path))));
         foreach (var asset in types)
-            if (asset != null && !Skipped.Contains(asset.Location.Path)) Rewrite(api, asset, AddType);
-        foreach (string resource in (string[])["ingot", "metalplate", "workitem"])
-            if (api.Assets.TryGet(new AssetLocation("game", $"itemtypes/resource/{resource}.json")) is { } asset) Rewrite(api, asset, AllowSteelAnvil);
+            if (asset != null) Rewrite(api, asset, AddType);
+        foreach (string resource in (string[])["resource/ingot", "part/metalplate", "resource/workitem"])
+            if (api.Assets.TryGet(new AssetLocation("game", $"itemtypes/{resource}.json")) is { } asset) Rewrite(api, asset, AllowSteelAnvil);
         foreach (string folder in (string[])["recipes/smithing", "recipes/grid"])
             foreach (var asset in api.Assets.GetMany(folder, "game")) Rewrite(api, asset, AddToRecipes);
     }
@@ -72,7 +73,14 @@ public sealed class TitaniumMetal : ModSystem
         bool found = false;
         foreach (var group in type["variantgroups"]?.OfType<JObject>() ?? [])
         {
-            if (group["states"] is not JArray states) return false;
+            if (group["states"] is not JArray states)
+            {
+                // All metals of the game, titanium among them. "allowedVariants" then says which of them are used.
+                if (group["loadFromProperties"]?.ToString() != "block/metal") return false;
+                found = true;
+                codes = codes.Select(start => $"{start}-{Steel}").ToList();
+                continue;
+            }
             var names = states.Select(state => state.ToString()).ToList();
             if (names.Contains(Titanium)) return false; // Another mod was here first.
             if (names.Contains(Steel))
@@ -92,7 +100,12 @@ public sealed class TitaniumMetal : ModSystem
         var allowed = Codes(type, "allowedVariants");
         var skipped = Codes(type, "skipVariants");
         codes = codes.Where(steel => (allowed.Count == 0 || allowed.Any(entry => WildcardUtil.Match(entry, steel))) &&
-            !skipped.Any(entry => WildcardUtil.Match(entry, steel))).ToList();
+            !skipped.Any(entry => WildcardUtil.Match(entry, steel)) && !Own.Contains(steel)).ToList();
+        foreach (string own in Own.Where(own => own.StartsWith(code + "-", StringComparison.Ordinal)))
+        {
+            if (type["skipVariants"] is not JArray list) type["skipVariants"] = list = [];
+            list.Add(Twin(own));
+        }
         AddByType(type, codes, "");
         ShowInHandbook(type);
         foreach (string steel in codes) made.Add(Twin(steel));
@@ -176,8 +189,10 @@ public sealed class TitaniumMetal : ModSystem
     private bool AddToRecipes(JToken file)
     {
         bool changed = false;
-        foreach (var recipe in file is JArray list ? list.OfType<JObject>() : [(JObject)file])
+        var recipes = file as JArray;
+        foreach (var recipe in recipes?.OfType<JObject>().ToArray() ?? [(JObject)file])
         {
+            changed |= AddToSharedMetals(recipe, recipes);
             var metals = recipe.Descendants().OfType<JObject>()
                 .Where(part => part["allowedVariants"] is JArray names && names.Any(name => name.ToString() == Steel) && names.All(name => name.ToString() != Titanium)).ToArray();
             if (metals.Length == 0 || metals.Any(part => part["code"]?.ToString() is not { } code || !Exists(code.Replace("*", Titanium)))) continue;
@@ -190,6 +205,44 @@ public sealed class TitaniumMetal : ModSystem
             changed = true;
         }
         return changed;
+    }
+
+    /// <summary>
+    /// Recipes can also list their metals once for all ingredients, next to lists of other things such as the kind of weapon. Titanium
+    /// joins such a list when everything in the recipe exists in titanium, and gets a recipe of its own when only some kinds do.
+    /// </summary>
+    private bool AddToSharedMetals(JObject recipe, JArray? recipes)
+    {
+        if (recipe["allowedVariants"] is not JObject lists || recipe["output"] is not JObject output) return false;
+        var metals = lists.Properties().FirstOrDefault(list => list.Value is JArray names && names.Any(name => name.ToString() == Steel));
+        if (metals == null || metals.Value.Any(name => name.ToString() == Titanium)) return false;
+        string metal = $"{{{metals.Name}}}";
+        // Blocks and items that keep their metal in their attributes only know the metals the game gives them.
+        if (output["attributes"]?.ToString().Contains(metal) == true) return false;
+        string[] codes = recipe.Descendants().OfType<JProperty>().Where(part => part.Name == "code").Select(part => part.Value.ToString())
+            .Where(code => code.Contains(metal)).Select(code => code.Replace(metal, Titanium)).Distinct().ToArray();
+        if (codes.Length == 0) return false;
+
+        var kinds = lists.Properties().FirstOrDefault(list => list != metals && list.Value is JArray && codes.Any(code => code.Contains($"{{{list.Name}}}")));
+        if (kinds == null)
+        {
+            if (!codes.All(Exists)) return false;
+            ((JArray)metals.Value).Add(Titanium);
+            return true;
+        }
+        var known = kinds.Value.Where(kind => codes.All(code => Exists(code.Replace($"{{{kinds.Name}}}", kind.ToString())))).ToArray();
+        if (known.Length == 0) return false;
+        if (known.Length == kinds.Value.Count())
+        {
+            ((JArray)metals.Value).Add(Titanium);
+            return true;
+        }
+        if (recipes == null) return false;
+        var twin = (JObject)recipe.DeepClone();
+        twin["allowedVariants"]![metals.Name] = new JArray(Titanium);
+        twin["allowedVariants"]![kinds.Name] = new JArray(known.Select(kind => kind.DeepClone()));
+        recipes.Add(twin);
+        return true;
     }
 
     private bool Exists(string code)
