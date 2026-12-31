@@ -1,0 +1,289 @@
+{
+  "code": "greataxe",
+  "class": "HephTechGreatAxe",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "copper",
+        "bismuthbronze",
+        "tinbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel",
+        "titanium"
+      ]
+    }
+  ],
+  "damagedby": [
+    "attacking"
+  ],
+  "tags": [
+    "weapon",
+    "weapon-melee"
+  ],
+  "behaviors": [
+    {
+      "name": "Buffable"
+    },
+    {
+      "name": "AnimationAuthoritative"
+    }
+  ],
+  "shape": {
+    "base": "hephtech:item/greataxe"
+  },
+  "texturesByType": {
+    "*-copper": {
+      "metal": {
+        "base": "game:block/metal/ingot/copper"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/copper"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-bismuthbronze": {
+      "metal": {
+        "base": "game:block/metal/ingot/bismuthbronze"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/bismuthbronze"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-tinbronze": {
+      "metal": {
+        "base": "game:block/metal/ingot/tinbronze"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/tinbronze"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-blackbronze": {
+      "metal": {
+        "base": "game:block/metal/ingot/blackbronze"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/blackbronze"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-iron": {
+      "metal": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/brass"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-meteoriciron": {
+      "metal": {
+        "base": "game:block/metal/ingot/meteoriciron"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/meteoriciron"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-steel": {
+      "metal": {
+        "base": "game:block/metal/ingot/steel"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/steel"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    },
+    "*-titanium": {
+      "metal": {
+        "base": "game:block/metal/ingot/titanium"
+      },
+      "edge": {
+        "base": "game:block/metal/ingot/titanium"
+      },
+      "haft": {
+        "base": "game:block/wood/debarked/ebony"
+      },
+      "grip": {
+        "base": "game:block/leather/plain"
+      },
+      "fitting": {
+        "base": "game:block/metal/ingot/iron"
+      },
+      "spike": {
+        "base": "game:block/creature/bone-yellow"
+      }
+    }
+  },
+  "heldRightTpIdleAnimation": "hephtech-greataxeidle",
+  "heldTpHitAnimation": "hephtech-greataxehit",
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ],
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "greataxe-*"
+      ]
+    },
+    "heldItemPitchFollow": 0.9
+  },
+  "attackRange": 3,
+  "attackpowerByType": {
+    "*-copper": 6.5,
+    "*-bismuthbronze": 7.25,
+    "*-tinbronze": 7.75,
+    "*-blackbronze": 8,
+    "*-iron": 8.5,
+    "*-meteoriciron": 9,
+    "*-steel": 9,
+    "*-titanium": 18
+  },
+  "durabilityByType": {
+    "*-copper": 250,
+    "*-bismuthbronze": 530,
+    "*-tinbronze": 450,
+    "*-blackbronze": 600,
+    "*-iron": 850,
+    "*-meteoriciron": 1100,
+    "*-steel": 2125,
+    "*-titanium": 2656
+  },
+  "toolTierByType": {
+    "*-copper": 2,
+    "*-bismuthbronze": 3,
+    "*-tinbronze": 3,
+    "*-blackbronze": 3,
+    "*-iron": 4,
+    "*-meteoriciron": 4,
+    "*-steel": 5,
+    "*-titanium": 5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.43,
+      "y": -0.52,
+      "z": -0.07
+    },
+    "rotation": {
+      "x": 90,
+      "y": 0,
+      "z": 0
+    },
+    "scale": 0.95
+  },
+  "guiTransform": {
+    "origin": {
+      "x": 0.87,
+      "y": 0.05,
+      "z": 0.22
+    },
+    "rotation": {
+      "x": -63,
+      "y": -123,
+      "z": -180
+    },
+    "scale": 0.78
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.8,
+      "y": 0,
+      "z": 0.4
+    },
+    "scale": 3
+  },
+  "damageType": "SlashingAttack"
+}

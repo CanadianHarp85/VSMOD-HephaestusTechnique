@@ -290,7 +290,21 @@
   "stable-weapon": "Stable {0}",
   "unstable-weapon": "Unstable {0}",
   "two-handed": "Needs both hands",
-  "two-handed-full": "Empty your off hand first. A Great Sword needs both hands.",
+  "two-handed-full": "Empty your off hand first. This weapon needs both hands.",
   "greatsword-stablebeacon": "{0}x damage to rust creatures",
-  "greatsword-unstablebeacon": "{0}x damage to Valkoyev, Archvalkoyev and Tungster"
+  "greatsword-unstablebeacon": "{0}x damage to Valkoyev, Archvalkoyev and Tungster",
+  "item-greataxe-copper": "Copper Great Axe",
+  "item-greataxe-bismuthbronze": "Bismuth Bronze Great Axe",
+  "item-greataxe-tinbronze": "Tin Bronze Great Axe",
+  "item-greataxe-blackbronze": "Black Bronze Great Axe",
+  "item-greataxe-iron": "Iron Great Axe",
+  "item-greataxe-meteoriciron": "Meteoric Iron Great Axe",
+  "item-greataxe-steel": "Steel Great Axe",
+  "item-greataxe-titanium": "Titanium Great Axe",
+  "itemdesc-greataxe-*": "A massive axe that needs both hands. It hits far harder than a Great Sword but swings slower, and it is no use on trees. Fit a Stable or Unstable Beacon to the end of its haft to turn it against the creatures of rust or of Resolute storms.",
+  "item-smithmanual-greataxe": "Great Axe Manual",
+  "page-greataxe": "Read this book, then file it in a Master Smith Reference within eight blocks of your anvil. Hold a metal axe and carry two plates of the same metal in your hotbar, hot enough to work. Sneak and use the empty anvil to forge them into a Great Axe. It hits half again as hard as a Great Sword, but each swing takes half again as long. It needs both hands, so keep your off hand empty, and it is made for fighting only: it will not fell a tree. A Great Axe of titanium hits twice as hard as one of steel, but also takes Titan Smithing and a steel anvil. With the Pommel Technique Book you can fit a Stable or Unstable Beacon to the end of its haft. The axe then carries the beacon's effect while you hold it. A Stable one deals triple damage to rust creatures, an Unstable one to Valkoyev, Archvalkoyev and Tungster. In titanium that damage is doubled instead.",
+  "learn-greataxe": "Read Great Axe Manual first.",
+  "missing-reference-greataxe": "File Great Axe Manual in a Master Smith Reference within eight blocks of this station.",
+  "missing-plates": "A Great Axe takes two plates."
 }

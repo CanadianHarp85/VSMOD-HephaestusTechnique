@@ -13,7 +13,7 @@ namespace HephaestusTechnique;
 public sealed class HephTechMod : ModSystem
 {
     internal const string Pommel = "hephtech-pommel";
-    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking", GreatSword.Technique, ProngedSpears.Technique, TitanSmithing.Technique];
+    private static readonly string[] Techniques = ["pommel", "curvedblades", "otherworldly", "blocking", GreatSword.Technique, GreatAxe.Technique, ProngedSpears.Technique, TitanSmithing.Technique];
     private FittingRenderer? renderer;
     private WeaponFactors? factors;
     private readonly Harmony harmony = new("hephtech.smithing");
@@ -22,6 +22,7 @@ public sealed class HephTechMod : ModSystem
     {
         api.RegisterItemClass("HephTechManual", typeof(SmithManual));
         api.RegisterItemClass("HephTechGreatSword", typeof(GreatSword));
+        api.RegisterItemClass("HephTechGreatAxe", typeof(GreatAxe));
         api.RegisterBlockClass("HephTechReference", typeof(ReferenceBlock));
         api.RegisterBlockEntityClass("HephTechReference", typeof(ReferenceEntity));
         api.RegisterBlockClass("HephTechFinishingTable", typeof(FinishingTableBlock));
@@ -65,7 +66,7 @@ public sealed class HephTechMod : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         factors = new WeaponFactors(api, harmony);
-        GreatSword.Start(api, harmony);
+        TwoHandedWeapon.Start(api, harmony);
         api.Event.DidBreakBlock += (player, blockId, selection) =>
         {
             Refinement.AfterBreak(player, api.World.Blocks[blockId]);
@@ -136,7 +137,7 @@ public sealed class HephTechMod : ModSystem
         bool pommel = false;
         var offhand = player.Entity.LeftHandItemSlot;
         var hotbar = player.InventoryManager.GetHotbarInventory();
-        if (held.Collectible.Tool == EnumTool.Sword &&
+        if ((held.Collectible.Tool == EnumTool.Sword || held.Collectible is GreatAxe) &&
             offhand?.Itemstack?.Collectible.Code is { Domain: "stabilityspikes", Path: "stablebeacon" or "unstablebeacon" })
         {
             technique = "pommel";
@@ -201,10 +202,10 @@ public sealed class HephTechMod : ModSystem
         if (!HasReference(technique)) return false;
         if (product?.StartsWith("blade-scimitar-", StringComparison.Ordinal) == true &&
             technique != "curvedblades" && !HasReference("curvedblades")) return false;
-        if (ingredient.StackSize < quantity) return Deny("missing-strips");
+        if (ingredient.StackSize < quantity) return Deny(technique == GreatAxe.Technique ? "missing-plates" : "missing-strips");
         if (technique is "curvedblades" or "otherworldly" && !IsHot(ingredient.Itemstack))
             return Deny("cold-metal");
-        if (technique is ProngedSpears.Technique or GreatSword.Technique &&
+        if (technique is ProngedSpears.Technique or GreatSword.Technique or GreatAxe.Technique &&
             ProngedSpears.Problem(world, anvil, player, ingredient.Itemstack) is { } flaw)
             return Deny(flaw);
 
@@ -220,6 +221,10 @@ public sealed class HephTechMod : ModSystem
             if (result == null) return false;
             var reforged = new ItemStack(result);
             if (technique != "blocking") reforged.Attributes = (ITreeAttribute)held.Attributes.Clone();
+            if (technique == GreatAxe.Technique && held.Attributes.HasAttribute("durability"))
+                // Axes last longer or shorter than Great Axes, so the wear carries over as a share.
+                reforged.Attributes.SetInt("durability", Math.Max(1, (int)((long)result.GetMaxDurability(reforged) *
+                    held.Collectible.GetRemainingDurability(held) / Math.Max(1, held.Collectible.GetMaxDurability(held)))));
             slot.Itemstack = reforged;
         }
 
@@ -234,12 +239,14 @@ public sealed class HephTechMod : ModSystem
 
         bool FindPlate(System.Func<IWorldAccessor, ItemStack, bool> usable)
         {
-            if (GreatSword.Next(held) is not { } next || world.GetItem(new AssetLocation("hephtech", next.Product)) == null) return false;
-            var plate = hotbar.FirstOrDefault(entry => entry.Itemstack is { } stack && stack.Collectible.Code.Equals(next.Plate) && usable(world, stack));
+            var (recipe, needed) = GreatSword.Next(held) is { } sword ? (sword, 1) : GreatAxe.Next(held) is { } axe ? (axe, GreatAxe.Plates) : default;
+            if (needed == 0 || world.GetItem(new AssetLocation("hephtech", recipe.Product)) == null) return false;
+            var plate = FindIngredient(hotbar, stack => stack.Collectible.Code.Equals(recipe.Plate) && usable(world, stack), stack => stack.StackSize >= needed);
             if (plate == null) return false;
-            technique = GreatSword.Technique;
-            product = next.Product;
+            technique = needed == 1 ? GreatSword.Technique : GreatAxe.Technique;
+            product = recipe.Product;
             ingredient = plate;
+            quantity = needed;
             return true;
         }
 
