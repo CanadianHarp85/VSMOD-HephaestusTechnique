@@ -176,6 +176,7 @@ public class HTProbe : ModSystem
             if (held != null) Log("HELD {0} stable={1} unstable={2}", beacon, held.GetMethod("IsBeacon", B).Invoke(null, [Hand]), held.GetMethod("IsUnstableBeacon", B).Invoke(null, [Hand]));
             foreach (var t in new[] { "game:drifter-normal", "standresolute:valkoyev", "game:sheep-bighorn-adult-female" }) Hit(m + " " + beacon, t);
         }
+        foreach (var m in new[] { "steel", "iridium", "titanium" }) { Hand.Itemstack = St("hephtech:blade-scimitar-" + m); Log("HIT scimitar {0} power={1}", m, Hand.Itemstack.Collectible.GetAttackPower(Hand.Itemstack)); }
         off.Itemstack = St("game:torch-basic-lit-up"); Hit("torch in off hand", "game:drifter-normal");
         var hh = EnumHandHandling.NotHandled; Hand.Itemstack.Collectible.OnHeldAttackStart(Hand, pl.Entity, null, null, ref hh); Log("OFFHAND attack start={0}", hh);
         Hand.Itemstack = St("hephtech:greataxe-steel"); off.Itemstack = St("stabilityspikes:stablebeacon"); pl.Entity.Controls.ShiftKey = true; pl.Entity.Controls.Sneak = true; Use(steel); Log("BEACON fitted: '{0}' off={1}", Hand.Itemstack.GetName(), off.Itemstack?.Collectible.Code);

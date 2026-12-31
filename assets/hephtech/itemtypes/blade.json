@@ -126,6 +126,7 @@
   },
   "attackpowerByType": {
     "blade-huskblade-steel": 8,
+    "blade-scimitar-titanium": 6.275,
     "blade-scimitar-*": 5.75,
     "*": 5.25
   },
