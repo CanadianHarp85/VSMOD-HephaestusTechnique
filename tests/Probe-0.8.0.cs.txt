@@ -103,7 +103,7 @@ public class HTProbe : ModSystem
         foreach (var n in new[] { "biprong", "trident" }) foreach (var i in items.Where(i => i.Code.Path.StartsWith(n))) Log("PRONG {0} '{1}' atk={2} dmg={3} tier={4} dur={5} cls={6} ent={7}", i.Code, new ItemStack(i).GetName(), i.AttackPower, i.Attributes["damage"], i.Attributes["damageTier"], i.Durability, i.GetType().Name, api.World.GetEntityType(A(i.Attributes["spearEntityCode"].AsString()))?.Code);
     }
     static string P(AssetLocation a, string kind, string ext) { foreach (var r in new[] { "/tmp/hta/assets/" + a.Domain, "/root/vs/assets/" + (a.Domain == "game" ? "survival" : a.Domain), "/root/vs/assets/game", "/root/vs/assets/creative" }) { var p = $"{r}/{kind}/{a.Path}{ext}"; if (File.Exists(p)) return p; } return "/none"; }
-    BlockPos Anvil(string m, int dx) { Set("game:anvil-" + m, dx, 0, 2); return home.AddCopy(dx, 0, 2); }
+    BlockPos Anvil(string m, int dx) { Set((api.World.GetBlock(A("game:anvil-" + m)) != null ? "game:anvil-" : "game:anvil-singlehorn-") + m, dx, 0, 2); return home.AddCopy(dx, 0, 2); }
     void Set(string code, int dx, int dy, int dz)
     {
         var b = api.World.GetBlock(A(code)); if (b == null) { Log("missing block {0}", code); return; }

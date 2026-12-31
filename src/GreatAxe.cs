@@ -28,7 +28,7 @@ public sealed class GreatAxe : TwoHandedWeapon
 /// </summary>
 public sealed class GreatAxeAnimations : ModSystem
 {
-    private const string Swing = "hephtech-greataxehit", Rest = "hephtech-greataxeidle";
+    private const string Bodies = "shapes/entity/humanoid/", Swing = "hephtech-greataxehit", Rest = "hephtech-greataxeidle";
     private const float SwingSpeed = .945f; // 34 frames at 30 a second: 1.2 seconds, the Great Sword takes 0.77.
     private const float SoundFrame = 17, HitFrame = 21;
 
@@ -37,8 +37,10 @@ public sealed class GreatAxeAnimations : ModSystem
 
     public override void AssetsLoaded(ICoreAPI api)
     {
+        // The game also keeps the player's animations in armor and stands. Only the bodies themselves need the new ones.
         foreach (var shape in api.Assets.GetMany("shapes/entity/"))
-            Rewrite(api, shape, "\"axehit\"", AddToShape);
+            if (shape.Location.Domain != "game" || shape.Location.Path.StartsWith(Bodies, StringComparison.Ordinal) && shape.Location.Path.IndexOf('/', Bodies.Length) < 0)
+                Rewrite(api, shape, "\"axehit\"", AddToShape);
         if (api.Side == EnumAppSide.Server && api.Assets.TryGet(new AssetLocation("game", "entities/humanoid/player.json")) is { } player)
             Rewrite(api, player, "axehit", AddToPlayer);
     }
@@ -63,7 +65,10 @@ public sealed class GreatAxeAnimations : ModSystem
 
     private static bool AddToShape(JObject shape)
     {
-        if (shape["animations"] is not JArray animations) return false;
+        if (shape["animations"] is not JArray animations || shape["elements"] is not JArray elements) return false;
+        // The game crashes on an animation that moves a part the shape does not have.
+        var parts = elements.Descendants().OfType<JProperty>().Where(entry => entry.Name == "name").Select(entry => entry.Value.ToString()).ToHashSet();
+        if (!parts.IsSupersetOf(["UpperArmR", "LowerArmR", "ItemAnchor"])) return false;
         bool added = Copy("axehit", Swing);
         Copy("axehit-fp", Swing + "-fp");
         // In first person the axe is held ready, since a shoulder is out of sight.
