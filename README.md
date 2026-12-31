@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.7.1 targets Vintage Story 1.23.0-rc.1. Use 0.7.0 for 1.22. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.7.3 targets Vintage Story 1.23.0-rc.1. Use 0.7.2 for 1.22. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -8,7 +8,7 @@ Manuals can drop from ruined lore bookshelves. Read the manual, then right-click
 
 | Manual | Technique |
 | --- | --- |
-| Curved Blades Manual | Hold a steel falx and keep a steel ingot at 800 °C or hotter in your hotbar. Sneak and use the anvil to make a steel scimitar. |
+| Curved Blades Manual | Hold a steel falx and keep a steel ingot at 800 °C or hotter in your hotbar. Sneak and use the anvil to make a steel scimitar. Every scimitar does 5.75 damage, 0.5 more than a steel falx or sabre. |
 | Otherworldly Smithing | Hold a steel falx or scimitar and keep a hot iridium or titanium ingot in your hotbar. Sneak and use the anvil to reforge the blade. Scimitars also require Curved Blades. The ingots come from the game or a compatible metal mod. |
 | Book of Blocking | Chisel an iron or steel plate into four strips. Hold a crude shield and keep four matching strips in your hotbar. Sneak and use the anvil to make a tower shield. |
 | Minerologist Refinement Book | Needs RetroTale for its Dirty Slime. Use Dirty Slime, without sneaking, on iron or steel at 900 °C or hotter, either on the anvil or in an ingot mold. Forge that metal into a pickaxe head and craft the pickaxe. Whenever it breaks stone or ore, every ore within 12 blocks shows through the rock for 2 seconds. Other tools forged from the metal gain nothing. |
