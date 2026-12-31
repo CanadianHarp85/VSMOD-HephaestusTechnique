@@ -1,0 +1,100 @@
+{
+  "code": "beartrapjaw",
+  "maxstacksize": 8,
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "meteoriciron",
+        "steel"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "SingleCenter",
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 0,
+          "y2": 0,
+          "z2": 0
+        }
+      }
+    }
+  ],
+  "shape": {
+    "base": "hephtech:item/beartrapjaw"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "beartrapjaw-*"
+      ]
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "materialDensity": 7800,
+  "guiTransform": {
+    "translation": {
+      "x": 3,
+      "y": 2,
+      "z": 0
+    },
+    "rotation": {
+      "x": -35,
+      "y": -40,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.3,
+      "y": 0.06,
+      "z": 0.5
+    },
+    "scale": 1.7
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.7,
+      "y": -0.2,
+      "z": -0.5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 90
+    },
+    "origin": {
+      "x": 0.4,
+      "y": 0.1,
+      "z": 0.5
+    },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.3,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 2.5
+  }
+}
