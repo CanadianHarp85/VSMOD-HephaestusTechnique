@@ -125,6 +125,7 @@
   },
   "attackpowerByType": {
     "blade-huskblade-steel": 8,
+    "blade-scimitar-*": 5.75,
     "*": 5.25
   },
   "attackRangeByType": {
