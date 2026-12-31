@@ -28,11 +28,11 @@ internal sealed class FittingRenderer(ICoreClientAPI api) : IDisposable
     private void Render(ItemStack stack, ItemRenderInfo info)
     {
         if (disabled || stack.Item is not { Code: { Domain: "hephtech" } itemCode } item ||
-            !itemCode.Path.StartsWith("blade-", StringComparison.Ordinal) || !stack.Attributes.HasAttribute(SwordFittings.Key))
+            !(itemCode.Path.StartsWith("blade-", StringComparison.Ordinal) || item is GreatAxe) || !stack.Attributes.HasAttribute(SwordFittings.Key))
             return;
 
         var parts = SwordFittings.Slots.Select(entry => (entry.Slot, Component: SwordFittings.Installed(stack, entry.Slot, api.World)))
-            .Where(entry => entry.Component != null).ToArray();
+            .Where(entry => entry.Component != null && (item is not GreatAxe || entry.Slot is "pommel" or "peen" or "end-cap")).ToArray();
         if (parts.Length == 0) return;
         string key = itemCode + "|" + string.Join("|", parts.Select(entry => $"{entry.Slot}:{entry.Component!.Collectible.Code}"));
         if (models.TryGetValue(key, out var model))
@@ -59,6 +59,8 @@ internal sealed class FittingRenderer(ICoreClientAPI api) : IDisposable
                 if (overlay.VerticesCount == 0) continue;
                 // The Great Sword has a grip for two hands, so its pommel sits four units further back.
                 if (item is GreatSword && part is ("pommel" or "peen" or "end-cap")) overlay.Translate(-.25f, 0, 0);
+                // The Great Axe only shows what sits at the end of its haft. Its other parts are not where a sword has them.
+                if (item is GreatAxe) overlay.Translate(-.5f, 0, 0);
                 var (r, g, b) = Colour(part, component!.Collectible.Code);
                 for (int i = 0; i < overlay.VerticesCount * 4; i += 4)
                 {

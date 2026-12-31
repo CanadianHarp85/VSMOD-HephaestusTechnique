@@ -1,0 +1,202 @@
+using System.Collections;
+using System.Net;
+using System.Reflection;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.Common;
+using Vintagestory.GameContent;
+using Vintagestory.Server;
+
+public class NullConn : NetConnection
+{
+    public override IPEndPoint RemoteEndPoint() => new(IPAddress.Loopback, 1);
+    public override EnumSendResult Send(byte[] data, bool compressed = false) => EnumSendResult.Ok;
+    public override EnumSendResult HiPerformanceSend(BoxedPacket box, ILogger l, bool c) => EnumSendResult.Ok;
+    public override byte[] PreparePacketForSending(BoxedPacket box, bool a, out bool c) { c = false; return []; }
+    public override EnumSendResult SendPreparedPacket(byte[] p, bool c, ILogger l) => EnumSendResult.Ok;
+    public override bool EqualsConnection(NetConnection c) => c == this;
+    public override void Shutdown() { }
+    public override void Close() { }
+}
+
+public class HTProbe : ModSystem
+{
+    const BindingFlags B = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+    ICoreServerAPI api; IServerPlayer pl; string mode; BlockPos home; Assembly rr;
+    static object F(object o, string n) { for (var t = o.GetType(); t != null; t = t.BaseType) { var f = t.GetField(n, B | BindingFlags.DeclaredOnly); if (f != null) return f.GetValue(o); var p = t.GetProperty(n, B | BindingFlags.DeclaredOnly); if (p != null) return p.GetValue(o); } throw new Exception("no " + n); }
+    static object Call(object o, string n, params object[] a) => o.GetType().GetMethods(B).First(m => m.Name == n && m.GetParameters().Length == a.Length).Invoke(o, a);
+    void Log(string f, params object[] a) => Mod.Logger.Notification("PROBE " + string.Format(f, a).Replace("{","(").Replace("}",")").Replace("\r","").Replace("\n"," "));
+    ModSystem Sys(string n) => api.ModLoader.Systems.First(s => s.GetType().FullName == n);
+    public override double ExecuteOrder() => 2;
+    public override void StartServerSide(ICoreServerAPI a)
+    {
+        api = a; mode = Environment.GetEnvironmentVariable("RRPROBE") ?? "anim";
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => api.Event.RegisterCallback(_ => Guard(Begin), 2000));
+        api.Event.OnEntityDespawn += (e, d) => { if (e.Code.Path.StartsWith("drifter") && mode == "hunt") Log("DESPAWN t={0} {1}#{2} {3} dmg={4}", api.World.ElapsedMilliseconds, e.Code, e.EntityId, d?.Reason, d?.DamageSourceForDeath?.SourceEntity?.Code); };
+        api.Event.OnEntityDeath += (e, s) => Log("DEATH t={0} {1}#{2} by {3}", api.World.ElapsedMilliseconds, e.Code, e.EntityId, s?.GetCauseEntity()?.Code + "#" + s?.GetCauseEntity()?.EntityId);
+    }
+    void Guard(Action x) { try { x(); } catch (Exception e) { Log("FAIL {0}", e.ToString().Replace("\n", " // ")); Quit(1); } }
+    void After(int ms, Action x) => api.Event.RegisterCallback(_ => Guard(x), ms);
+    void Quit(int s = 2) { Log("END"); api.Event.RegisterCallback(_ => Environment.Exit(0), s * 500); }
+
+    void Begin()
+    {
+        Dump(); Tiers();
+        var sm = (ServerMain)api.World;
+        var id = (int)Call(sm, "GenerateClientId");
+        var cl = new ConnectedClient(id) { Socket = new NullConn() };
+        cl.Initialise(); cl.SentPlayerUid = "probe-player"; cl.FallBackToTcp = true; cl.Ping.SetTimeoutThreshold(1000000);
+        { var cs = F(sm, "Clients"); cs.GetType().GetMethod("set_Item", B).Invoke(cs, [id, cl]); }
+        var pt = typeof(ServerMain).GetMethod("FinalizePlayerIdentification", B).GetParameters()[0].ParameterType;
+        var pk = Activator.CreateInstance(pt);
+        void S(string n, object v) { var f = pt.GetField(n, B); if (f != null) f.SetValue(pk, v); else pt.GetProperty(n, B).SetValue(pk, v); }
+        S("Playername", "Probe"); S("PlayerUID", "probe-player"); S("ViewDistance", 128);
+        typeof(ServerMain).GetMethod("FinalizePlayerIdentification", B).Invoke(sm, [pk, cl, null]);
+        pl = cl.Player;
+        After(6000, () =>
+        {
+            var jm = typeof(ServerMain).GetMethod("HandleRequestJoin", B); var pc = Activator.CreateInstance(jm.GetParameters()[0].ParameterType);
+            void SP(object o, string n, object v) { var f = o.GetType().GetField(n, B); if (f != null) f.SetValue(o, v); else o.GetType().GetProperty(n, B).SetValue(o, v); }
+            var rf = pc.GetType().GetField("RequestJoin", B); SP(pc, "RequestJoin", Activator.CreateInstance(rf?.FieldType ?? pc.GetType().GetProperty("RequestJoin", B).PropertyType));
+            jm.Invoke(sm, [pc, cl]);
+            typeof(ServerMain).GetMethod("HandlePlayerReady", B).Invoke(sm, [pc, cl]);
+            pl.WorldData.CurrentGameMode = EnumGameMode.Survival;
+            cl.State = EnumClientState.Playing;
+            Log("PLAYER spawned={0} pos={1} online={2} state={3}", pl.Entity?.EntityId, pl.Entity?.Pos.XYZ, api.World.AllOnlinePlayers.Length, pl.ConnectionState);
+            home = pl.Entity.Pos.AsBlockPos; home.Y = api.World.BlockAccessor.GetRainMapHeightAt(home) + 1;
+            api.World.Calendar.SetTimeSpeedModifier("probe", 0);
+            Play();
+        });
+    }
+
+    static AssetLocation A(string c) => new(c);
+    ItemSlot Hand => pl.InventoryManager.ActiveHotbarSlot;
+    ItemSlot Bar(int i) => pl.InventoryManager.GetHotbarInventory()[i];
+    ItemStack St(string c, int n = 1, float t = 20) { var it = (CollectibleObject)api.World.GetItem(A(c)) ?? api.World.GetBlock(A(c)); if (it == null || it.IsMissing) { Log("NOITEM {0}", c); return null; } var s = new ItemStack(it, n); if (t > 20) it.SetTemperature(api.World, s, t); return s; }
+    void Dump()
+    {
+        var items = api.World.Items.Where(i => i?.Code != null && !i.IsMissing).ToList();
+        var steel = items.Where(i => i.Code.Domain == "game" && (i.Variant["metal"] == "steel" || i.Variant["material"] == "steel")).ToList();
+        int bad = 0;
+        foreach (var s in steel)
+        {
+            var t = api.World.GetItem(A("game:" + s.Code.Path.Replace("steel", "titanium")));
+            if (t == null) { Log("NOTWIN {0}", s.Code); continue; }
+            string mine = Lang.Get("game:item-" + t.Code.Path);
+            string sp(CollectibleObject c) => string.Join("/", c.MiningSpeed?.Select(m => m.Key + "=" + m.Value) ?? []);
+            Log("ITEM {0} '{1}' dur {2}->{3} atk {4}->{5} tier {6}->{7} thrown {8}->{9} class={10}/{11} beh={12} {13}", t.Code, new ItemStack(t).GetName(), s.Durability, t.Durability, s.AttackPower, t.AttackPower, s.ToolTier, t.ToolTier, s.Attributes?["damage"], t.Attributes?["damage"], s.Class, t.Class, t.CollectibleBehaviors.Length, s.Code.Path.StartsWith("pickaxe-") ? sp(s) + " -> " + sp(t) : s.Code.Path.Contains("armor-body-plate") ? s.Attributes["statModifiers"] + "->" + t.Attributes["statModifiers"] + t.Attributes["protectionModifiers"] + t.GetType() : "");
+        }
+        foreach (var t in items.Where(i => i.Code.Path.Contains("titanium") || i.Code.Domain == "hephtech"))
+        {
+            if (t.Shape?.Base != null && !File.Exists(P(t.Shape.Base, "shapes", ".json"))) { bad++; Log("BADSHAPE {0} {1}", t.Code, t.Shape.Base); }
+            if (t.Textures != null) foreach (var x in t.Textures) if (!File.Exists(P(x.Value.Base, "textures", ".png"))) { bad++; Log("BADTEX {0} {1}={2}", t.Code, x.Key, x.Value.Base); }
+        }
+        foreach (var e in api.World.EntityTypes.Where(e => e.Code.Path.Contains("titanium") || e.Code.Domain == "hephtech")) Log("ENTITY {0} shape={1} ok={2}", e.Code, e.Client?.Shape?.Base, e.Client?.Shape?.Base != null && File.Exists(P(e.Client.Shape.Base, "shapes", ".json")));
+        Log("BADASSETS {0}", bad);
+        foreach (var r in api.GetSmithingRecipes().Where(r => r.Ingredient.SatisfiesAsIngredient(new ItemStack(api.World.GetItem(A("game:ingot-titanium")))))) Log("SMITH {0} x{1}", r.Output.ResolvedItemStack?.Collectible.Code, r.Output.ResolvedItemStack?.StackSize);
+        Log("GRID {0}", string.Join(", ", api.World.GridRecipes.Where(r => r.Output.ResolvedItemStack?.Collectible.Code.Path.Contains("titanium") == true).Select(r => r.Output.ResolvedItemStack.Collectible.Code.ToString()).Distinct()));
+        Log("SHIELDS {0}", api.World.GetItem(A("game:shield-metal")).Attributes["variantGroups"]);
+        foreach (var n in new[] { "biprong", "trident" }) foreach (var i in items.Where(i => i.Code.Path.StartsWith(n))) Log("PRONG {0} '{1}' atk={2} dmg={3} tier={4} dur={5} cls={6} ent={7}", i.Code, new ItemStack(i).GetName(), i.AttackPower, i.Attributes["damage"], i.Attributes["damageTier"], i.Durability, i.GetType().Name, api.World.GetEntityType(A(i.Attributes["spearEntityCode"].AsString()))?.Code);
+    }
+    static string P(AssetLocation a, string kind, string ext) { foreach (var r in new[] { "/tmp/hta/assets/" + a.Domain, "/root/vs/assets/" + (a.Domain == "game" ? "survival" : a.Domain), "/root/vs/assets/game", "/root/vs/assets/creative" }) { var p = $"{r}/{kind}/{a.Path}{ext}"; if (File.Exists(p)) return p; } return "/none"; }
+    BlockPos Anvil(string m, int dx) { Set("game:anvil-" + m, dx, 0, 2); return home.AddCopy(dx, 0, 2); }
+    void Set(string code, int dx, int dy, int dz)
+    {
+        var b = api.World.GetBlock(A(code)); if (b == null) { Log("missing block {0}", code); return; }
+        var p = home.AddCopy(dx, dy, dz); api.World.BlockAccessor.SetBlock(b.Id, p); if (b.EntityClass != null && api.World.BlockAccessor.GetBlockEntity(p) == null) api.World.BlockAccessor.SpawnBlockEntity(b.EntityClass, p);
+    }
+    bool Use(BlockPos p) { var b = api.World.BlockAccessor.GetBlock(p); return b.OnBlockInteractStart(api.World, pl, new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(.5, .5, .5) }); }
+    void Learn(string t, bool file)
+    {
+        Hand.Itemstack = St("hephtech:smithmanual-" + t); var h = EnumHandHandling.NotHandled;
+        if (!file) { try { Hand.Itemstack.Collectible.OnHeldInteractStart(Hand, pl.Entity, null, null, true, ref h); } catch (Exception e) { Log("learn threw {0}", e.Message); } Log("LEARNED {0} {1}", t, pl.Entity.WatchedAttributes.GetBool("hephtech-learned-" + t)); }
+        else { Use(home.AddCopy(2, 0, -2)); Log("FILED {0} handEmpty={1}", t, Hand.Empty); }
+    }
+    void Put(string label, BlockPos a, string item, float temp)
+    {
+        var be = (BlockEntityAnvil)api.World.BlockAccessor.GetBlockEntity(a); Clear(be); be.SelectedRecipeId = -1;
+        Hand.Itemstack = St(item, 1, temp); pl.Entity.Controls.ShiftKey = true; pl.Entity.Controls.Sneak = true;
+        Use(a); Log("PUT {0}: on anvil={1}, left in hand={2}", label, be.WorkItemStack?.Collectible.Code, Hand.Itemstack?.Collectible.Code); Clear(be); Hand.Itemstack = null;
+    }
+    static void Clear(BlockEntityAnvil b) => typeof(BlockEntityAnvil).GetField("workItemStack", B).SetValue(b, null);
+    void Weld(string label, BlockPos a, string spear, string head, float temp, int n = 1)
+    {
+        Clear((BlockEntityAnvil)api.World.BlockAccessor.GetBlockEntity(a));
+        Hand.Itemstack = St(spear); Hand.Itemstack.Attributes.SetInt("durability", 99); Bar(3).Itemstack = St(head, n, temp); pl.Entity.Controls.ShiftKey = true; pl.Entity.Controls.Sneak = true;
+        Use(a); Log("WELD {0}: hand={1} dur={2} headsLeft={3}", label, Hand.Itemstack?.Collectible.Code, Hand.Itemstack?.Attributes.GetInt("durability"), Bar(3).Itemstack?.StackSize ?? 0);
+    }
+    void Tiers() { foreach (var c in new[]{"ingot","metalplate","workitem"}) { var i = api.World.GetItem(A("game:"+c+"-titanium")); Log("TIER {0} {1} needs {2} canwork={3}", c, i.Attributes, (i as IAnvilWorkable)?.GetRequiredAnvilTier(new ItemStack(i)), (i as IAnvilWorkable)?.CanWork(St("game:"+c+"-titanium",1,1200))); } }
+    void Forge(string label, BlockPos a, string sword, int count, params (string Code, float Temp)[] bar)
+    {
+        Clear((BlockEntityAnvil)api.World.BlockAccessor.GetBlockEntity(a));
+        for (int i = 1; i < 9; i++) Bar(i).Itemstack = null;
+        Hand.Itemstack = St(sword); Hand.Itemstack.Attributes.SetInt("durability", 99); int k = 3; foreach (var x in bar) Bar(k++).Itemstack = St(x.Code, count, x.Temp);
+        pl.Entity.Controls.ShiftKey = true; pl.Entity.Controls.Sneak = true; Use(a);
+        Log("FORGE {0}: hand={1} dur={2} left={3}", label, Hand.Itemstack?.Collectible.Code, Hand.Itemstack?.Attributes.GetInt("durability"), string.Join(",", Enumerable.Range(3, 3).Select(i => Bar(i).Itemstack is { } b ? b.StackSize + "x" + b.Collectible.Code.Path : "")));
+        for (int i = 1; i < 9; i++) Bar(i).Itemstack = null;
+    }
+    void Hit(string label, string target)
+    {
+        var et = api.World.GetEntityType(A(target)); if (et == null) { Log("NOTARGET {0}", target); return; }
+        var en = api.World.ClassRegistry.CreateEntity(et); en.Pos.SetPos(home.AddCopy(4, 0, 4)); api.World.SpawnEntity(en);
+        var h = en.WatchedAttributes.GetTreeAttribute("health"); h.SetFloat("currenthealth", 500); h.SetFloat("maxhealth", 500);
+        en.OnInteract(pl.Entity, Hand, new Vec3d(), EnumInteractMode.Attack);
+        Log("HIT {0} -> {1}: {2}", label, target, 500 - h.GetFloat("currenthealth")); en.Die(EnumDespawnReason.Removed);
+    }
+    void Play()
+    {
+        pl.InventoryManager.ActiveHotbarSlotNumber = 0; pl.Entity.Stats.Set("meleeWeaponsDamage", "x", 0);
+        foreach (var i in api.World.Items.Where(i => i?.Code?.Path.StartsWith("greataxe") == true || i?.Code?.Path.StartsWith("blade-greatsword") == true)) Log("ITEM {0} '{1}' atk={2} dur={3} tier={4} range={5} tool={6} {7} dmg={8}", i.Code, new ItemStack(i).GetName(), i.AttackPower, i.Durability, i.ToolTier, i.AttackRange, i.Tool, i.GetType().Name, typeof(CollectibleObject).GetField("DamageType", B)?.GetValue(i));
+        var steel = Anvil("steel", 2); var iron = Anvil("iron", 4); var copper = Anvil("copper", 0); Set("hephtech:mastersmithreference", 2, 0, -2);
+        Forge("unread", steel, "game:axe-felling-iron", 2, ("game:metalplate-iron", 1200));
+        Learn("greataxe", false);
+        Forge("not filed", steel, "game:axe-felling-iron", 2, ("game:metalplate-iron", 1200));
+        foreach (var t in new[] { "titansmithing", "greatsword", "pommel" }) Learn(t, false);
+        foreach (var t in new[] { "greataxe", "titansmithing", "greatsword", "pommel" }) Learn(t, true);
+        foreach (var m in new[] { "copper", "bismuthbronze", "tinbronze", "blackbronze", "iron", "meteoriciron", "steel", "titanium" }) Forge(m, steel, "game:axe-felling-" + m, 3, ("game:metalplate-" + m, 1200));
+        Forge("one plate", steel, "game:axe-felling-steel", 1, ("game:metalplate-steel", 1200));
+        Forge("cold", steel, "game:axe-felling-steel", 2, ("game:metalplate-steel", 20));
+        Forge("mixed", steel, "game:axe-felling-iron", 2, ("game:metalplate-steel", 1200));
+        Forge("titanium on iron anvil", iron, "game:axe-felling-titanium", 2, ("game:metalplate-titanium", 1200));
+        Forge("steel on copper anvil", copper, "game:axe-felling-steel", 2, ("game:metalplate-steel", 1200));
+        Forge("gold", steel, "game:axe-felling-gold", 2, ("game:metalplate-gold", 1200));
+        if (api.World.GetItem(A("game:axe-bearded-steel")) != null) Forge("bearded", steel, "game:axe-bearded-steel", 2, ("game:metalplate-steel", 1200));
+        Forge("great sword still", steel, "game:blade-falx-steel", 2, ("game:metalplate-steel", 1200));
+        pl.Entity.Controls.ShiftKey = false; pl.Entity.Controls.Sneak = false; var off = pl.Entity.LeftHandItemSlot;
+        Type held = AppDomain.CurrentDomain.GetAssemblies().Select(x => x.GetType("StabilitySpikes.HeldBeaconsAndRifts")).LastOrDefault(x => x != null);
+        foreach (var m in new[] { "steel", "titanium" }) foreach (var beacon in new[] { null, "stablebeacon", "unstablebeacon" })
+        {
+            Hand.Itemstack = St("hephtech:greataxe-" + m); if (beacon != null) Hand.Itemstack.Attributes.SetString("hephtech-pommel", beacon);
+            var sb = new System.Text.StringBuilder(); Hand.Itemstack.Collectible.GetHeldItemInfo(Hand, sb, api.World, false);
+            Log("NAME '{0}' info: {1}", Hand.Itemstack.GetName(), sb);
+            if (held != null) Log("HELD {0} stable={1} unstable={2}", beacon, held.GetMethod("IsBeacon", B).Invoke(null, [Hand]), held.GetMethod("IsUnstableBeacon", B).Invoke(null, [Hand]));
+            foreach (var t in new[] { "game:drifter-normal", "standresolute:valkoyev", "game:sheep-bighorn-adult-female" }) Hit(m + " " + beacon, t);
+        }
+        off.Itemstack = St("game:torch-basic-lit-up"); Hit("torch in off hand", "game:drifter-normal");
+        var hh = EnumHandHandling.NotHandled; Hand.Itemstack.Collectible.OnHeldAttackStart(Hand, pl.Entity, null, null, ref hh); Log("OFFHAND attack start={0}", hh);
+        Hand.Itemstack = St("hephtech:greataxe-steel"); off.Itemstack = St("stabilityspikes:stablebeacon"); pl.Entity.Controls.ShiftKey = true; pl.Entity.Controls.Sneak = true; Use(steel); Log("BEACON fitted: '{0}' off={1}", Hand.Itemstack.GetName(), off.Itemstack?.Collectible.Code);
+        off.Itemstack = null; pl.Entity.Controls.ShiftKey = false; pl.Entity.Controls.Sneak = false;
+        var log = api.World.GetBlock(A("game:log-grown-oak-ud")); Log("CHOP speed greataxe={0} axe={1}", Speed("hephtech:greataxe-steel", log), Speed("game:axe-felling-steel", log));
+        var metas = pl.Entity.Properties.Client.AnimationsByMetaCode;
+        foreach (var c in new[] { "axehit", "hephtech-greataxehit", "hephtech-greataxehit-fp", "hephtech-greataxeidle", "hephtech-greataxeidle-fp" })
+            Log("ANIM {0} meta={1} speed={2} attr={3} shape={4}", c, metas.ContainsKey(c), metas.TryGetValue(c, out var mm) ? mm.AnimationSpeed : 0, mm?.Attributes, pl.Entity.Properties.Client.LoadedShape?.Animations?.FirstOrDefault(x => x.Code == c)?.QuantityFrames);
+        Time("hephtech:blade-greatsword-steel", () => Time("hephtech:greataxe-steel", () => Quit()));
+    }
+    float Speed(string item, Block block) { var st = St(item); return st.Collectible.GetMiningSpeed(st, new BlockSelection { Position = home, Face = BlockFacing.UP }, block, pl); }
+
+    /// <summary>Holds the attack button for a while and notes when each swing starts and hits.</summary>
+    void Time(string item, Action then)
+    {
+        Hand.Itemstack = St(item); var e = pl.Entity; string anim = Hand.Itemstack.Collectible.GetHeldTpHitAnimation(Hand, e);
+        long id = 0, t0 = api.World.ElapsedMilliseconds; float last = 0; var starts = new List<long>(); float top = 0;
+        id = api.Event.RegisterGameTickListener(_ => { e.ServerControls.LeftMouseDown = true; e.Controls.LeftMouseDown = true;
+            var s = e.AnimManager.Animator?.GetAnimationState(anim); float f = s?.CurrentFrame ?? -1; top = Math.Max(top, f); if (f < last) starts.Add(api.World.ElapsedMilliseconds - t0); last = f; }, 5);
+        After(9000, () => { api.Event.UnregisterGameTickListener(id); e.ServerControls.LeftMouseDown = e.Controls.LeftMouseDown = false;
+            Log("SWING {0} anim={1} topframe={2} restarts={3} average={4}", item, anim, top, string.Join(",", starts), starts.Count > 1 ? (starts[^1] - starts[0]) / (starts.Count - 1) : -1); After(1500, then); });
+    }
+}
+static class X { public static IEnumerable<Entity> LoadedEntitiesSafe(this IServerWorldAccessor w) => w.LoadedEntities.Values.ToArray(); }

@@ -12,7 +12,8 @@
         "minerologist",
         "spears",
         "titansmithing",
-        "greatsword"
+        "greatsword",
+        "greataxe"
       ]
     }
   ],
@@ -39,6 +40,11 @@
     "*-greatsword": {
       "cover": {
         "base": "game:item/lore/normal-purpleorange"
+      }
+    },
+    "*-greataxe": {
+      "cover": {
+        "base": "game:item/lore/normal-burgundy"
       }
     },
     "*": {

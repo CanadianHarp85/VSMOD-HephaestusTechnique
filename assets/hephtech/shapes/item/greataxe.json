@@ -1,0 +1,2198 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "metal": "game:block/metal/ingot/steel",
+  "edge": "game:block/metal/ingot/steel",
+  "haft": "game:block/wood/debarked/ebony",
+  "grip": "game:block/leather/plain",
+  "fitting": "game:block/metal/ingot/iron",
+  "spike": "game:block/creature/bone-yellow"
+ },
+ "elements": [
+  {
+   "name": "Haft cap",
+   "from": [
+    -12.2,
+    -0.1,
+    6.9
+   ],
+   "to": [
+    -10.8,
+    2.0,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      1.4,
+      2.1
+     ]
+    },
+    "east": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      2.2,
+      2.1
+     ]
+    },
+    "south": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      1.4,
+      2.1
+     ]
+    },
+    "west": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      2.2,
+      2.1
+     ]
+    },
+    "up": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      1.4,
+      2.2
+     ]
+    },
+    "down": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      1.4,
+      2.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Haft",
+   "from": [
+    -10.8,
+    0.25,
+    7.3
+   ],
+   "to": [
+    26.5,
+    1.65,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#haft",
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#haft",
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#haft",
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#haft",
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#haft",
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ]
+    },
+    "down": {
+     "texture": "#haft",
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lower grip",
+   "from": [
+    -9.5,
+    0.1,
+    7.15
+   ],
+   "to": [
+    -3.5,
+    1.8,
+    8.85
+   ],
+   "faces": {
+    "north": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6.0,
+      1.7
+     ]
+    },
+    "east": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      1.7,
+      1.7
+     ]
+    },
+    "south": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6.0,
+      1.7
+     ]
+    },
+    "west": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      1.7,
+      1.7
+     ]
+    },
+    "up": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6.0,
+      1.7
+     ]
+    },
+    "down": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6.0,
+      1.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "Upper grip",
+   "from": [
+    4,
+    0.1,
+    7.15
+   ],
+   "to": [
+    10,
+    1.8,
+    8.85
+   ],
+   "faces": {
+    "north": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6,
+      1.7
+     ]
+    },
+    "east": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      1.7,
+      1.7
+     ]
+    },
+    "south": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6,
+      1.7
+     ]
+    },
+    "west": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      1.7,
+      1.7
+     ]
+    },
+    "up": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6,
+      1.7
+     ]
+    },
+    "down": {
+     "texture": "#grip",
+     "uv": [
+      0,
+      0,
+      6,
+      1.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "Spike 1",
+   "from": [
+    11.2,
+    0.45,
+    8.4
+   ],
+   "to": [
+    12.299999999999999,
+    1.45,
+    11
+   ],
+   "rotationOrigin": [
+    11.75,
+    0.95,
+    9.7
+   ],
+   "rotationY": 25,
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      2.6,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      2.6,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Spike tip 1",
+   "from": [
+    11.5,
+    0.7,
+    10.8
+   ],
+   "to": [
+    12.0,
+    1.2,
+    12.1
+   ],
+   "rotationOrigin": [
+    11.75,
+    0.95,
+    9.7
+   ],
+   "rotationY": 25,
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.3
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Spike 2",
+   "from": [
+    14.2,
+    0.45,
+    8.4
+   ],
+   "to": [
+    15.299999999999999,
+    1.45,
+    11.8
+   ],
+   "rotationOrigin": [
+    14.75,
+    0.95,
+    10.1
+   ],
+   "rotationY": 25,
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      3.4,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      3.4,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      3.4
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      3.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Spike tip 2",
+   "from": [
+    14.5,
+    0.7,
+    11.600000000000001
+   ],
+   "to": [
+    15.0,
+    1.2,
+    12.9
+   ],
+   "rotationOrigin": [
+    14.75,
+    0.95,
+    10.1
+   ],
+   "rotationY": 25,
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.3
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Spike 3",
+   "from": [
+    12.4,
+    0.45,
+    5
+   ],
+   "to": [
+    13.5,
+    1.45,
+    7.6
+   ],
+   "rotationOrigin": [
+    12.95,
+    0.95,
+    6.3
+   ],
+   "rotationY": -25,
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      2.6,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      2.6,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Spike tip 3",
+   "from": [
+    12.700000000000001,
+    0.7,
+    3.9
+   ],
+   "to": [
+    13.200000000000001,
+    1.2,
+    5.2
+   ],
+   "rotationOrigin": [
+    12.95,
+    0.95,
+    6.3
+   ],
+   "rotationY": -25,
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.3
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Socket",
+   "from": [
+    17,
+    -0.35,
+    6.4
+   ],
+   "to": [
+    26,
+    2.25,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      9,
+      2.6
+     ]
+    },
+    "east": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      3.2,
+      2.6
+     ]
+    },
+    "south": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      9,
+      2.6
+     ]
+    },
+    "west": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      3.2,
+      2.6
+     ]
+    },
+    "up": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      9,
+      3.2
+     ]
+    },
+    "down": {
+     "texture": "#fitting",
+     "uv": [
+      0,
+      0,
+      9,
+      3.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Socket band",
+   "from": [
+    16.3,
+    -0.55,
+    6.2
+   ],
+   "to": [
+    17.3,
+    2.45,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      3.6,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      3.6,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.0,
+      3.6
+     ]
+    },
+    "down": {
+     "texture": "#spike",
+     "uv": [
+      0,
+      0,
+      1.0,
+      3.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Back",
+   "from": [
+    19,
+    0.1,
+    9.6
+   ],
+   "to": [
+    24,
+    1.8,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      5,
+      1.7
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      2.0,
+      1.7
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      5,
+      1.7
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      2.0,
+      1.7
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      5,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      5,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Back point",
+   "from": [
+    19.9,
+    0.35,
+    10.2
+   ],
+   "to": [
+    23.1,
+    1.55,
+    13.4
+   ],
+   "rotationOrigin": [
+    21.5,
+    0.95,
+    11.8
+   ],
+   "rotationY": 45,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.2
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      3.2
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      3.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Neck",
+   "from": [
+    17.4,
+    -0.05,
+    3
+   ],
+   "to": [
+    26,
+    1.95,
+    6.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.6,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.4,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.6,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.4,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.6,
+      3.4
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.6,
+      3.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Body",
+   "from": [
+    16,
+    0.1,
+    -0.5
+   ],
+   "to": [
+    27.5,
+    1.8,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      11.5,
+      1.7
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      1.7
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      11.5,
+      1.7
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      1.7
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      11.5,
+      3.7
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      11.5,
+      3.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "Body outer",
+   "from": [
+    14.2,
+    0.25,
+    -4
+   ],
+   "to": [
+    30,
+    1.65,
+    -0.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      15.8,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      15.8,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      15.8,
+      3.7
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      15.8,
+      3.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "Upper shoulder",
+   "from": [
+    24.2,
+    0.3,
+    -1.9
+   ],
+   "to": [
+    32.4,
+    1.6,
+    1.6
+   ],
+   "rotationOrigin": [
+    28.3,
+    0.95,
+    -0.15
+   ],
+   "rotationY": 38,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.2,
+      1.3
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.5,
+      1.3
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.2,
+      1.3
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.5,
+      1.3
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.2,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8.2,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lower shoulder",
+   "from": [
+    11.8,
+    0.3,
+    -1.7
+   ],
+   "to": [
+    19.2,
+    1.6,
+    1.5
+   ],
+   "rotationOrigin": [
+    15.5,
+    0.95,
+    -0.1
+   ],
+   "rotationY": -38,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      7.4,
+      1.3
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.3
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      7.4,
+      1.3
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.3
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      7.4,
+      3.2
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      7.4,
+      3.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Horn",
+   "from": [
+    28,
+    0.4,
+    -4.4
+   ],
+   "to": [
+    36,
+    1.5,
+    -0.9
+   ],
+   "rotationOrigin": [
+    32.0,
+    0.95,
+    -2.65
+   ],
+   "rotationY": 22,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8,
+      1.1
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.5,
+      1.1
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8,
+      1.1
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.5,
+      1.1
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      8,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Horn tip",
+   "from": [
+    34.3,
+    0.55,
+    -5.3
+   ],
+   "to": [
+    39,
+    1.35,
+    -3.4
+   ],
+   "rotationOrigin": [
+    36.65,
+    0.95,
+    -4.35
+   ],
+   "rotationY": 30,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      4.7,
+      0.8
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      1.9,
+      0.8
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      4.7,
+      0.8
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      1.9,
+      0.8
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      4.7,
+      1.9
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      4.7,
+      1.9
+     ]
+    }
+   }
+  },
+  {
+   "name": "Crest",
+   "from": [
+    25,
+    0.4,
+    0.4
+   ],
+   "to": [
+    31.5,
+    1.5,
+    2.6
+   ],
+   "rotationOrigin": [
+    28.25,
+    0.95,
+    1.5
+   ],
+   "rotationY": -14,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      6.5,
+      1.1
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      2.2,
+      1.1
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      6.5,
+      1.1
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      2.2,
+      1.1
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      6.5,
+      2.2
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      6.5,
+      2.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Crest tip",
+   "from": [
+    30.2,
+    0.55,
+    0.6
+   ],
+   "to": [
+    33.6,
+    1.35,
+    1.9
+   ],
+   "rotationOrigin": [
+    31.9,
+    0.95,
+    1.25
+   ],
+   "rotationY": -22,
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.4,
+      0.8
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.8
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.4,
+      0.8
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      1.3,
+      0.8
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.4,
+      1.3
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      0,
+      0,
+      3.4,
+      1.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge",
+   "from": [
+    12.6,
+    0.5,
+    -5.7
+   ],
+   "to": [
+    32.6,
+    1.4,
+    -3.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      16,
+      0.9
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      1.8,
+      0.9
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      16,
+      0.9
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      1.8,
+      0.9
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      16,
+      1.8
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      16,
+      1.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge tooth 1",
+   "from": [
+    11.4,
+    0.7,
+    -7.4
+   ],
+   "to": [
+    15.0,
+    1.2,
+    -3.8
+   ],
+   "rotationOrigin": [
+    13.2,
+    0.95,
+    -5.6
+   ],
+   "rotationY": 45,
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.6,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.6,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.6,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.6,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.6,
+      3.6
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.6,
+      3.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge tooth 2",
+   "from": [
+    15.4,
+    0.72,
+    -8.2
+   ],
+   "to": [
+    19.8,
+    1.18,
+    -3.8
+   ],
+   "rotationOrigin": [
+    17.6,
+    0.95,
+    -6.0
+   ],
+   "rotationY": 40,
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.4,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.4,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.4,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.4,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.4,
+      4.4
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.4,
+      4.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge tooth 3",
+   "from": [
+    20.4,
+    0.7,
+    -7.9
+   ],
+   "to": [
+    24.4,
+    1.2,
+    -3.9
+   ],
+   "rotationOrigin": [
+    22.4,
+    0.95,
+    -5.9
+   ],
+   "rotationY": 49,
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge tooth 4",
+   "from": [
+    24.7,
+    0.72,
+    -8.6
+   ],
+   "to": [
+    29.3,
+    1.18,
+    -4.0
+   ],
+   "rotationOrigin": [
+    27.0,
+    0.95,
+    -6.3
+   ],
+   "rotationY": 43,
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.6,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.6,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.6,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.6,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.6,
+      4.6
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.6,
+      4.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge tooth 5",
+   "from": [
+    29.5,
+    0.7,
+    -7.3
+   ],
+   "to": [
+    32.9,
+    1.2,
+    -3.9
+   ],
+   "rotationOrigin": [
+    31.2,
+    0.95,
+    -5.6
+   ],
+   "rotationY": 38,
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.4,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.4,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.4,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.4,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.4,
+      3.4
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      3.4,
+      3.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Beard",
+   "from": [
+    9.8,
+    0.5,
+    -5
+   ],
+   "to": [
+    14.6,
+    1.4,
+    -2.9
+   ],
+   "rotationOrigin": [
+    12.2,
+    0.95,
+    -3.95
+   ],
+   "rotationY": -24,
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.8,
+      0.9
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      2.1,
+      0.9
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.8,
+      0.9
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      2.1,
+      0.9
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.8,
+      2.1
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0,
+      0,
+      4.8,
+      2.1
+     ]
+    }
+   }
+  }
+ ]
+}

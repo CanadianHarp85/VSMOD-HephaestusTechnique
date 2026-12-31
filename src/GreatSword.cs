@@ -9,14 +9,9 @@ using Vintagestory.API.Server;
 namespace HephaestusTechnique;
 
 /// <summary>A sword for both hands. A beacon on its pommel makes it Stable or Unstable.</summary>
-public sealed class GreatSword : Item
+public sealed class GreatSword : TwoHandedWeapon
 {
     internal const string Technique = "greatsword";
-    private static TagSetFast rust;
-    private static System.Func<AssetLocation, bool>? isResolute;
-
-    private bool Titanium => Variant["metal"] == "titanium";
-    private float OppositeBonus => Titanium ? 2 : 3;
 
     /// <summary>The Great Sword a held falx turns into, and the hot plate it takes.</summary>
     internal static (string Product, AssetLocation Plate)? Next(ItemStack held)
@@ -25,6 +20,15 @@ public sealed class GreatSword : Item
             code.Path.StartsWith("blade-falx-", StringComparison.Ordinal) ? held.Collectible.Variant["metal"] : null;
         return metal == null ? null : ($"blade-greatsword-{metal}", new AssetLocation("game", $"metalplate-{metal}"));
     }
+}
+
+/// <summary>A weapon that only strikes with an empty off hand. A beacon on its pommel turns it against rust or Resolute creatures.</summary>
+public abstract class TwoHandedWeapon : Item
+{
+    private static TagSetFast rust;
+    private static System.Func<AssetLocation, bool>? isResolute;
+
+    private float OppositeBonus => Variant["metal"] == "titanium" ? 2 : 3;
 
     public override string GetHeldItemName(ItemStack stack)
     {
@@ -72,10 +76,10 @@ public sealed class GreatSword : Item
             method.ReturnType == typeof(bool))
             isResolute = method.CreateDelegate<System.Func<AssetLocation, bool>>();
         else if (spikes != null)
-            api.Logger.Warning("[hephtech] This version of Stability Spikes has no Instability Spear targets, so Unstable Great Swords get no bonus.");
+            api.Logger.Warning("[hephtech] This version of Stability Spikes has no Instability Spear targets, so Unstable weapons get no bonus.");
 
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Entity), nameof(Entity.ReceiveDamage)),
-            prefix: new HarmonyMethod(typeof(GreatSword), nameof(BeforeDamage)));
+            prefix: new HarmonyMethod(typeof(TwoHandedWeapon), nameof(BeforeDamage)));
     }
 
     private static bool BeforeDamage(Entity __instance, DamageSource __0, ref float __1, ref bool __result)
@@ -83,7 +87,7 @@ public sealed class GreatSword : Item
         if (__instance.World.Side != EnumAppSide.Server || __1 <= 0 || __0?.SourceEntity is not EntityPlayer player ||
             player == __instance || __0.Source != EnumDamageSource.Player ||
             __0.Type is not (EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack) ||
-            player.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack is not { Collectible: GreatSword sword } stack)
+            player.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack is not { Collectible: TwoHandedWeapon weapon } stack)
             return true;
 
         if (HandsFull(player))
@@ -98,7 +102,7 @@ public sealed class GreatSword : Item
             "unstablebeacon" => isResolute?.Invoke(__instance.Code) == true,
             _ => false
         };
-        if (opposite) __1 *= sword.OppositeBonus;
+        if (opposite) __1 *= weapon.OppositeBonus;
         return true;
     }
 }
