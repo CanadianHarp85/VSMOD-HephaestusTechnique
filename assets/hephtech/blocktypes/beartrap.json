@@ -1,0 +1,158 @@
+{
+  "code": "beartrap",
+  "class": "HephTechBearTrap",
+  "entityClass": "HephTechBearTrap",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "iron",
+        "meteoriciron",
+        "steel"
+      ]
+    },
+    {
+      "code": "state",
+      "states": [
+        "closed",
+        "open",
+        "baited"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "hephtech:block/beartrap-{state}"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    },
+    "dark": {
+      "base": "game:block/metal/sheet-plain/{metal}1"
+    },
+    "bait": {
+      "base": "game:item/food/meat/raw"
+    }
+  },
+  "maxStackSize": 1,
+  "durabilityByType": {
+    "*-iron-*": 60,
+    "*-meteoriciron-*": 80,
+    "*-steel-*": 120
+  },
+  "attributes": {
+    "canStep": false,
+    "handbook": {
+      "groupBy": [
+        "beartrap-*-closed"
+      ],
+      "excludeByType": {
+        "*-open": true,
+        "*-baited": true
+      }
+    }
+  },
+  "attributesByType": {
+    "*-iron-*": {
+      "snapDamage": 8,
+      "damageTier": 3
+    },
+    "*-meteoriciron-*": {
+      "snapDamage": 10,
+      "damageTier": 3
+    },
+    "*-steel-*": {
+      "snapDamage": 12,
+      "damageTier": 4
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*-closed"
+    ]
+  },
+  "blockmaterial": "Metal",
+  "replaceable": 900,
+  "resistance": 2,
+  "lightAbsorption": 0,
+  "sideAo": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "collisionbox": null,
+  "selectionboxByType": {
+    "*-closed": {
+      "x1": 0.2,
+      "y1": 0,
+      "z1": 0.05,
+      "x2": 0.8,
+      "y2": 0.45,
+      "z2": 0.95
+    },
+    "*": {
+      "x1": 0.05,
+      "y1": 0,
+      "z1": 0.05,
+      "x2": 0.95,
+      "y2": 0.2,
+      "z2": 0.95
+    }
+  },
+  "sounds": {
+    "place": "game:block/metaldoor-place",
+    "break": "game:block/metaldoor-place",
+    "hit": "game:block/metaldoor-place",
+    "walk": "game:walk/stone*"
+  },
+  "materialDensity": 7800,
+  "heldTpIdleAnimation": "holdunderarm",
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    "rotation": {
+      "x": -22,
+      "y": -50,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 1.5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.9,
+      "y": -0.3,
+      "z": -0.7
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 60
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 0.55
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 2.5
+  }
+}

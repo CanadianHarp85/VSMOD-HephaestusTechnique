@@ -29,6 +29,10 @@ public sealed class HephTechMod : ModSystem
         api.RegisterBlockEntityClass("HephTechFinishingTable", typeof(FinishingTableEntity));
         api.RegisterBlockClass("HephTechHeatRack", typeof(HeatRackBlock));
         api.RegisterBlockEntityClass("HephTechHeatRack", typeof(HeatRackEntity));
+        api.RegisterCollectibleBehaviorClass("HephTechTempering", typeof(Tempering));
+        api.RegisterBlockEntityBehaviorClass(DoorSpring.Name, typeof(DoorSpring));
+        api.RegisterBlockClass("HephTechBearTrap", typeof(BearTrapBlock));
+        api.RegisterBlockEntityClass("HephTechBearTrap", typeof(BearTrapEntity));
         CauldronCooking.Patch(harmony);
         api.RegisterBlockClass("HephTechMetallurgyFurnace", typeof(MetallurgyFurnaceBlock));
         api.RegisterBlockEntityClass("HephTechMetallurgyFurnace", typeof(MetallurgyFurnaceEntity));
@@ -39,6 +43,7 @@ public sealed class HephTechMod : ModSystem
             postfix: Patch(nameof(AddPommelInfo)));
 
         Refinement.Patch(harmony);
+        MoltenIron.Patch(harmony);
         TitanSmithing.Patch(harmony);
 
         var spikes = api.ModLoader.GetModSystem("StabilitySpikes.StabilitySpikesMod");
@@ -51,6 +56,7 @@ public sealed class HephTechMod : ModSystem
 
     public override void AssetsFinalize(ICoreAPI api)
     {
+        DoorSpring.AddToDoors(api);
         if (api.Side != EnumAppSide.Server) return;
         SwordFittings.WeaponTag = api.CollectibleTagRegistry.CreateTagSet((IEnumerable<string>)["weapon"]);
         SwordFittings.RangedWeaponTag = api.CollectibleTagRegistry.CreateTagSet((IEnumerable<string>)["weapon-ranged"]);

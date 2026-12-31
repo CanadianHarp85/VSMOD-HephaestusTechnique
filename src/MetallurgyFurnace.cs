@@ -1,4 +1,5 @@
 using System.Text;
+using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
@@ -22,6 +23,26 @@ public sealed class MetallurgyFurnaceBlock : Block
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer player, float multiplier = 1) =>
         world.BlockAccessor.GetBlockEntity(pos) is MetallurgyFurnaceEntity furnace
             ? [furnace.Pack()] : base.GetDrops(world, pos, player, multiplier);
+}
+
+/// <summary>
+/// No fuel burns hot enough to melt iron, but the enclosed furnace gets more out of charcoal and coke.
+/// The game's own tool molds stay closed to iron, or nobody would have to forge iron and steel tools anymore.
+/// </summary>
+internal static class MoltenIron
+{
+    private const float HotFuel = 1300, Draft = 250;
+
+    internal static float FurnaceHeat(float fuel) => fuel >= HotFuel ? fuel + Draft : fuel;
+
+    internal static bool Fits(Block mold, ItemStack? metal) =>
+        mold.Code.Domain != "game" || metal?.Collectible.Variant["metal"] is not ("iron" or "meteoriciron" or "steel" or "blistersteel");
+
+    internal static void Patch(Harmony harmony) =>
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(BlockEntityToolMold), nameof(BlockEntityToolMold.CanReceive)),
+            postfix: new HarmonyMethod(typeof(MoltenIron), nameof(AfterCanReceive)));
+
+    private static void AfterCanReceive(BlockEntityToolMold __instance, ItemStack __0, ref bool __result) => __result &= Fits(__instance.Block, __0);
 }
 
 public sealed class CrucibleShank : Item
@@ -182,7 +203,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
             {
                 if (--fuel.StackSize == 0) fuel = null;
                 burnSeconds = props.BurnDuration;
-                burnTemperature = props.BurnTemperature;
+                burnTemperature = MoltenIron.FurnaceHeat(props.BurnTemperature);
             }
             else lit = false;
         }
@@ -229,7 +250,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
         {
             if (metal.Collectible is not Item || metal.Collectible.FirstCodePart() != "ingot") return 0;
         }
-        else if (block is not BlockToolMold || !HasResult(block, metalName, w)) return 0;
+        else if (block is not BlockToolMold || !HasResult(block, metalName, w) || !MoltenIron.Fits(block, metal)) return 0;
         var state = bay.Mold.Attributes.GetTreeAttribute(HeatRackEntity.MoldKey) ?? new TreeAttribute();
         string suffix = ingot ? "Left" : "";
         if (state.GetBool("shattered" + suffix)) return 0;

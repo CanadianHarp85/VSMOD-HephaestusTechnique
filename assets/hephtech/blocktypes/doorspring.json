@@ -1,0 +1,42 @@
+{
+  "code": "doorspring",
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "tinbronze",
+        "bismuthbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "hephtech:block/doorspring"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    }
+  },
+  "blockmaterial": "Metal",
+  "collisionbox": null,
+  "drops": [],
+  "sideAo": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0
+}

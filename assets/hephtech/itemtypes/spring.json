@@ -1,0 +1,164 @@
+{
+  "code": "spring",
+  "maxstacksize": 16,
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "tinbronze",
+        "bismuthbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel"
+      ]
+    }
+  ],
+  "behaviorsByType": {
+    "*bronze": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Quadrants",
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 0,
+            "y2": 0,
+            "z2": 0
+          }
+        }
+      },
+      {
+        "name": "HephTechTempering",
+        "properties": {
+          "lowest": 400,
+          "highest": 550
+        }
+      }
+    ],
+    "*": [
+      {
+        "name": "GroundStorable",
+        "properties": {
+          "layout": "Quadrants",
+          "collisionBox": {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 0,
+            "y2": 0,
+            "z2": 0
+          }
+        }
+      },
+      {
+        "name": "HephTechTempering",
+        "properties": {
+          "lowest": 550,
+          "highest": 700
+        }
+      }
+    ]
+  },
+  "shape": {
+    "base": "hephtech:item/spring"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    }
+  },
+  "attributes": {
+    "forgable": true,
+    "handbook": {
+      "groupBy": [
+        "spring-*"
+      ]
+    },
+    "onTongTransform": {
+      "translation": {
+        "x": -1.2,
+        "y": -0.7,
+        "z": -0.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 0.7
+    }
+  },
+  "creativeinventoryStacks": [
+    {
+      "tabs": [
+        "almostmods"
+      ],
+      "stacks": [
+        {
+          "type": "item",
+          "code": "spring-{metal}"
+        },
+        {
+          "type": "item",
+          "code": "spring-{metal}",
+          "attributes": {
+            "tempered": true
+          }
+        }
+      ]
+    }
+  ],
+  "materialDensity": 7800,
+  "guiTransform": {
+    "rotation": {
+      "x": -22,
+      "y": -35,
+      "z": 25
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.25,
+      "z": 0.5
+    },
+    "scale": 2.3
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.7,
+      "y": -0.2,
+      "z": -0.5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 90
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.25,
+      "z": 0.5
+    },
+    "scale": 0.6
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 90,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 3
+  }
+}

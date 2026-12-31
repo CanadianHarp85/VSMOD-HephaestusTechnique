@@ -9,7 +9,7 @@
   },
   "variantgroups": [
     {
-      "code": "state",
+      "code": "materialtype",
       "states": [
         "raw",
         "fired"
