@@ -8,7 +8,8 @@
       "states": [
         "iron",
         "meteoriciron",
-        "steel"
+        "steel",
+        "titanium"
       ]
     },
     {
@@ -23,22 +24,12 @@
   "shape": {
     "base": "hephtech:block/beartrap-{state}"
   },
-  "textures": {
-    "metal": {
-      "base": "game:block/metal/ingot/{metal}"
-    },
-    "dark": {
-      "base": "game:block/metal/sheet-plain/{metal}1"
-    },
-    "bait": {
-      "base": "game:item/food/meat/raw"
-    }
-  },
   "maxStackSize": 1,
   "durabilityByType": {
     "*-iron-*": 60,
     "*-meteoriciron-*": 80,
-    "*-steel-*": 120
+    "*-steel-*": 120,
+    "*-titanium-*": 150
   },
   "attributes": {
     "canStep": false,
@@ -63,6 +54,10 @@
     },
     "*-steel-*": {
       "snapDamage": 12,
+      "damageTier": 4
+    },
+    "*-titanium-*": {
+      "snapDamage": 14,
       "damageTier": 4
     }
   },
@@ -154,5 +149,29 @@
       "z": 0.5
     },
     "scale": 2.5
+  },
+  "texturesByType": {
+    "*-titanium-*": {
+      "metal": {
+        "base": "game:block/metal/ingot/{metal}"
+      },
+      "dark": {
+        "base": "game:block/metal/sheet/titanium1"
+      },
+      "bait": {
+        "base": "game:item/food/meat/raw"
+      }
+    },
+    "*": {
+      "metal": {
+        "base": "game:block/metal/ingot/{metal}"
+      },
+      "dark": {
+        "base": "game:block/metal/sheet-plain/{metal}1"
+      },
+      "bait": {
+        "base": "game:item/food/meat/raw"
+      }
+    }
   }
 }

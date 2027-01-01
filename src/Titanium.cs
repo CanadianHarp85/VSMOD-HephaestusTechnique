@@ -252,7 +252,7 @@ public sealed class TitaniumMetal : ModSystem
     }
 }
 
-/// <summary>Titanium only goes onto an anvil for a smith who has read Titan Smithing and filed it nearby, and never into a tool mold.</summary>
+/// <summary>Titanium only goes onto an anvil for a smith who has read Titan Smithing and filed it nearby, and only into the molds for springs and trap jaws.</summary>
 internal static class TitanSmithing
 {
     internal const string Technique = "titansmithing";
@@ -267,6 +267,8 @@ internal static class TitanSmithing
 
     private static bool IsTitanium(ItemStack? stack) => stack?.Collectible is { Code.Domain: "game" } metal &&
         (metal.Variant["metal"] ?? metal.Variant["material"]) == "titanium";
+
+    private static bool IsSpringOrJaw(Block mold) => mold is { Code.Domain: "hephtech" } && mold.Variant["tooltype"] is "spring" or "beartrapjaw";
 
     private static bool BeforePut(BlockEntityAnvil __instance, IPlayer __1, ref bool __result)
     {
@@ -283,9 +285,9 @@ internal static class TitanSmithing
         : !ReferenceEntity.HasManualNear(anvil.Api.World, player, anvil.Pos, Technique) ? $"missing-reference-{Technique}"
         : anvil.OwnMetalTier < SteelTier ? "titan-anvil" : null;
 
-    private static void AfterMold(ItemStack? __0, ref ItemStack[]? __result)
+    private static void AfterMold(BlockEntityToolMold __instance, ItemStack? __0, ref ItemStack[]? __result)
     {
-        if (IsTitanium(__0) && __result?.Length > 0) __result = [];
+        if (IsTitanium(__0) && !IsSpringOrJaw(__instance.Block) && __result?.Length > 0) __result = [];
     }
 }
 
