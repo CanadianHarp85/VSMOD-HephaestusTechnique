@@ -186,7 +186,7 @@
   },
   "attributes": {
     "canStep": false,
-    "spearDamage": 1.5,
+    "spearDamage": 1.75,
     "handbook": {
       "groupBy": [
         "spikewall-*-up-north"

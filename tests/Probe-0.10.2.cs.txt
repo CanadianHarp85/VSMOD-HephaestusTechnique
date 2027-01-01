@@ -86,8 +86,8 @@ public class HTProbe : ModSystem
     }
     bool Use(BlockPos p) { var b = api.World.BlockAccessor.GetBlock(p); return b.OnBlockInteractStart(api.World, pl, new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(.5, .5, .5) }); }
 
-    class TW(BlockEntity b) { public bool IsHolding => (bool)F(b, "IsHolding"); public int Durability => (int)F(b, "Durability"); public void Open() => Call(b, "Open"); public void Release() => Call(b, "Release");
-        public bool IsSuitableFor(Entity e, CreatureDiet d) => ((IAnimalFoodSource)b).IsSuitableFor(e, d); public void ConsumeOnePortion(Entity e) => ((IAnimalFoodSource)b).ConsumeOnePortion(e); public void Wear(int n) => b.GetType().GetProperty("Durability", B).SetValue(b, n); }
+    class TW(BlockEntity b) { public bool IsHolding => (bool)F(b, "IsHolding"); public int Durability => b.Block.GetMaxDurability(new ItemStack(b.Block)); public void Open() => Call(b, "Open"); public void Release() => Call(b, "Release");
+        public bool IsSuitableFor(Entity e, CreatureDiet d) => ((IAnimalFoodSource)b).IsSuitableFor(e, d); public void ConsumeOnePortion(Entity e) => ((IAnimalFoodSource)b).ConsumeOnePortion(e); public void Hurt(Entity e, float n) => Call(b, "Hurt", e, n); }
     TW Trap(BlockPos p) => api.World.BlockAccessor.GetBlockEntity(p) is { } b && b.GetType().Name == "BearTrapEntity" ? new TW(b) : null;
     void Hours(double h) => ((dynamic)api.World.Calendar).Add((float)h);
     string Info(ItemStack s) { var sb = new System.Text.StringBuilder(); s.Collectible.GetHeldItemInfo(new DummySlot(s), sb, api.World, false); return s.GetName() + ": " + sb; }
@@ -152,6 +152,15 @@ public class HTProbe : ModSystem
             Set("game:air", 3, 0, 3); Set("game:air", 3, 0, 4); Set("hephtech:metallurgyfurnace", 3, 0, 3); string fail = ""; var bl = api.World.GetBlock(A("game:bellows-large-north")); var at = home.AddCopy(3, 0, 4);
             Log("LARGE placed by hand={0} {1} -> {2}", bl.TryPlaceBlock(api.World, pl, new ItemStack(bl), new BlockSelection { Position = at, Face = BlockFacing.UP, HitPosition = new Vec3d(.5, 0, .5) }, ref fail), fail, At(at)); Set("game:air", 3, 0, 4);
         }
+        foreach (var (start, bellows, what) in new[] { (1700f, true, "spring"), (1700f, true, "beartrapjaw"), (300f, true, "spring"), (300f, false, "spring"), (1700f, false, "spring") })
+        {
+            Set("game:air", 3, 0, 3); Set("game:air", 3, 0, 4); Set("hephtech:metallurgyfurnace", 3, 0, 3); if (bellows) Set("game:bellows-small-north", 3, 0, 4);
+            var f = api.World.BlockAccessor.GetBlockEntity(home.AddCopy(3, 0, 3)); var bay = ((Array)F(f, "bays")).GetValue(0); var full = St("game:crucible-blue-smelted"); var cr = (BlockSmeltedContainer)full.Block;
+            cr.SetContents(full, St("game:ingot-titanium"), 200); full.Collectible.SetTemperature(api.World, full, start, false); bool solidIn = cr.HasSolidifed(full, St("game:ingot-titanium"), api.World);
+            ((DummySlot)F(bay, "Crucible")).Itemstack = full; f.GetType().GetField("fuel", B).SetValue(f, St("game:coke", 16)); f.GetType().GetField("lit", B).SetValue(f, true); bay.GetType().GetField("Mold", B).SetValue(bay, St("hephtech:toolmold-blue-fired-" + what));
+            for (int i = 0; i < 300; i++) Call(f, "Tick", 1f); Hours(1); Call(f, "Tick", 1f);
+            Log("MOLTEN titanium from {0} bellows={1} solid on arrival={2}: heat={3} now {4:0} solid={5} poured={6} into {7}", start, bellows, solidIn, F(f, "heat"), full.Collectible.GetTemperature(api.World, full), cr.HasSolidifed(full, St("game:ingot-titanium"), api.World), Call(f, "Pour", bay), what);
+        }
         Log("FORGED jaws: {0}", api.GetSmithingRecipes().Count(r => r.Output.Code.Path.StartsWith("beartrapjaw")));
         Set("game:air", 3, 0, 3); Doors();
     }
@@ -206,7 +215,9 @@ public class HTProbe : ModSystem
         pl.Entity.Pos.SetPos(home.X + 60, home.Y, home.Z + 60); var bear = Spawn("game:bear-brown-adult-male", 7, -5.5); long t0 = api.World.ElapsedMilliseconds, id = 0; bool done = false;
         void Finish() { if (done) return; done = true; api.Event.UnregisterGameTickListener(id); Log("BEAR after {0} ms at {1:0.0} blocks: {2} holding={3}", api.World.ElapsedMilliseconds - t0, bear.Pos.XYZ.DistanceTo(p.ToVec3d().Add(.5, 0, .5)), At(p), be.IsHolding); if (be.IsHolding) End(); else { be.ConsumeOnePortion(bear); After(600, () => { Log("eater caught directly: holding={0}", be.IsHolding); End(); }); } }
         id = api.Event.RegisterGameTickListener(_ => { if (be.IsHolding || api.World.ElapsedMilliseconds - t0 > 30000) Finish(); }, 100);
-        void End() => After(100, () => { be.Wear(1); After(5000, () => { Log("WORN OUT: block={0} bits={1}", At(p), Items("metalbit-titanium")); Quit(); }); });
+        void End() => After(100, () => { for (int n = 0; n < 500; n++) be.Hurt(bear, .01f); After(500, () => { Log("AFTER 500 more hits: block={0} holding={1} bear hp={2}", At(p), be.IsHolding, HP(bear)); be.Release(); var old = new ItemStack(api.World.BlockAccessor.GetBlock(p)); old.Attributes.SetInt("durability", 1);
+                Log("old worn trap: max={0} name={1}", old.Collectible.GetMaxDurability(old), Info(old)); var hs = new ItemStack[] { old, St("game:hammer-iron"), null, null }.Select(x => (ItemSlot)new DummySlot(x)).ToArray(); Log("recycled: {0}", api.World.GridRecipes.FirstOrDefault(r => r.Enabled && r.Matches(pl, api.World, hs, 2))?.Output.ResolvedItemStack);
+                int before = Items("beartrap-"); api.World.BlockAccessor.BreakBlock(p, null); After(300, () => { Log("picked up: {0} trap", Items("beartrap-") - before); Quit(); }); }); });
     }
 }
 static class X { public static Entity[] LoadedEntities(this IServerWorldAccessor w) => w.LoadedEntities.Values.ToArray(); public static Entity[] LoadedEntities(this IWorldAccessor w) => ((IServerWorldAccessor)w).LoadedEntities.Values.ToArray(); }

@@ -27,12 +27,13 @@ public sealed class MetallurgyFurnaceBlock : Block
 
 /// <summary>
 /// No fuel burns hot enough to melt iron, but the enclosed furnace gets more out of coke:
-/// enough for iron, and with a bellows pointing at it for steel and titanium. Every other fuel keeps its normal heat.
+/// enough for iron, and with a bellows pointing at it for steel. That stops one degree short of melting titanium (1668 °C), on purpose:
+/// titanium has to arrive molten, but is kept liquid here and can be poured. Every other fuel keeps its normal heat.
 /// The game's own tool molds stay closed to iron, or nobody would have to forge iron and steel tools anymore.
 /// </summary>
 internal static class MoltenIron
 {
-    internal const float Coke = 1487, CokeWithBellows = 1682;
+    internal const float Coke = 1487, CokeWithBellows = 1667;
 
     internal static bool IsCoke(ItemStack fuel) => fuel.Collectible.Code.Path == "coke";
 

@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.10.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.10.2 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -50,22 +50,22 @@ The swing is its own animation (`src/GreatAxe.cs`): the game times a blow by its
 
 Neither needs a manual or a Master Smith Reference.
 
-**Springs.** Clay-form a Spring Mold (blue, red or fire clay), fire it and pour in 100 units of tin bronze, bismuth bronze, black bronze, iron, meteoric iron, steel or titanium. That gives two springs. Bronze can be melted anywhere. Iron and meteoric iron need the [Metallurgy Furnace](#metallurgy-furnace) with coke, steel and titanium also a bellows. A new spring is brittle until it has been tempered three times. Each time, heat it in a forge to 550–700 °C (400–550 °C for bronze), take it out and let it cool in the air to 200 °C. Going hotter or cooling it in water wastes that round, but never breaks the spring.
+**Springs.** Clay-form a Spring Mold (blue, red or fire clay), fire it and pour in 100 units of tin bronze, bismuth bronze, black bronze, iron, meteoric iron, steel or titanium. That gives two springs. Bronze can be melted anywhere. Iron and meteoric iron need the [Metallurgy Furnace](#metallurgy-furnace) with coke, steel also a bellows. Titanium has to be melted in RetroTale's Molten Furnace. A new spring is brittle until it has been tempered three times. Each time, heat it in a forge to 550–700 °C (400–550 °C for bronze), take it out and let it cool in the air to 200 °C. Going hotter or cooling it in water wastes that round, but never breaks the spring.
 
 Use a finished spring on a door, gate or trapdoor. It then shuts itself three seconds after opening, and waits while anyone stands in the way. One spring is enough for a double door. Sneak and use a hammer to take the spring off. Crude doors are too flimsy for one.
 
-**Bear traps** come in iron, meteoric iron, steel and titanium. Cast two jaws in a Bear Trap Jaw Mold (100 units each), with metal melted in the Metallurgy Furnace. They cannot be forged. Craft them with a metal plate between and a tempered spring below, all of the same metal. Forging the titanium plate takes Titan Smithing, like all titanium on an anvil.
+**Bear traps** come in iron, meteoric iron, steel and titanium. Cast two jaws in a Bear Trap Jaw Mold (100 units each), with metal melted in the Metallurgy Furnace, or RetroTale's Molten Furnace for titanium. They cannot be forged. Craft them with a metal plate between and a tempered spring below, all of the same metal. Forging the titanium plate takes Titan Smithing, like all titanium on an anvil.
 
-| Metal | Damage when it snaps | Durability |
-| --- | --- | --- |
-| Iron | 8 | 60 |
-| Meteoric iron | 10 | 80 |
-| Steel | 12 | 120 |
-| Titanium | 14 | 150 |
+| Metal | Damage when it snaps |
+| --- | --- |
+| Iron | 8 |
+| Meteoric iron | 10 |
+| Steel | 12 |
+| Titanium | 14 |
 
 Place the trap on solid ground, then sneak and hold right-click to open it. Sneak and use meat, other protein, eggs or fruit to bait it: animals that eat it will come. Sneak with an empty hand to shut it safely. Touching an open trap without sneaking sets it off.
 
-It catches everything that steps on it: animals, rust creatures and players, its owner included. The victim cannot walk away, and loses 1 more health every four seconds, which costs the trap 1 durability. Anyone, the victim too, can pry a sprung trap open by holding right-click for three seconds. At 0 durability it breaks and lets go. A broken trap, or one crafted with a hammer, gives back 45 metal bits.
+It catches everything that steps on it: animals, rust creatures and players, its owner included. The victim cannot walk away, and loses 1 more health every four seconds. Anyone, the victim too, can pry a sprung trap open by holding right-click for three seconds. A bear trap never wears out or breaks. Crafting one with a hammer gives back 45 metal bits.
 
 ## Spike wall trap
 
@@ -76,11 +76,11 @@ A wall of sharpened stakes that lies flat behind a tripwire and springs up into 
 3. **Tips.** Three spearheads of one material above a wooden wall, knapped or metal. Three Wall Spikes do the same: forge them on an anvil, one ingot makes three. Titanium takes Titan Smithing.
 4. **Spring.** Use a tempered spring of any metal on a placed wall. It then sets itself again eight seconds after everyone has moved away. Sneak and use a hammer to take it out.
 
-It deals twice the melee damage of the spear of the same material, read from the game's own spears. There is no wooden spear, so wood counts as 1.5.
+It deals twice the melee damage of the spear of the same material, read from the game's own spears. There is no wooden spear, so wood matches stone.
 
 | Tips | Damage | Durability |
 | --- | --- | --- |
-| None (wood) | 3 | 15 |
+| None (wood) | 3.5 | 15 |
 | Chert, granite, andesite, basalt, peridotite | 3.5 | 20 |
 | Flint, obsidian | 4, 4.5 | 25, 30 |
 | Copper | 5.5 | 40 |
@@ -154,6 +154,6 @@ The center takes fuel. Sneak-right-click it with an empty hand to light one fire
 
 Use a Crucible Shank on a side to lift a filled mold, then use it on a free Heat Rack shelf. Flat and ingot molds fit the rack. For deep molds, sneak-use the loaded Shank on a supported clear block face to place the mold back on the ground. The Shank preserves fill level and temperature. The furnace uses existing smelting and alloy recipes. The separate mixing control uses the recipes in assets/hephtech/config/metallurgymixes.json.
 
-Coke reaches 1487 °C in this furnace, which melts iron and meteoric iron. Place any bellows against a side of the furnace, pointing at it, and coke reaches 1682 °C, which also melts steel and titanium. The bellows only has to be there, it doesn't need pumping. Other fuels keep their normal heat. These metals can be cast in ingot molds and in this mod's own molds. The game's own tool molds do not take them, so their tools are still forged.
+Coke reaches 1487 °C in this furnace, which melts iron and meteoric iron. Place any bellows against a side of the furnace, pointing at it, and coke reaches 1667 °C, which also melts steel. That is 1 °C too little to melt titanium. A crucible of titanium already melted in RetroTale's Molten Furnace can be put in, though: with coke and a bellows it stays liquid, or turns liquid again if it cooled on the way, and can be poured into the mold. The bellows only has to be there, it doesn't need pumping. Other fuels keep their normal heat. These metals can be cast in ingot molds and in this mod's own molds. The game's own tool molds do not take them, so their tools are still forged.
 
 For the starter mix, load an empty fired crucible with exactly one powdered charcoal in one bay. In the other bay, hold at least 100 units of molten copper. At 1,100 °C or hotter, sneak-right-click the source bay's middle control with an empty hand. It transfers 100 units to make 100 units of Carbon Copper. Excess copper stays in the source, and the result can be cast into an ingot. Normal right-click still pours into the source bay's mold. Carbon Copper is a fictional starter material and has no tool progression recipes.
