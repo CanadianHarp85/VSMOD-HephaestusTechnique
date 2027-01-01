@@ -25,12 +25,6 @@
     "base": "hephtech:block/beartrap-{state}"
   },
   "maxStackSize": 1,
-  "durabilityByType": {
-    "*-iron-*": 60,
-    "*-meteoriciron-*": 80,
-    "*-steel-*": 120,
-    "*-titanium-*": 150
-  },
   "attributes": {
     "canStep": false,
     "handbook": {

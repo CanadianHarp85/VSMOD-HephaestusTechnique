@@ -34,7 +34,7 @@ public sealed class SpikeWallBlock : Block
     }
 
     /// <summary>Two blows with a spear of the same material, whatever that spear does in this game. There is no wooden spear, so that one is made up.</summary>
-    internal float Damage(IWorldAccessor world) => 2 * (Spear(world) is { } spear ? spear.GetAttackPower(new ItemStack(spear)) : Attributes["spearDamage"].AsFloat(1.5f));
+    internal float Damage(IWorldAccessor world) => 2 * (Spear(world) is { } spear ? spear.GetAttackPower(new ItemStack(spear)) : Attributes["spearDamage"].AsFloat(1.75f));
     internal int Tier(IWorldAccessor world) => Spear(world)?.Attributes?["damageTier"].AsInt() ?? 0;
     private Item? Spear(IWorldAccessor world) => world.GetItem(new AssetLocation("game", "spear-generic-" + Material));
 

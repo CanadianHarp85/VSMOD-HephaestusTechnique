@@ -84,12 +84,7 @@ public sealed class BearTrapBlock : Block
 
     public override bool OnBlockInteractCancel(float seconds, IWorldAccessor world, IPlayer player, BlockSelection sel, EnumItemUseCancelReason reason) => true;
 
-    public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer player, float multiplier = 1)
-    {
-        if (world.BlockAccessor.GetBlockEntity(pos) is not BearTrapEntity trap) return base.GetDrops(world, pos, player, multiplier);
-        return trap.Durability > 0 ? [trap.Pack()]
-            : world.GetItem(new AssetLocation("game", $"metalbit-{Variant["metal"]}")) is { } bits ? [new ItemStack(bits, 45)] : [];
-    }
+    public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer player, float multiplier = 1) => [OnPickBlock(world, pos)];
 
     public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) => new(world.GetBlock(CodeWithVariant("state", "closed")));
 
@@ -111,7 +106,6 @@ public sealed class BearTrapEntity : BlockEntity, IAnimalFoodSource
     private double heldX, heldZ;
     private float struggle, missing;
 
-    internal int Durability { get; private set; }
     internal bool IsHolding => held != 0;
     private bool IsOpen => (Block as BearTrapBlock)?.IsOpen == true;
 
@@ -121,26 +115,12 @@ public sealed class BearTrapEntity : BlockEntity, IAnimalFoodSource
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
-        if (Durability <= 0) Durability = Block.GetMaxDurability(new ItemStack(Block));
         if (api.Side == EnumAppSide.Server)
         {
             RegisterGameTickListener(ServerTick, 50);
             api.ModLoader.GetModSystem<POIRegistry>().AddPOI(this);
         }
         else RegisterGameTickListener(ClientTick, 10);
-    }
-
-    public override void OnBlockPlaced(ItemStack? stack = null)
-    {
-        base.OnBlockPlaced(stack);
-        if (stack != null) Durability = Math.Max(1, stack.Collectible.GetRemainingDurability(stack));
-    }
-
-    internal ItemStack Pack()
-    {
-        var stack = new ItemStack(Api.World.GetBlock(Block.CodeWithVariant("state", "closed")));
-        if (Durability < stack.Collectible.GetMaxDurability(stack)) stack.Attributes.SetInt("durability", Durability);
-        return stack;
     }
 
     // ---- Setting it ----
@@ -233,16 +213,7 @@ public sealed class BearTrapEntity : BlockEntity, IAnimalFoodSource
             Source = EnumDamageSource.Block, SourceBlock = Block, SourcePos = Position, Type = EnumDamageType.PiercingAttack,
             DamageTier = Block.Attributes["damageTier"].AsInt(3), KnockbackStrength = 0, IgnoreInvFrames = true
         }, damage);
-        if (--Durability <= 0)
-        {
-            // Worn out: the trap bursts and lets go.
-            held = 0;
-            Sound("effect/toolbreak");
-            Api.World.BlockAccessor.BreakBlock(Pos, null);
-            return;
-        }
         if (!victim.Alive) Release();
-        MarkDirty();
     }
 
     private void Hold(float dt)
@@ -331,7 +302,6 @@ public sealed class BearTrapEntity : BlockEntity, IAnimalFoodSource
     public override void ToTreeAttributes(ITreeAttribute tree)
     {
         base.ToTreeAttributes(tree);
-        tree.SetInt("durability", Durability);
         tree.SetLong("held", held);
         tree.SetDouble("heldX", heldX);
         tree.SetDouble("heldZ", heldZ);
@@ -341,7 +311,6 @@ public sealed class BearTrapEntity : BlockEntity, IAnimalFoodSource
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor world)
     {
         base.FromTreeAttributes(tree, world);
-        Durability = tree.GetInt("durability");
         held = tree.GetLong("held");
         heldX = tree.GetDouble("heldX");
         heldZ = tree.GetDouble("heldZ");
@@ -351,7 +320,6 @@ public sealed class BearTrapEntity : BlockEntity, IAnimalFoodSource
     public override void GetBlockInfo(IPlayer player, StringBuilder info)
     {
         base.GetBlockInfo(player, info);
-        info.AppendLine(Lang.Get("hephtech:beartrap-durability", Durability, Block.GetMaxDurability(new ItemStack(Block))));
         if (bait != null) info.AppendLine(Lang.Get("hephtech:beartrap-bait", bait.GetName()));
         if (IsHolding && Api.World.GetEntityById(held) is { } victim) info.AppendLine(Lang.Get("hephtech:beartrap-holding", victim.GetName()));
     }
