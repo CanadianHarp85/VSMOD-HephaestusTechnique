@@ -60,6 +60,9 @@
           "lowest": 550,
           "highest": 700
         }
+      },
+      {
+        "name": "HephTechCastMetal"
       }
     ]
   },

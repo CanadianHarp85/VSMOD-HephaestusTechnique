@@ -30,6 +30,7 @@ public sealed class HephTechMod : ModSystem
         api.RegisterBlockClass("HephTechHeatRack", typeof(HeatRackBlock));
         api.RegisterBlockEntityClass("HephTechHeatRack", typeof(HeatRackEntity));
         api.RegisterCollectibleBehaviorClass("HephTechTempering", typeof(Tempering));
+        api.RegisterCollectibleBehaviorClass("HephTechCastMetal", typeof(CastMetal));
         api.RegisterBlockEntityBehaviorClass(DoorSpring.Name, typeof(DoorSpring));
         api.RegisterBlockClass("HephTechBearTrap", typeof(BearTrapBlock));
         api.RegisterBlockEntityClass("HephTechBearTrap", typeof(BearTrapEntity));
