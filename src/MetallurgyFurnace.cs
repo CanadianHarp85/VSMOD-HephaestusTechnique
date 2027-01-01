@@ -27,13 +27,20 @@ public sealed class MetallurgyFurnaceBlock : Block
 
 /// <summary>
 /// No fuel burns hot enough to melt iron, but the enclosed furnace gets more out of coke:
-/// enough for iron, and with a bellows pointing at it for steel. That stops one degree short of melting titanium (1668 °C), on purpose:
-/// titanium has to arrive molten, but is kept liquid here and can be poured. Every other fuel keeps its normal heat.
+/// enough for iron, and with a bellows pointing at it for steel and titanium (1668 °C). Every other fuel keeps its normal heat.
+/// With RetroTale installed its Molten Furnace is the only one to melt titanium, so this one stops a degree short:
+/// titanium has to arrive molten, but is kept liquid here and can be poured.
 /// The game's own tool molds stay closed to iron, or nobody would have to forge iron and steel tools anymore.
 /// </summary>
 internal static class MoltenIron
 {
-    internal const float Coke = 1487, CokeWithBellows = 1667;
+    internal const float Coke = 1487;
+    private const float CokeWithBellows = 1682, BelowTitanium = 1667;
+
+    // Looks for the furnace itself: early versions of RetroTale don't have it, and titanium must stay within reach there.
+    internal static bool HasMoltenFurnace(IWorldAccessor world) => world.GetBlock(new AssetLocation("retrotale", "moltenfurnace")) != null;
+
+    internal static float BellowsHeat(IWorldAccessor world) => HasMoltenFurnace(world) ? BelowTitanium : CokeWithBellows;
 
     internal static bool IsCoke(ItemStack fuel) => fuel.Collectible.Code.Path == "coke";
 
@@ -48,6 +55,22 @@ internal static class MoltenIron
             postfix: new HarmonyMethod(typeof(MoltenIron), nameof(AfterCanReceive)));
 
     private static void AfterCanReceive(BlockEntityToolMold __instance, ItemStack __0, ref bool __result) => __result &= Fits(__instance.Block, __0);
+}
+
+/// <summary>Tells on a spring or trap jaw which fire its metal has to be melted in.</summary>
+public sealed class CastMetal(CollectibleObject casting) : CollectibleBehavior(casting)
+{
+    public override void GetHeldItemInfo(ItemSlot slot, StringBuilder info, IWorldAccessor world, bool debug)
+    {
+        string? fire = collObj.Variant["metal"] switch
+        {
+            "iron" or "meteoriciron" => "iron",
+            "steel" => "steel",
+            "titanium" => MoltenIron.HasMoltenFurnace(world) ? "titanium-retrotale" : "steel",
+            _ => null
+        };
+        if (fire != null) info.AppendLine(Lang.Get("hephtech:melt-" + fire));
+    }
 }
 
 public sealed class CrucibleShank : Item
@@ -217,7 +240,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity, IBellowsAirReceiver
             else lit = false;
         }
         float target = !lit ? 20 : !coke ? burnTemperature
-            : MoltenIron.HasBellows(Api.World.BlockAccessor, Pos) ? MoltenIron.CokeWithBellows : MoltenIron.Coke;
+            : MoltenIron.HasBellows(Api.World.BlockAccessor, Pos) ? MoltenIron.BellowsHeat(Api.World) : MoltenIron.Coke;
         heat = Math.Clamp(target, heat - dt * 25, heat + dt * 45);
         if (lit) burnSeconds -= dt;
         foreach (var bay in bays) Advance(bay, heat, dt);
@@ -385,7 +408,8 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity, IBellowsAirReceiver
         for (int i = 0; i < bays.Length; i++)
             info.AppendLine(Lang.Get("hephtech:furnace-bay", i + 1, bays[i].Crucible.Itemstack?.GetName() ?? "—",
                 bays[i].Slots.Sum(slot => slot.StackSize), bays[i].Mold?.GetName() ?? "—"));
-        info.AppendLine(Lang.Get(MoltenIron.HasBellows(Api.World.BlockAccessor, Pos) ? "hephtech:furnace-bellows" : "hephtech:furnace-no-bellows"));
+        info.AppendLine(Lang.Get("hephtech:furnace-" + (MoltenIron.HasBellows(Api.World.BlockAccessor, Pos) ? "bellows" : "no-bellows") +
+            (MoltenIron.HasMoltenFurnace(Api.World) ? "-retrotale" : "")));
         info.AppendLine(Lang.Get("hephtech:furnace-help"));
     }
 }
