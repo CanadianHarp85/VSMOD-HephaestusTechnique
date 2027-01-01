@@ -107,6 +107,7 @@ public sealed class TitaniumMetal : ModSystem
             list.Add(Twin(own));
         }
         AddByType(type, codes, "");
+        UsePlateTexture(type);
         ShowInHandbook(type);
         foreach (string steel in codes) made.Add(Twin(steel));
         return true;
@@ -118,6 +119,19 @@ public sealed class TitaniumMetal : ModSystem
                 if (!entry.StartsWith('@')) list.Add(Twin(entry));
             return list.Select(entry => entry.ToString()).ToList();
         }
+    }
+
+    /// <summary>The game has no plain titanium sheet texture, so titanium takes its plate texture there.</summary>
+    private static void UsePlateTexture(JObject type)
+    {
+        const string sheet = "block/metal/sheet-plain/{metal}1";
+        if (type["textures"] is not JObject textures || type["texturesByType"] != null) return;
+        var plate = (JObject)textures.DeepClone();
+        var paths = Leaves(plate).Where(leaf => leaf.Type == JTokenType.String && (string)leaf! == sheet).ToArray();
+        if (paths.Length == 0) return;
+        foreach (var path in paths) path.Value = $"block/metal/plate/{Titanium}";
+        type.Remove("textures");
+        type["texturesByType"] = new JObject { [$"*-{Titanium}"] = plate, ["*"] = textures };
     }
 
     /// <summary>The game hides titanium in its handbook because nothing could be done with it.</summary>
