@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.9.2 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.10.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -66,6 +66,29 @@ Use a finished spring on a door, gate or trapdoor. It then shuts itself three se
 Place the trap on solid ground, then sneak and hold right-click to open it. Sneak and use meat, other protein, eggs or fruit to bait it: animals that eat it will come. Sneak with an empty hand to shut it safely. Touching an open trap without sneaking sets it off.
 
 It catches everything that steps on it: animals, rust creatures and players, its owner included. The victim cannot walk away, and loses 1 more health every four seconds, which costs the trap 1 durability. Anyone, the victim too, can pry a sprung trap open by holding right-click for three seconds. At 0 durability it breaks and lets go. A broken trap, or one crafted with a hammer, gives back 45 metal bits.
+
+## Spike wall trap
+
+A wall of sharpened stakes that lies flat behind a tripwire and springs up into whatever walks into it. No manual needed.
+
+1. **Palisades.** The game has no recipe for them, so the mod adds two. An axe with a log beside it and another log below that gives two palisades. An axe and a log above two sticks gives two sharpened wooden stakes.
+2. **Wooden wall.** Three palisades (or three sharpened stakes) in a row, a rope under the first and the last.
+3. **Tips.** Three spearheads of one material above a wooden wall, knapped or metal. Three Wall Spikes do the same: forge them on an anvil, one ingot makes three. Titanium takes Titan Smithing.
+4. **Spring.** Use a tempered spring of any metal on a placed wall. It then sets itself again eight seconds after everyone has moved away. Sneak and use a hammer to take it out.
+
+It deals twice the melee damage of the spear of the same material, read from the game's own spears. There is no wooden spear, so wood counts as 1.5.
+
+| Tips | Damage | Durability |
+| --- | --- | --- |
+| None (wood) | 3 | 15 |
+| Chert, granite, andesite, basalt, peridotite | 3.5 | 20 |
+| Flint, obsidian | 4, 4.5 | 25, 30 |
+| Copper | 5.5 | 40 |
+| Bismuth, tin, black bronze | 6.5, 7.5, 8 | 65, 60, 70 |
+| Iron, meteoric iron, steel | 8.4, 8.6, 8.8 | 90, 100, 140 |
+| Titanium | 9.68 | 175 |
+
+The spikes point the way you look when you place it. Sneak and hold right-click to set it, sneak with an empty hand to raise it safely. Touching a set wall without sneaking sets it off. Up to 16 walls side by side that face the same way are set, raised and sprung together. Everyone in reach is hit once, by the wall they are closest to, and only walls that hit wear down. It hits everything, its owner included, but not before whoever set it has stepped clear once. Chicks, grubs and butterflies are too small to trip the wire. A worn-out wall leaves 10 metal bits, or 3 sticks.
 
 ## Titanium
 

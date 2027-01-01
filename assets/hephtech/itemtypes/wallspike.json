@@ -1,0 +1,105 @@
+{
+  "code": "wallspike",
+  "maxstacksize": 16,
+  "variantgroups": [
+    {
+      "code": "metal",
+      "states": [
+        "copper",
+        "tinbronze",
+        "bismuthbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel",
+        "titanium"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "GroundStorable",
+      "properties": {
+        "layout": "Quadrants",
+        "collisionBox": {
+          "x1": 0,
+          "y1": 0,
+          "z1": 0,
+          "x2": 0,
+          "y2": 0,
+          "z2": 0
+        }
+      }
+    }
+  ],
+  "shape": {
+    "base": "hephtech:item/wallspike"
+  },
+  "textures": {
+    "metal": {
+      "base": "game:block/metal/ingot/{metal}"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "wallspike-*"
+      ]
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "materialDensity": 7800,
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": -30,
+      "y": -35,
+      "z": 20
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.06,
+      "z": 0.5
+    },
+    "scale": 2.3
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.7,
+      "y": -0.2,
+      "z": -0.5
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 90
+    },
+    "origin": {
+      "x": 0.4,
+      "y": 0.1,
+      "z": 0.5
+    },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.3,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 2.5
+  }
+}

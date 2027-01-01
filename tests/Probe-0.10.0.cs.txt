@@ -1,0 +1,178 @@
+using System.Collections;
+using System.Net;
+using System.Reflection;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.Common;
+using Vintagestory.GameContent;
+using Vintagestory.Server;
+
+public class NullConn : NetConnection
+{
+    public override IPEndPoint RemoteEndPoint() => new(IPAddress.Loopback, 1);
+    public override EnumSendResult Send(byte[] data, bool compressed = false) => EnumSendResult.Ok;
+    public override EnumSendResult HiPerformanceSend(BoxedPacket box, ILogger l, bool c) => EnumSendResult.Ok;
+    public override byte[] PreparePacketForSending(BoxedPacket box, bool a, out bool c) { c = false; return []; }
+    public override EnumSendResult SendPreparedPacket(byte[] p, bool c, ILogger l) => EnumSendResult.Ok;
+    public override bool EqualsConnection(NetConnection c) => c == this;
+    public override void Shutdown() { }
+    public override void Close() { }
+}
+
+public class HTProbe : ModSystem
+{
+    const BindingFlags B = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+    ICoreServerAPI api; IServerPlayer pl; string mode; BlockPos home; Assembly rr;
+    static object F(object o, string n) { for (var t = o.GetType(); t != null; t = t.BaseType) { var f = t.GetField(n, B | BindingFlags.DeclaredOnly); if (f != null) return f.GetValue(o); var p = t.GetProperty(n, B | BindingFlags.DeclaredOnly); if (p != null) return p.GetValue(o); } throw new Exception("no " + n); }
+    static object Call(object o, string n, params object[] a) => o.GetType().GetMethods(B).First(m => m.Name == n && m.GetParameters().Length == a.Length).Invoke(o, a);
+    void Log(string f, params object[] a) => Mod.Logger.Notification("PROBE " + string.Format(f, a).Replace("{","(").Replace("}",")").Replace("\r","").Replace("\n"," "));
+    ModSystem Sys(string n) => api.ModLoader.Systems.First(s => s.GetType().FullName == n);
+    public override double ExecuteOrder() => 2;
+    public override void StartServerSide(ICoreServerAPI a)
+    {
+        api = a; mode = Environment.GetEnvironmentVariable("RRPROBE") ?? "anim";
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => api.Event.RegisterCallback(_ => Guard(Begin), 2000));
+        api.Event.OnEntityDespawn += (e, d) => { if (e.Code.Path.StartsWith("drifter") && mode == "hunt") Log("DESPAWN t={0} {1}#{2} {3} dmg={4}", api.World.ElapsedMilliseconds, e.Code, e.EntityId, d?.Reason, d?.DamageSourceForDeath?.SourceEntity?.Code); };
+        api.Event.OnEntityDeath += (e, s) => Log("DEATH t={0} {1}#{2} by {3}", api.World.ElapsedMilliseconds, e.Code, e.EntityId, s?.GetCauseEntity()?.Code + "#" + s?.GetCauseEntity()?.EntityId);
+    }
+    void Guard(Action x) { try { x(); } catch (Exception e) { Log("FAIL {0}", e.ToString().Replace("\n", " // ")); Quit(1); } }
+    void After(int ms, Action x) => api.Event.RegisterCallback(_ => Guard(x), ms);
+    void Quit(int s = 2) { Log("END"); api.Event.RegisterCallback(_ => Environment.Exit(0), s * 500); }
+
+    void Begin()
+    {
+        
+        var sm = (ServerMain)api.World;
+        var id = (int)Call(sm, "GenerateClientId");
+        var cl = new ConnectedClient(id) { Socket = new NullConn() };
+        cl.Initialise(); cl.SentPlayerUid = "probe-player"; cl.FallBackToTcp = true; cl.Ping.SetTimeoutThreshold(1000000);
+        { var cs = F(sm, "Clients"); cs.GetType().GetMethod("set_Item", B).Invoke(cs, [id, cl]); }
+        var pt = typeof(ServerMain).GetMethod("FinalizePlayerIdentification", B).GetParameters()[0].ParameterType;
+        var pk = Activator.CreateInstance(pt);
+        void S(string n, object v) { var f = pt.GetField(n, B); if (f != null) f.SetValue(pk, v); else pt.GetProperty(n, B).SetValue(pk, v); }
+        S("Playername", "Probe"); S("PlayerUID", "probe-player"); S("ViewDistance", 128);
+        typeof(ServerMain).GetMethod("FinalizePlayerIdentification", B).Invoke(sm, [pk, cl, null]);
+        pl = cl.Player;
+        After(6000, () =>
+        {
+            var jm = typeof(ServerMain).GetMethod("HandleRequestJoin", B); var pc = Activator.CreateInstance(jm.GetParameters()[0].ParameterType);
+            void SP(object o, string n, object v) { var f = o.GetType().GetField(n, B); if (f != null) f.SetValue(o, v); else o.GetType().GetProperty(n, B).SetValue(o, v); }
+            var rf = pc.GetType().GetField("RequestJoin", B); SP(pc, "RequestJoin", Activator.CreateInstance(rf?.FieldType ?? pc.GetType().GetProperty("RequestJoin", B).PropertyType));
+            jm.Invoke(sm, [pc, cl]);
+            typeof(ServerMain).GetMethod("HandlePlayerReady", B).Invoke(sm, [pc, cl]);
+            pl.WorldData.CurrentGameMode = EnumGameMode.Survival;
+            cl.State = EnumClientState.Playing;
+            Log("PLAYER spawned={0} pos={1} online={2} state={3}", pl.Entity?.EntityId, pl.Entity?.Pos.XYZ, api.World.AllOnlinePlayers.Length, pl.ConnectionState);
+            home = pl.Entity.Pos.AsBlockPos; home.Y = api.World.BlockAccessor.GetRainMapHeightAt(home) + 1;
+            api.World.Calendar.SetTimeSpeedModifier("probe", 0);
+            Play();
+        });
+    }
+
+    static AssetLocation A(string c) => new(c);
+    ItemSlot Hand => pl.InventoryManager.ActiveHotbarSlot;
+    ItemSlot Bar(int i) => pl.InventoryManager.GetHotbarInventory()[i];
+    ItemStack St(string c, int n = 1, float t = 20) { var it = (CollectibleObject)api.World.GetItem(A(c)) ?? api.World.GetBlock(A(c)); if (it == null || it.IsMissing) { Log("NOITEM {0}", c); return null; } var s = new ItemStack(it, n); if (t > 20) it.SetTemperature(api.World, s, t); return s; }
+    static string P(AssetLocation a, string kind, string ext) { foreach (var r in new[] { "/tmp/hta/assets/" + a.Domain, "/root/vs/assets/" + (a.Domain == "game" ? "survival" : a.Domain), "/root/vs/assets/game", "/root/vs/assets/creative" }) { var p = $"{r}/{kind}/{a.Path}{ext}"; if (File.Exists(p)) return p; } return "/none"; }
+    BlockPos Anvil(string m, int dx) { Set((api.World.GetBlock(A("game:anvil-" + m)) != null ? "game:anvil-" : "game:anvil-singlehorn-") + m, dx, 0, 2); return home.AddCopy(dx, 0, 2); }
+    void Set(string code, int dx, int dy, int dz)
+    {
+        var b = api.World.GetBlock(A(code)); if (b == null) { Log("missing block {0}", code); return; }
+        var p = home.AddCopy(dx, dy, dz); api.World.BlockAccessor.SetBlock(b.Id, p); if (b.EntityClass != null && api.World.BlockAccessor.GetBlockEntity(p) == null) api.World.BlockAccessor.SpawnBlockEntity(b.EntityClass, p);
+    }
+    bool Use(BlockPos p) { var b = api.World.BlockAccessor.GetBlock(p); return b.OnBlockInteractStart(api.World, pl, new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(.5, .5, .5) }); }
+
+    class TW(BlockEntity b) { public bool IsHolding => (bool)F(b, "IsHolding"); public int Durability => (int)F(b, "Durability"); public void Open() => Call(b, "Open"); public void Release() => Call(b, "Release");
+        public bool IsSuitableFor(Entity e, CreatureDiet d) => ((IAnimalFoodSource)b).IsSuitableFor(e, d); public void ConsumeOnePortion(Entity e) => ((IAnimalFoodSource)b).ConsumeOnePortion(e); public void Wear(int n) => b.GetType().GetProperty("Durability", B).SetValue(b, n); }
+    TW Trap(BlockPos p) => api.World.BlockAccessor.GetBlockEntity(p) is { } b && b.GetType().Name == "BearTrapEntity" ? new TW(b) : null;
+    void Hours(double h) => ((dynamic)api.World.Calendar).Add((float)h);
+    string Info(ItemStack s) { var sb = new System.Text.StringBuilder(); s.Collectible.GetHeldItemInfo(new DummySlot(s), sb, api.World, false); return s.GetName() + ": " + sb; }
+    void Round(ItemStack s, float top, bool water) { var c = s.Collectible; for (float t = 100; t <= top; t += 50) c.SetTemperature(api.World, s, t); if (water) { for (float t = top; t > 20; t -= 40) c.SetTemperature(api.World, s, t); } else for (int i = 0; i < 40; i++) { Hours(.1); c.GetTemperature(api.World, s); } }
+    Entity Spawn(string c, double x, double z) { var et = api.World.GetEntityType(A(c)); if (et == null) { Log("NOENT {0}", c); return null; } var e = api.World.ClassRegistry.CreateEntity(et); e.Pos.SetPos(home.X + x, home.Y, home.Z + z); api.World.SpawnEntity(e); return e; }
+    float HP(Entity e) => e.WatchedAttributes.GetTreeAttribute("health")?.GetFloat("currenthealth") ?? -1;
+    void Sneak(bool on) { pl.Entity.Controls.ShiftKey = on; pl.Entity.Controls.Sneak = on; }
+    bool Step(BlockPos p, float s) => api.World.BlockAccessor.GetBlock(p).OnBlockInteractStep(s, api.World, pl, new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(.5, .1, .5) });
+    string At(BlockPos p) => api.World.BlockAccessor.GetBlock(p).Code.ToString();
+
+    BlockEntity BE(BlockPos p) => api.World.BlockAccessor.GetBlockEntity(p);
+    void Mode(bool creative) => pl.WorldData.CurrentGameMode = creative ? EnumGameMode.Creative : EnumGameMode.Survival;
+    string Recipe(int w, params string[] codes)
+    {
+        var slots = codes.Select(c => { var s = c == "" ? null : St(c, 4); return (ItemSlot)new DummySlot(s); }).ToArray();
+        var hits = api.World.GridRecipes.Where(r => r.Enabled && r.Matches(pl, api.World, slots, w)).Select(r => r.Output.ResolvedItemStack?.StackSize + "x" + r.Output.ResolvedItemStack?.Collectible.Code).Distinct();
+        return string.Join(" | ", hits);
+    }
+    BlockPos Place(string material, int dx, int dz, float yaw)
+    {
+        var p = home.AddCopy(dx, 0, dz); var b = api.World.GetBlock(A($"hephtech:spikewall-{material}-up-north")); pl.Entity.Pos.Yaw = yaw; string fail = "";
+        if (!b.TryPlaceBlock(api.World, pl, new ItemStack(b), new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(.5, 0, .5) }, ref fail)) Log("NOTPLACED {0}", fail);
+        return p;
+    }
+    void Pull(BlockPos p) { Hand.Itemstack = null; Sneak(true); bool s = Use(p), h = Step(p, .7f), f = Step(p, 1.6f); Sneak(false); if (!s || !h || f) Log("PULL odd {0} {1} {2}", s, h, f); }
+    int Dur(BlockPos p) => (int)F(BE(p), "Durability");
+    void Away() => pl.Entity.Pos.SetPos(home.X + 30, home.Y, home.Z + 30);
+    void Play()
+    {
+        string tex = api.World.BlockAccessor.GetType().Assembly.Location is var l ? Path.GetDirectoryName(l) + "/assets/survival/textures/" : ""; tex = tex.Replace("/Lib/", "/"); int n = 0;
+        foreach (var o in api.World.Items.Cast<CollectibleObject>().Concat(api.World.Blocks).Where(o => o?.Code?.Domain == "hephtech" && (o.Code.Path.StartsWith("spikewall") || o.Code.Path.StartsWith("wallspike"))))
+        {
+            n++; var shape = o is Block b ? b.Shape : ((Item)o).Shape; var t = o is Block b2 ? b2.Textures : (IDictionary<string, Vintagestory.API.Client.CompositeTexture>)((Item)o).Textures;
+
+            if (t != null) foreach (var x in t) if (!File.Exists(tex + x.Value.Base.Path + ".png")) Log("BADTEX {0} {1}", o.Code, tex + x.Value.Base.Path);
+            if (new ItemStack(o).GetName().Contains("hephtech:")) Log("NONAME {0}", o.Code);
+            if (o.Code.Path.EndsWith("-up-north")) Log("INFO {0} dur={1}", Info(new ItemStack(o)), o.Durability);
+        }
+        Log("OBJECTS {0}", n);
+        Log("SMITH {0}", string.Join(",", api.GetSmithingRecipes().Where(r => r.Output.Code.Domain == "hephtech").Select(r => r.Output.ResolvedItemStack?.StackSize + "x" + r.Output.ResolvedItemStack?.Collectible.Code.Path + " voxels=" + r.Voxels.Cast<bool>().Count(v => v))));
+        string P0 = "game:palisadewall-four-top-wall-west", K = "game:palisadestakes-west", Rp = "game:rope", L = "game:log-placed-oak-ud", Ax = "game:axe-felling-iron", W = "hephtech:spikewall-wood-up-north";
+        Log("GRID palisades: {0}", Recipe(3, P0, P0, P0, Rp, "", Rp, "", "", "")); Log("GRID stakes: {0}", Recipe(3, K, K, K, Rp, "", Rp, "", "", ""));
+        Log("GRID make palisade: {0} / offset: {1} / aged {2}", Recipe(3, Ax, L, "", "", L, "", "", "", ""), Recipe(3, "", Ax, L, "", "", L, "", "", ""), Recipe(3, Ax, "game:log-placed-aged-ud", "", "", "game:log-placed-aged-ud", "", "", "", "")); Log("GRID make stakes: {0}", Recipe(3, Ax, L, "", "game:stick", "game:stick", "", "", "", ""));
+        Log("GRID firewood still: {0}", Recipe(3, Ax, "", "", L, "", "", "", "", ""));
+        foreach (var t in new[] { "game:spearhead-flint", "game:spearhead-granite", "game:spearhead-steel", "hephtech:wallspike-copper", "game:spearhead-titanium", "hephtech:wallspike-titanium" }) Log("GRID {0}: {1}", t, Recipe(3, t, t, t, "", W, "", "", "", ""));
+        // Which way it points: yaw 0 looks along +z in the game.
+        foreach (var yaw in new[] { 0f, 1.5708f, 3.1416f, 4.7124f }) { var q = Place("wood", -8, -8, yaw); var v = new EntityPos(0, 0, 0, yaw).GetViewVector(); Log("FACING yaw={0:0.0} look=({1:0},{2:0}) -> {3}", yaw, v.X, v.Z, At(q)); Set("game:air", -8, 0, -8); }
+        Mode(false); HPset(pl.Entity, 15);
+        // A row of three pointing north (-z), player sets it while standing in front.
+        pl.Entity.Pos.SetPos(home.X + .5, home.Y, home.Z + 3.5); var a = Place("iron", -1, 5, 0); foreach (var yaw in new[] { 0f, 3.1416f }) { Set("game:air", -1, 0, 5); a = Place("iron", -1, 5, yaw); if (At(a).EndsWith("north")) break; }
+        var c = Place("copper", 0, 5, pl.Entity.Pos.Yaw); var d = Place("wood", 1, 5, pl.Entity.Pos.Yaw); var other = Place("wood", 3, 5, pl.Entity.Pos.Yaw);
+        Log("click without sneaking while up: {0}", Use(c)); pl.Entity.Pos.SetPos(home.X + .5, home.Y, home.Z + 4.4); Pull(c);
+        string Row() => string.Join(" ", new[] { a, c, d, other }.Select(x => At(x).Replace("hephtech:spikewall-", "") + ":" + Dur(x)));
+        Log("SET row: {0}", Row());
+        After(1000, () => { Log("setter stands in it 1 s: {0} hp={1}", Row(), HP(pl.Entity)); Away();
+        After(500, () => { pl.Entity.Pos.SetPos(home.X + .5, home.Y, home.Z + 2.5); After(300, () => { Log("setter 2.5 blocks ahead: {0}", Row()); pl.Entity.Pos.SetPos(home.X + .5, home.Y, home.Z + 4.4);
+        After(300, () => { Log("setter walks in: {0} hp={1} motion z={2:0.00}", Row(), HP(pl.Entity), pl.Entity.Pos.Motion.Z); Away();
+            Pull(d); Sneak(true); Hand.Itemstack = St("game:stick"); Use(a); Log("raise with a stick: {0}", Row()); Hand.Itemstack = null; Use(a); Sneak(false); Log("raise with empty hand: {0}", Row()); Kinds(a, c, d, Row); }); }); }); });
+    }
+    void HPset(Entity e, float v) => e.WatchedAttributes.GetTreeAttribute("health").SetFloat("currenthealth", v);
+    void Kinds(BlockPos a, BlockPos c, BlockPos d, Func<string> row)
+    {
+        var kinds = new[] { ("game:drifter-normal", -.5, 4.3), ("game:bear-brown-adult-male", .5, 4.3), ("game:chicken-rooster", 1.5, 5.5), ("game:chicken-baby", .5, 4.5), ("game:bear-brown-adult-male", .5, 6.7) }; int k = 0;
+        void Next()
+        {
+            if (k == kinds.Length) { Springs(c); return; }
+            var (kind, x, z) = kinds[k++]; if (At(c).Contains("-up-")) Pull(c); var e = Spawn(kind, x, z); if (e == null) { Next(); return; } float h = HP(e); double z0 = e.Pos.Z;
+            After(400, () => { Log("HIT {0} at ({5},{6}): hp {1}->{2} alive={3} thrown z={7:0.00} row {4}", kind, h, HP(e), e.Alive, row(), x, z, e.Pos.Z - z0); e.Die(EnumDespawnReason.Removed); After(200, Next); });
+        }
+        Next();
+    }
+    void Springs(BlockPos c)
+    {
+        if (At(c).Contains("-set-")) { Hand.Itemstack = null; Use(c); }
+        Hand.Itemstack = St("hephtech:spring-iron"); Use(c); Log("raw spring left={0}", Hand.Itemstack?.StackSize); Hand.Itemstack = St("hephtech:spring-steel", 2); Hand.Itemstack.Attributes.SetBool("tempered", true); Use(c); Use(c); Log("finished spring left={0} (of 2)", Hand.Itemstack?.StackSize);
+        Hand.Itemstack = null; var tree = new TreeAttribute(); BE(c).ToTreeAttributes(tree); BE(c).FromTreeAttributes(tree, api.World); var sb = new System.Text.StringBuilder(); BE(c).GetBlockInfo(pl, sb); Log("INFO {0}", sb.ToString().Replace("\n", " | "));
+        var s = Spawn("game:sheep-bighorn-adult-female", .5, 4.4); long hold = api.Event.RegisterGameTickListener(_ => { s.Pos.X = home.X + .5; s.Pos.Z = home.Z + 4.4; }, 20);
+        After(10000, () => { Log("10 s with a sheep on it: {0} sheep hp={1}", At(c), HP(s)); api.Event.UnregisterGameTickListener(hold); s.Die(EnumDespawnReason.Removed);
+        After(6000, () => { Log("6 s clear: {0}", At(c)); After(3500, () => { Log("9.5 s clear: {0}", At(c));
+            Hand.Itemstack = St("game:hammer-iron"); Sneak(true); Use(c); Sneak(false); Log("hammer: spring back={0} {1}", pl.InventoryManager.GetHotbarInventory().Any(x => x.Itemstack?.Collectible.Code.Path == "spring-steel"), At(c));
+            Hand.Itemstack = null; Use(c); Hand.Itemstack = St("hephtech:spring-steel"); Hand.Itemstack.Attributes.SetBool("tempered", true); Use(c);
+            var drop = api.World.BlockAccessor.GetBlock(c).GetDrops(api.World, c, pl); Log("drops {0} dur={1}", drop[0].Collectible.Code, drop[0].Collectible.GetRemainingDurability(drop[0]));
+            BE(c).GetType().GetProperty("Durability", B).SetValue(BE(c), 1); Pull(c); var bear = Spawn("game:bear-brown-adult-male", .5, 4.3);
+            After(600, () => { Log("WORN OUT: {0} bits={1} springs={2}", At(c), Items("metalbit-copper"), Items("spring-steel")); Quit(); }); }); }); });
+    }
+    int Items(string code) => api.World.LoadedEntities().OfType<EntityItem>().Where(e => e.Alive && e.Itemstack?.Collectible.Code.Path.StartsWith(code) == true).Sum(e => e.Itemstack.StackSize);
+}
+static class X { public static Entity[] LoadedEntities(this IServerWorldAccessor w) => w.LoadedEntities.Values.ToArray(); public static Entity[] LoadedEntities(this IWorldAccessor w) => ((IServerWorldAccessor)w).LoadedEntities.Values.ToArray(); }
