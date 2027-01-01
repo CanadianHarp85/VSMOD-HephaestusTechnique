@@ -1,0 +1,296 @@
+{
+  "code": "spikewall",
+  "class": "HephTechSpikeWall",
+  "entityClass": "HephTechSpikeWall",
+  "variantgroups": [
+    {
+      "code": "material",
+      "states": [
+        "wood",
+        "chert",
+        "granite",
+        "andesite",
+        "basalt",
+        "peridotite",
+        "flint",
+        "obsidian",
+        "copper",
+        "tinbronze",
+        "bismuthbronze",
+        "blackbronze",
+        "iron",
+        "meteoriciron",
+        "steel",
+        "titanium"
+      ]
+    },
+    {
+      "code": "state",
+      "states": [
+        "up",
+        "set"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "north",
+        "west",
+        "south",
+        "east"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "*-wood-up-north": {
+      "base": "hephtech:block/spikewall-wood-up",
+      "rotateY": 0
+    },
+    "*-wood-up-west": {
+      "base": "hephtech:block/spikewall-wood-up",
+      "rotateY": 90
+    },
+    "*-wood-up-south": {
+      "base": "hephtech:block/spikewall-wood-up",
+      "rotateY": 180
+    },
+    "*-wood-up-east": {
+      "base": "hephtech:block/spikewall-wood-up",
+      "rotateY": 270
+    },
+    "*-wood-set-north": {
+      "base": "hephtech:block/spikewall-wood-set",
+      "rotateY": 0
+    },
+    "*-wood-set-west": {
+      "base": "hephtech:block/spikewall-wood-set",
+      "rotateY": 90
+    },
+    "*-wood-set-south": {
+      "base": "hephtech:block/spikewall-wood-set",
+      "rotateY": 180
+    },
+    "*-wood-set-east": {
+      "base": "hephtech:block/spikewall-wood-set",
+      "rotateY": 270
+    },
+    "*-*-up-north": {
+      "base": "hephtech:block/spikewall-tipped-up",
+      "rotateY": 0
+    },
+    "*-*-up-west": {
+      "base": "hephtech:block/spikewall-tipped-up",
+      "rotateY": 90
+    },
+    "*-*-up-south": {
+      "base": "hephtech:block/spikewall-tipped-up",
+      "rotateY": 180
+    },
+    "*-*-up-east": {
+      "base": "hephtech:block/spikewall-tipped-up",
+      "rotateY": 270
+    },
+    "*-*-set-north": {
+      "base": "hephtech:block/spikewall-tipped-set",
+      "rotateY": 0
+    },
+    "*-*-set-west": {
+      "base": "hephtech:block/spikewall-tipped-set",
+      "rotateY": 90
+    },
+    "*-*-set-south": {
+      "base": "hephtech:block/spikewall-tipped-set",
+      "rotateY": 180
+    },
+    "*-*-set-east": {
+      "base": "hephtech:block/spikewall-tipped-set",
+      "rotateY": 270
+    }
+  },
+  "texturesByType": {
+    "*-wood-*": {
+      "bark": {
+        "base": "game:block/wood/bark/aged"
+      },
+      "wood": {
+        "base": "game:block/wood/debarked/aged"
+      },
+      "rope": {
+        "base": "game:item/resource/rope"
+      },
+      "tip": {
+        "base": "game:block/wood/debarked/oak"
+      }
+    },
+    "*-flint-*": {
+      "bark": {
+        "base": "game:block/wood/bark/aged"
+      },
+      "wood": {
+        "base": "game:block/wood/debarked/aged"
+      },
+      "rope": {
+        "base": "game:item/resource/rope"
+      },
+      "tip": {
+        "base": "game:block/stone/flint"
+      }
+    },
+    "@spikewall-(chert|granite|andesite|basalt|peridotite|obsidian)-.*": {
+      "bark": {
+        "base": "game:block/wood/bark/aged"
+      },
+      "wood": {
+        "base": "game:block/wood/debarked/aged"
+      },
+      "rope": {
+        "base": "game:item/resource/rope"
+      },
+      "tip": {
+        "base": "game:block/stone/rock/{material}1"
+      }
+    },
+    "*": {
+      "bark": {
+        "base": "game:block/wood/bark/aged"
+      },
+      "wood": {
+        "base": "game:block/wood/debarked/aged"
+      },
+      "rope": {
+        "base": "game:item/resource/rope"
+      },
+      "tip": {
+        "base": "game:block/metal/ingot/{material}"
+      }
+    }
+  },
+  "maxStackSize": 4,
+  "durabilityByType": {
+    "*-wood-*": 15,
+    "*-chert-*": 20,
+    "*-granite-*": 20,
+    "*-andesite-*": 20,
+    "*-basalt-*": 20,
+    "*-peridotite-*": 20,
+    "*-flint-*": 25,
+    "*-obsidian-*": 30,
+    "*-copper-*": 40,
+    "*-tinbronze-*": 60,
+    "*-bismuthbronze-*": 65,
+    "*-blackbronze-*": 70,
+    "*-iron-*": 90,
+    "*-meteoriciron-*": 100,
+    "*-steel-*": 140,
+    "*-titanium-*": 175
+  },
+  "attributes": {
+    "canStep": false,
+    "spearDamage": 1.5,
+    "handbook": {
+      "groupBy": [
+        "spikewall-*-up-north"
+      ],
+      "excludeByType": {
+        "*-up-north": false,
+        "*": true
+      }
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*-up-north"
+    ]
+  },
+  "blockmaterial": "Wood",
+  "replaceable": 900,
+  "resistance": 2,
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "sideAo": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "collisionbox": null,
+  "selectionboxByType": {
+    "*-set-*": {
+      "x1": 0,
+      "y1": 0,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.3,
+      "z2": 1
+    },
+    "*": {
+      "x1": 0,
+      "y1": 0,
+      "z1": 0.05,
+      "x2": 1,
+      "y2": 1,
+      "z2": 1,
+      "rotateYByType": {
+        "*-north": 0,
+        "*-west": 90,
+        "*-south": 180,
+        "*-east": 270
+      }
+    }
+  },
+  "sounds": {
+    "place": "game:block/planks",
+    "break": "game:block/planks",
+    "hit": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdunderarm",
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 3,
+      "z": 0
+    },
+    "rotation": {
+      "x": -22,
+      "y": -130,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "scale": 1.0
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.9,
+      "y": -0.3,
+      "z": -0.7
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 60
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 0.55
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 2.5
+  }
+}

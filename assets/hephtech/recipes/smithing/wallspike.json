@@ -1,0 +1,40 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "copper",
+      "tinbronze",
+      "bismuthbronze",
+      "blackbronze",
+      "iron",
+      "meteoriciron",
+      "steel",
+      "titanium"
+    ]
+  },
+  "pattern": [
+    [
+      "#######",
+      "_______",
+      "#######",
+      "_______",
+      "#######"
+    ],
+    [
+      "#####__",
+      "_______",
+      "#####__",
+      "_______",
+      "#####__"
+    ]
+  ],
+  "name": "Wall Spikes",
+  "code": "wallspike-{metal}",
+  "output": {
+    "type": "item",
+    "code": "hephtech:wallspike-{metal}",
+    "quantity": 3
+  }
+}
