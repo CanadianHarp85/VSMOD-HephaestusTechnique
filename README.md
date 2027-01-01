@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.9.0 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.9.2 targets Vintage Story 1.22.8 and also accepts 1.22.7. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
@@ -50,17 +50,18 @@ The swing is its own animation (`src/GreatAxe.cs`): the game times a blow by its
 
 Neither needs a manual or a Master Smith Reference.
 
-**Springs.** Clay-form a Spring Mold (blue, red or fire clay), fire it and pour in 100 units of tin bronze, bismuth bronze, black bronze, iron, meteoric iron or steel. That gives two springs. A new spring is brittle until it has been tempered three times. Each time, heat it in a forge to 550–700 °C (400–550 °C for bronze), take it out and let it cool in the air to 200 °C. Going hotter or cooling it in water wastes that round, but never breaks the spring.
+**Springs.** Clay-form a Spring Mold (blue, red or fire clay), fire it and pour in 100 units of tin bronze, bismuth bronze, black bronze, iron, meteoric iron, steel or titanium. That gives two springs. Bronze can be melted anywhere. Iron and meteoric iron need the [Metallurgy Furnace](#metallurgy-furnace) with coke, steel and titanium also a bellows. A new spring is brittle until it has been tempered three times. Each time, heat it in a forge to 550–700 °C (400–550 °C for bronze), take it out and let it cool in the air to 200 °C. Going hotter or cooling it in water wastes that round, but never breaks the spring.
 
 Use a finished spring on a door, gate or trapdoor. It then shuts itself three seconds after opening, and waits while anyone stands in the way. One spring is enough for a double door. Sneak and use a hammer to take the spring off. Crude doors are too flimsy for one.
 
-**Bear traps** come in iron, meteoric iron and steel. Cast two jaws in a Bear Trap Jaw Mold (100 units each) or forge them on an anvil. Craft them with a metal plate between and a tempered spring below, all of the same metal.
+**Bear traps** come in iron, meteoric iron, steel and titanium. Cast two jaws in a Bear Trap Jaw Mold (100 units each), with metal melted in the Metallurgy Furnace. They cannot be forged. Craft them with a metal plate between and a tempered spring below, all of the same metal. Forging the titanium plate takes Titan Smithing, like all titanium on an anvil.
 
 | Metal | Damage when it snaps | Durability |
 | --- | --- | --- |
 | Iron | 8 | 60 |
 | Meteoric iron | 10 | 80 |
 | Steel | 12 | 120 |
+| Titanium | 14 | 150 |
 
 Place the trap on solid ground, then sneak and hold right-click to open it. Sneak and use meat, other protein, eggs or fruit to bait it: animals that eat it will come. Sneak with an empty hand to shut it safely. Touching an open trap without sneaking sets it off.
 
@@ -77,7 +78,7 @@ Titan Smithing opens every steel tool head, weapon head, chain, scale, plate and
 | Armor protection | The same |
 | Armor penalties | Half |
 
-The game itself has no titanium tools, so the mod adds them when the world loads. Titanium cannot be cast in tool molds or quenched. Otherworldly Smithing keeps its own way to reforge steel blades with titanium.
+The game itself has no titanium tools, so the mod adds them when the world loads. Titanium cannot be cast in the game's tool molds or quenched, only in molds for springs, trap jaws and ingots. Otherworldly Smithing keeps its own way to reforge steel blades with titanium.
 
 ## Finishing Table
 
@@ -130,6 +131,6 @@ The center takes fuel. Sneak-right-click it with an empty hand to light one fire
 
 Use a Crucible Shank on a side to lift a filled mold, then use it on a free Heat Rack shelf. Flat and ingot molds fit the rack. For deep molds, sneak-use the loaded Shank on a supported clear block face to place the mold back on the ground. The Shank preserves fill level and temperature. The furnace uses existing smelting and alloy recipes. The separate mixing control uses the recipes in assets/hephtech/config/metallurgymixes.json.
 
-Charcoal and coke burn 250 °C hotter in this furnace than elsewhere, which melts iron, meteoric iron and steel. They can be cast in ingot molds and in this mod's own molds. The game's own tool molds do not take them, so iron and steel tools are still forged.
+Coke reaches 1487 °C in this furnace, which melts iron and meteoric iron. Place any bellows against a side of the furnace, pointing at it, and coke reaches 1682 °C, which also melts steel and titanium. The bellows only has to be there, it doesn't need pumping. Other fuels keep their normal heat. These metals can be cast in ingot molds and in this mod's own molds. The game's own tool molds do not take them, so their tools are still forged.
 
 For the starter mix, load an empty fired crucible with exactly one powdered charcoal in one bay. In the other bay, hold at least 100 units of molten copper. At 1,100 °C or hotter, sneak-right-click the source bay's middle control with an empty hand. It transfers 100 units to make 100 units of Carbon Copper. Excess copper stays in the source, and the result can be cast into an ingot. Normal right-click still pours into the source bay's mold. Carbon Copper is a fictional starter material and has no tool progression recipes.

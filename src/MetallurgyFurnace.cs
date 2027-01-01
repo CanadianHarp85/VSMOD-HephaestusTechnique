@@ -26,17 +26,21 @@ public sealed class MetallurgyFurnaceBlock : Block
 }
 
 /// <summary>
-/// No fuel burns hot enough to melt iron, but the enclosed furnace gets more out of charcoal and coke.
+/// No fuel burns hot enough to melt iron, but the enclosed furnace gets more out of coke:
+/// enough for iron, and with a bellows pointing at it for steel and titanium. Every other fuel keeps its normal heat.
 /// The game's own tool molds stay closed to iron, or nobody would have to forge iron and steel tools anymore.
 /// </summary>
 internal static class MoltenIron
 {
-    private const float HotFuel = 1300, Draft = 250;
+    internal const float Coke = 1487, CokeWithBellows = 1682;
 
-    internal static float FurnaceHeat(float fuel) => fuel >= HotFuel ? fuel + Draft : fuel;
+    internal static bool IsCoke(ItemStack fuel) => fuel.Collectible.Code.Path == "coke";
+
+    internal static bool HasBellows(IBlockAccessor blocks, BlockPos furnace) => BlockFacing.HORIZONTALS.Any(side =>
+        blocks.GetBlock(furnace.AddCopy(side)) is BlockBellows bellows && bellows.Variant["side"] == side.Opposite.Code);
 
     internal static bool Fits(Block mold, ItemStack? metal) =>
-        mold.Code.Domain != "game" || metal?.Collectible.Variant["metal"] is not ("iron" or "meteoriciron" or "steel" or "blistersteel");
+        mold.Code.Domain != "game" || metal?.Collectible.Variant["metal"] is not ("iron" or "meteoriciron" or "steel" or "blistersteel" or "titanium");
 
     internal static void Patch(Harmony harmony) =>
         harmony.Patch(AccessTools.DeclaredMethod(typeof(BlockEntityToolMold), nameof(BlockEntityToolMold.CanReceive)),
@@ -76,7 +80,7 @@ public sealed class CrucibleShank : Item
     }
 }
 
-public sealed class MetallurgyFurnaceEntity : BlockEntity
+public sealed class MetallurgyFurnaceEntity : BlockEntity, IBellowsAirReceiver
 {
     private const string StorageKey = "hephtechFurnace";
     internal sealed class Bay : ISlotProvider
@@ -89,7 +93,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
 
     private readonly Bay[] bays = [new(), new()];
     private ItemStack? fuel;
-    private bool lit;
+    private bool lit, coke;
     private float burnSeconds, burnTemperature, heat = 20;
 
     public override void Initialize(ICoreAPI api)
@@ -97,6 +101,9 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
         base.Initialize(api);
         if (api.Side == EnumAppSide.Server) RegisterGameTickListener(Tick, 1000);
     }
+
+    // Lets bellows line up with the furnace. Being attached is enough, so single strokes add nothing.
+    public void BlowAirInto(IWorldAccessor world, BlockPos pos, float amount, BlockFacing direction) { }
 
     internal void Interact(IPlayer player, BlockSelection sel)
     {
@@ -201,13 +208,15 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
         {
             if (fuel?.Collectible.GetCombustibleProperties(Api.World, fuel, null) is { BurnDuration: > 0, BurnTemperature: > 0 } props)
             {
-                if (--fuel.StackSize == 0) fuel = null;
                 burnSeconds = props.BurnDuration;
-                burnTemperature = MoltenIron.FurnaceHeat(props.BurnTemperature);
+                burnTemperature = props.BurnTemperature;
+                coke = MoltenIron.IsCoke(fuel);
+                if (--fuel.StackSize == 0) fuel = null;
             }
             else lit = false;
         }
-        float target = lit ? burnTemperature : 20;
+        float target = !lit ? 20 : !coke ? burnTemperature
+            : MoltenIron.HasBellows(Api.World.BlockAccessor, Pos) ? MoltenIron.CokeWithBellows : MoltenIron.Coke;
         heat = Math.Clamp(target, heat - dt * 25, heat + dt * 45);
         if (lit) burnSeconds -= dt;
         foreach (var bay in bays) Advance(bay, heat, dt);
@@ -304,6 +313,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
         var state = new TreeAttribute();
         if (fuel != null) state.SetItemstack("fuel", fuel);
         state.SetBool("lit", lit);
+        state.SetBool("coke", coke);
         state.SetFloat("burn", burnSeconds);
         state.SetFloat("temperature", burnTemperature);
         state.SetFloat("heat", heat);
@@ -324,6 +334,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
         ItemStack? Get(string key) => state.GetItemstack(key) is { } stack && stack.ResolveBlockOrItem(world) ? stack : null;
         fuel = Get("fuel");
         lit = state.GetBool("lit");
+        coke = state.GetBool("coke");
         burnSeconds = state.GetFloat("burn");
         burnTemperature = state.GetFloat("temperature");
         heat = state.GetFloat("heat", 20);
@@ -373,6 +384,7 @@ public sealed class MetallurgyFurnaceEntity : BlockEntity
         for (int i = 0; i < bays.Length; i++)
             info.AppendLine(Lang.Get("hephtech:furnace-bay", i + 1, bays[i].Crucible.Itemstack?.GetName() ?? "—",
                 bays[i].Slots.Sum(slot => slot.StackSize), bays[i].Mold?.GetName() ?? "—"));
+        info.AppendLine(Lang.Get(MoltenIron.HasBellows(Api.World.BlockAccessor, Pos) ? "hephtech:furnace-bellows" : "hephtech:furnace-no-bellows"));
         info.AppendLine(Lang.Get("hephtech:furnace-help"));
     }
 }
