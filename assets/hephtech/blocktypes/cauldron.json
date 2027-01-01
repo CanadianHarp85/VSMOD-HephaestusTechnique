@@ -55,7 +55,7 @@
   },
   "creativeinventory": {
     "almostmods": [
-      "*"
+      "*-fired"
     ]
   },
   "classByType": {

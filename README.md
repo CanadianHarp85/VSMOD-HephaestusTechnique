@@ -1,6 +1,6 @@
 # Hephaestus Technique
 
-Hephaestus Technique 0.10.6 targets Vintage Story 1.22.8 and also accepts 1.22.7. It requires Lost Relics 1.7.0 or newer. Stability Spikes is optional and supplies the two beacon pommels.
+Hephaestus Technique 0.10.8 targets Vintage Story 1.22.8 and also accepts 1.22.7. It requires Lost Relics 1.7.0 or newer. Stability Spikes is optional and supplies the two beacon pommels.
 
 ## Learn and file a manual
 
