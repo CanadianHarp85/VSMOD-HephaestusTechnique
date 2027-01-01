@@ -33,6 +33,8 @@ public sealed class HephTechMod : ModSystem
         api.RegisterBlockEntityBehaviorClass(DoorSpring.Name, typeof(DoorSpring));
         api.RegisterBlockClass("HephTechBearTrap", typeof(BearTrapBlock));
         api.RegisterBlockEntityClass("HephTechBearTrap", typeof(BearTrapEntity));
+        api.RegisterBlockClass("HephTechSpikeWall", typeof(SpikeWallBlock));
+        api.RegisterBlockEntityClass("HephTechSpikeWall", typeof(SpikeWallEntity));
         CauldronCooking.Patch(harmony);
         api.RegisterBlockClass("HephTechMetallurgyFurnace", typeof(MetallurgyFurnaceBlock));
         api.RegisterBlockEntityClass("HephTechMetallurgyFurnace", typeof(MetallurgyFurnaceEntity));

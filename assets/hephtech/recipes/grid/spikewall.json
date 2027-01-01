@@ -1,0 +1,557 @@
+[
+  {
+    "ingredientPattern": "PPP,R_R",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "P": {
+        "type": "block",
+        "code": "game:palisadewall-*"
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rope"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-wood-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "PPP,R_R",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "P": {
+        "type": "block",
+        "code": "game:palisadestakes-*"
+      },
+      "R": {
+        "type": "item",
+        "code": "game:rope"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-wood-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "AL,_L",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "A": {
+        "type": "item",
+        "tags": [
+          "tool-axe"
+        ],
+        "isTool": true
+      },
+      "L": {
+        "type": "block",
+        "code": "game:log-*",
+        "allowedVariants": [
+          "placed-birch-ud",
+          "placed-oak-ud",
+          "placed-maple-ud",
+          "placed-pine-ud",
+          "placed-acacia-ud",
+          "placed-redwood-ud",
+          "placed-larch-ud",
+          "placed-baldcypress-ud",
+          "placed-walnut-ud",
+          "placed-aged-ud",
+          "placed-kapok-ud",
+          "placed-purpleheart-ud",
+          "placed-ebony-ud"
+        ]
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "game:palisadewall-four-top-wall-west",
+      "quantity": 2
+    }
+  },
+  {
+    "ingredientPattern": "AL,SS",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "A": {
+        "type": "item",
+        "tags": [
+          "tool-axe"
+        ],
+        "isTool": true
+      },
+      "L": {
+        "type": "block",
+        "code": "game:log-*",
+        "allowedVariants": [
+          "placed-birch-ud",
+          "placed-oak-ud",
+          "placed-maple-ud",
+          "placed-pine-ud",
+          "placed-acacia-ud",
+          "placed-redwood-ud",
+          "placed-larch-ud",
+          "placed-baldcypress-ud",
+          "placed-walnut-ud",
+          "placed-aged-ud",
+          "placed-kapok-ud",
+          "placed-purpleheart-ud",
+          "placed-ebony-ud"
+        ]
+      },
+      "S": {
+        "type": "item",
+        "code": "game:stick"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "game:palisadestakes-west",
+      "quantity": 2
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-chert"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-chert-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-granite"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-granite-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-andesite"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-andesite-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-basalt"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-basalt-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-peridotite"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-peridotite-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-flint"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-flint-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-obsidian"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-obsidian-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-copper"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-copper-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-copper"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-copper-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-tinbronze"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-tinbronze-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-tinbronze"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-tinbronze-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-bismuthbronze"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-bismuthbronze-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-bismuthbronze"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-bismuthbronze-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-blackbronze"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-blackbronze-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-blackbronze"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-blackbronze-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-iron"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-iron-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-iron"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-iron-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-meteoriciron"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-meteoriciron-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-meteoriciron"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-meteoriciron-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-steel"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-steel-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-steel"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-steel-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "game:spearhead-titanium"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-titanium-up-north"
+    }
+  },
+  {
+    "ingredientPattern": "TTT,_W_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "T": {
+        "type": "item",
+        "code": "hephtech:wallspike-titanium"
+      },
+      "W": {
+        "type": "block",
+        "code": "hephtech:spikewall-wood-up-north"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "hephtech:spikewall-titanium-up-north"
+    }
+  }
+]
